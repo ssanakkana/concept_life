@@ -75,5 +75,5 @@
 | P-068 | 逐年社区数上下跳，比如 2019 是 7 个、2020 是 8 个，看起来像突然分裂出一个社区 | 每年快照独立跑 Louvain，社区编号和数量没有跨年身份；这是算法重新划分，不是 M10 的 Jaccard 演化事件 | 不要按当年社区数讲出生/分裂；演化事件看 M10 的 Jaccard 匹配，时间地图只讲成员合并和结构生长 | `scripts/m12_time_map.py`、`app.py`、`D-029` |
 | P-072 | OpenAlex 某一年的请求 504，脚本把整年跳过了，2012 变成 0 篇 | 抓取循环把任何异常当成该年结束 | 对 5xx 做指数退避重试；重试仍失败才记录并跳过；续跑时已有页面会复用 | `scripts/crawl_openalex.py` |
 | P-073 | `sample=200` 请求 1,018 次，最终 unique 少于 203,600 | OpenAlex 每次返回新的随机集，但同一年的不同请求仍可能重复；这是有放回抽样的近似 | 按 work id 去重并报告 unique；目标要按 unique 而不是请求数算，必要时多请求 5% 到 10% | `scripts/crawl_openalex.py` |
-| P-074 | 20 万条 raw OpenAlex 样本，只有约 15.3 万条通过 level ≥2 概念过滤 | 现有 `Paper` 契约要求每个 work 至少有一个 level ≥2 的 concept；宽泛的 level 0/1 被过滤 | 如果要 20 万条可用语料，raw 目标要提到约 24 万，或单独设计 topics 体系；不要混为一谈 | `src/concept_life/openalex.py`、`configs/m1_openalex.json` |
+| P-074 | 20 万条 raw OpenAlex 样本只有约 15.3 万条通过 level ≥2 概念过滤；25 万条 raw 得到 204,384 条可用 | 现有 `Paper` 契约要求每个 work 至少有一个 level ≥2 的 concept；宽泛的 level 0/1 被过滤，比例约 0.82 | 如果要 20 万条可用语料，raw 目标要提到约 25 万，或单独设计 topics 体系；不要混为一谈 | `src/concept_life/openalex.py`、`configs/m1_openalex.json` |
 | P-075 | OpenAlex 免费日额度在约 1,000 次请求处返回 429 | 无 key 时共享网络 IP 的免费预算约 $0.10/天，每次请求约 $0.0001 | 用免费 API key（$1/天）或等 UTC 重置；不要把 429 当成数据空结果 | `scripts/crawl_openalex.py`、`docs/DATA_SOURCES.md` |

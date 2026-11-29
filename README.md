@@ -21,8 +21,9 @@
 | M10 | 社区演化（扩展） | 已实现，33→16→9 个社区，modularity 0.79→0.39 |
 | M11 | 时间感知检索（扩展） | 已实现，10 年窗口，16 个查询的跨年代扩展 |
 | M12 | 时间滑块地图（扩展，分支） | 已实现，2010-2020 每年一档（11 个累计快照），固定 2020 布局和颜色 |
+| M14 | OpenAlex 分层随机样本（分支） | 已实现，204,384 篇可用，1990-2025 按年抽样 |
 
-扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M12 和 demo，海报和讲稿还没有。
+扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M14 的实验分支，M13 语料扩量在另一个分支；海报和讲稿还没有。
 
 ## 环境
 
@@ -60,6 +61,7 @@ concept_life/
 │   ├── m10.json              # M10 配置：快照年、匹配阈值、Louvain 参数
 │   ├── m11.json              # M11 配置：年代窗口、demo 查询、PMI 参数
 │   ├── m12.json              # M12 配置：时间地图快照年、边阈值、Louvain 参数
+│   ├── m1_openalex.json      # M14 配置：OpenAlex 缓存和年份范围
 │   ├── golden_cases.json     # 9 个黄金案例的期望年份范围
 │   └── queries.json          # 170 个抓取查询，分 seeds/classic/recent
 ├── docs/
@@ -93,6 +95,7 @@ concept_life/
 │   ├── m10_evolution.py      # M10 社区演化，快照和事件
 │   ├── m11_time_search.py    # M11 跨年代查询扩展
 │   ├── m12_time_map.py       # M12 逐年累计快照，固定 M8 布局
+│   ├── crawl_openalex.py     # M14 按年分层随机抽样
 │   ├── build_map_html.py     # 交互地图原型的 HTML 生成器
 │   ├── build_map_standalone.py # 单文件版生成器，内联 D3
 │   ├── build_map_artifact.py # Artifact 版生成器，D3 走 CDN
@@ -118,6 +121,7 @@ concept_life/
 │       ├── evolution.py      # 社区 Jaccard 匹配、合并/分裂/出生/死亡
 │       ├── time_search.py    # 年代图、PMI、精确概念匹配
 │       ├── research_map.py   # 研究地图和时间地图的 HTML 渲染
+│       ├── openalex.py       # OpenAlex work 到 Paper/Concept 的适配
 │       ├── dashboard.py      # demo 的只读数据加载
 │       └── app.py            # Streamlit 十三页界面
 ├── tests/
@@ -134,6 +138,7 @@ concept_life/
 │   ├── test_evolution.py     # Jaccard、合并/分裂、出生/死亡
 │   ├── test_time_search.py   # PMI、邻居排序、年代图过滤
 │   ├── test_time_map.py      # 时间地图渲染、D3 内联、快照输入
+│   ├── test_openalex.py      # OpenAlex 归一化、去重、配额分配
 │   └── test_dashboard.py     # 时间线补年、概念排序、事件统计
 ├── data/
 │   ├── raw/                  # 原始响应和 manifest，只增不改，git 忽略
@@ -190,6 +195,9 @@ concept_life/
 | `m11.json` | M11 年代窗口、demo 查询、PMI 参数 | 不改变 M9 的图 |
 | `m12_time_map.py` | 在 M8 top 300 节点上生成 2010-2020 逐年累计快照 | 不重排布局，不改变 M8 的图 |
 | `m12.json` | M12 快照年、边阈值、Louvain 参数 | 不改变 M10 的快照 |
+| `m1_openalex.json` | M14 OpenAlex 缓存和年份范围 | 不改变 Acemap 配置 |
+| `crawl_openalex.py` | 按年配额、`sample=200` 随机抽样、重试和预算保护 | 不解析概念，不把 key 写盘 |
+| `openalex.py` | OpenAlex work 到 Paper/Concept 的映射和去重 | 不合并 Acemap 序列 |
 | `research_map.py` | 研究地图和时间地图的 HTML 渲染、D3 内联 | 不计算图，不读原始响应 |
 | `time_map_template.html` | 时间地图的滑块、播放、聚焦和标签层 | 不写数据，不调用 API |
 | `build_map_html.py` | 生成独立交互地图 HTML | 不接 Streamlit，不写数据 |
@@ -567,6 +575,28 @@ uv run python scripts/build_time_map.py
 
 浏览器验证：初始 2010 显示 158 节点、283 条边、14 个标签；滑块到 2020 显示 300 节点、7,294 条边；点击 Cloud computing 后 168 个节点压暗、131 条关联边可见，点击空白恢复；播放从 2010 走到 2015；控制台无错误。
 
+## M14 OpenAlex 分层随机样本（分支 `feature/openalex-corpus`）
+
+Acemap 的 2025 只有几千篇、2026 为 0。为了补近年覆盖，同时不把样本做成“只有 2025-2026”，在 OpenAlex 的 CS `type:article` 上按年分层随机抽样。
+
+抽样规则：
+
+- 年份 1990-2025，2026 是部分年份，暂不进入主样本。
+- 每年按论文量分配 raw 配额，目标 25 万条 raw；每年内部用 `sample=200` 反复随机抽取，按 work id 去重。
+- 解析时用 OpenAlex `concepts`，要求至少一个 level ≥2 的概念；原始页保留 `topics`，以后可单独做 topics 版本。
+- OpenAlex 不并入 Acemap 序列，按 DOI 和概念名称比较。
+
+```bash
+# 免费额度不够时用 OPENALEX_API_KEY，key 不写进配置或文档
+uv run python scripts/crawl_openalex.py --out data/raw/openalex --years 1990-2025 --target 250000 --max-requests 3000 --delay 0.2 --retries 3
+uv run python scripts/m0_from_cache.py --source openalex --config configs/m1_openalex.json --out data/processed_openalex --runs runs/m1_openalex
+uv run python scripts/data_report.py --papers data/processed_openalex/papers.jsonl --config configs/m1_openalex.json --out runs/m1_openalex/report
+```
+
+本次结果：1,268 个响应文件，约 987.5MB；raw 去重后 247,082 篇，解析后 204,384 篇可用论文、23,433 个概念。年份覆盖 1990-2025，1990 年 1,232 篇，2010 年 6,790 篇，2020 年 9,106 篇，2025 年 15,766 篇。DOI 覆盖 137,706/204,384，约 67.4%。
+
+和 Acemap 222k 扩量语料按 DOI 只重合 3,893 篇，占 OpenAlex 有 DOI 论文的 2.8%；top 500 概念按名称重合 322/500。两套来源不能混成一条生命周期序列。见 `D-031`、`P-072` 到 `P-075`。
+
 ## 产物格式
 
 `data/processed/papers.jsonl` 每行一篇论文：
@@ -636,7 +666,7 @@ uv run python scripts/build_time_map.py
 uv run python -m unittest discover -s tests -v
 ```
 
-`uv run python -m unittest discover -s tests -v` 预期 47 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
+`uv run python -m unittest discover -s tests -v` 预期 52 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
 
 - Acemap 解析、层级过滤、top-k 截断、缺年份拒绝。
 - 领域过滤、topic 字段提取、无 topics 论文的保留策略。
@@ -657,6 +687,7 @@ uv run python -m unittest discover -s tests -v
 - 社区演化的 Jaccard、合并/分裂、出生/死亡。
 - 时间感知检索的 PMI、邻居排序、年代图过滤。
 - 时间地图的渲染、缺字段报错、D3 内联、快照输入读取和论文过滤。
+- OpenAlex 的 ID/DOI 归一化、loader 去重和按年配额分配。
 - 替代复核 precision 只算已标注行，未标注不计入分母。
 
 ## 如何扩展
@@ -693,7 +724,8 @@ uv run python -m unittest discover -s tests -v
 - 社区演化的节点宇宙固定为 top 500，出生事件被低估；社区编号每个快照独立；modularity 下降受图变密影响，不能直接说社区质量下降。见 `D-027`、`P-060`、`P-062`。
 - 时间感知检索只支持 level ≥2 的具体概念，泛概念不在图谱里；10 年窗口是折中，空列表表示当年没有邻居；它只做查询扩展，不替代 Acemap 的论文排序。见 `D-028`、`P-063`、`P-064`。
 - 时间地图沿用 M8 的 top 300 节点，2010 只有 158 个有边的节点，少于 M10 的 top 500 快照；两套社区数不能直接比较。颜色固定为 2020 社区，不是当年 Louvain 编号；动态社区换色和链式追踪还没做。见 `D-029`、`P-066`、`P-067`。
-- demo 已实现，见 M4 到 M12；海报和两分钟讲稿还没做。
+- OpenAlex 样本 204,384 篇可用，是 247,082 条 raw 经 level ≥2 过滤后的结果；2026 是部分年份，没有进入主样本。它和 Acemap 按 DOI 只重合 3,893 篇，不能直接混成一条序列。见 `D-031`、`P-072` 到 `P-075`。
+- demo 已实现，见 M4 到 M14；海报和两分钟讲稿还没做。
 
 ## 文档索引
 

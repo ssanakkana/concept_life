@@ -77,6 +77,8 @@ def load_openalex(cache_dir: Path) -> list[Paper]:
 
 不要一上来就把 Acemap 和 OpenAlex 混在一起跑生命周期。两个源的概念体系和年份语义不同，混在一起会把“数据源差异”误判成“概念演化”。
 
+本次 M14 的实际做法是按年分层抽样：1990-2025 每年按论文量分配 raw 配额，每年内部用 `sample=200` 反复抽样并去重。25 万 raw 得到 247,082 条 unique，level ≥2 过滤后 204,384 篇可用。免费 API key 通过 `OPENALEX_API_KEY` 环境变量传入，只用于请求，不写进仓库。OpenAlex 早期记录 DOI 覆盖只有约 67%，跨源合并没有 DOI 时要退回标题加年份。
+
 ### 第五步：加测试和决策记录
 
 每个新源加一个 fixture 测试：一条真实记录，断言 `Paper` 的字段、概念、年份、DOI、Wikidata。跨源合并加一个测试：同一篇论文在两个源里应该合成一条，概念按 Wikidata 合并。

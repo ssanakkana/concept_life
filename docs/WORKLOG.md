@@ -1101,3 +1101,50 @@ uv run python scripts/m0_from_cache.py --source openalex --config configs/m1_ope
 - 输出采纳/拒绝：接受随机抽样建议，采用按年分层、按论文量分配配额，而不是只抓近年；当前遇到 API 预算上限，没有偷偷用用户的邮箱去申请 key。
 
 **Commit**：b68b692
+
+## W-20261130-02 · 2026-11-30 · 会话 03（续，分支 feature/openalex-corpus）
+
+**目标**：用 OpenAlex 免费 API key 补全按年分层随机样本，把可用论文推到 20 万。
+
+**做了什么**：
+
+- 用户提供免费 API key；key 只在抓取命令的环境变量里使用，没有写进仓库、配置或文档。
+- 把 raw 目标从 20 万提高到 25 万，续跑缺失年份；已有 947 个页面全部复用，只请求新增页面。
+- 重跑 `m0_from_cache --source openalex` 和质量报告，重新计算年份分布、DOI 覆盖和与 Acemap 的重合。
+
+**命令**：
+
+```bash
+# key 通过 OPENALEX_API_KEY 环境变量传入，不落盘
+OPENALEX_API_KEY=... uv run python scripts/crawl_openalex.py --out data/raw/openalex --years 1990-2025 --target 250000 --max-requests 3000 --delay 0.2 --retries 3
+uv run python scripts/m0_from_cache.py --source openalex --config configs/m1_openalex.json --out data/processed_openalex --runs runs/m1_openalex
+uv run python scripts/data_report.py --papers data/processed_openalex/papers.jsonl --config configs/m1_openalex.json --out runs/m1_openalex/report
+```
+
+**结果**：
+
+- 1,268 个响应文件，约 987.5MB；本次续跑 321 次请求，失败 0，停止标记 false；两次抓取合计约 1,120 次成功请求。
+- raw 去重后 247,082 篇；解析后 204,384 篇可用论文，23,433 个概念，平均每篇 6.27 个概念。
+- 年份覆盖 1990-2025：1990 年 1,232 篇，1995 年 1,683 篇，2000 年 2,486 篇，2010 年 6,790 篇，2011 年 7,305 篇，2012 年 7,741 篇，2020 年 9,106 篇，2023 年 10,803 篇，2024 年 12,088 篇，2025 年 15,766 篇。
+- DOI 覆盖 137,706/204,384，约 67.4%；早期记录缺 DOI 较多。
+- 和 Acemap 222k 扩量语料按 DOI 重合 3,893 篇，占 OpenAlex 有 DOI 论文的 2.8%；top 500 概念按名称重合 322/500。两套来源的差异很大，不能直接混成一条序列。
+
+**踩坑**：
+
+- 免费额度不足时 2012 完全为空、2011 只有 600 篇；key 补全后两年分别是 7,305 和 7,741 篇。见 `P-075`。
+- 目标 25 万 raw 最终 unique 247,082，原因是重复抽样；这是 `P-073` 的预期行为。
+- 25 万 raw 过滤后 204,384 可用，刚好超过 20 万；这说明 `P-074` 的 raw/可用比例约为 0.82。
+- DOI 缺失约 32.6%，跨源按 DOI 合并会丢掉一部分记录；后续要补标题加年份的桥接。
+
+**下一步**：
+
+- 决定 OpenAlex 分析用 `concepts` 还是 `topics`；原始页两套都在，先不混入 Acemap。
+- 在 OpenAlex 单源上跑 M2/M5/M8 的小规模验证，确认阈值是否需要重标。
+- 提交并推送 `feature/openalex-corpus`。
+
+**AI 交互**：
+
+- 关键提示：用户说“20万篇吧也不要都是2025-2026的，我推荐随机抽样，不然样本分布太不均衡了”，随后提供了 API key。
+- 输出采纳/拒绝：采用按年分层随机抽样，不用只抓近年；key 只用于请求，不写日志；没有把 OpenAlex concepts 直接拼进 Acemap 序列。
+
+**Commit**：待提交
