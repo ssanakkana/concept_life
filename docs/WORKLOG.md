@@ -1100,4 +1100,4 @@ uv run python scripts/m0_from_cache.py --source openalex --config configs/m1_ope
 - 关键提示：用户说“20万篇吧也不要都是2025-2026的，我推荐随机抽样，不然样本分布太不均衡了”。
 - 输出采纳/拒绝：接受随机抽样建议，采用按年分层、按论文量分配配额，而不是只抓近年；当前遇到 API 预算上限，没有偷偷用用户的邮箱去申请 key。
 
-**Commit**：待提交
+**Commit**：b68b692
