@@ -21,8 +21,9 @@
 | M10 | 社区演化（扩展） | 已实现，33→16→9 个社区，modularity 0.79→0.39 |
 | M11 | 时间感知检索（扩展） | 已实现，10 年窗口，16 个查询的跨年代扩展 |
 | M12 | 时间滑块地图（扩展，分支） | 已实现，2010-2020 每年一档（11 个累计快照），固定 2020 布局和颜色 |
+| M13 | 语料扩展（分支） | 已实现，222,716 篇；扩量语料未替换 42k 主数据 |
 
-扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M12 和 demo，海报和讲稿还没有。
+扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M13 和 demo，海报和讲稿还没有。
 
 ## 环境
 
@@ -60,6 +61,8 @@ concept_life/
 │   ├── m10.json              # M10 配置：快照年、匹配阈值、Louvain 参数
 │   ├── m11.json              # M11 配置：年代窗口、demo 查询、PMI 参数
 │   ├── m12.json              # M12 配置：时间地图快照年、边阈值、Louvain 参数
+│   ├── m1_scale.json         # M13 扩量配置：独立缓存和输出目录
+│   ├── queries_scale.json    # M13 356 个查询：基础 170 + 扩展 186
 │   ├── golden_cases.json     # 9 个黄金案例的期望年份范围
 │   └── queries.json          # 170 个抓取查询，分 seeds/classic/recent
 ├── docs/
@@ -93,6 +96,7 @@ concept_life/
 │   ├── m10_evolution.py      # M10 社区演化，快照和事件
 │   ├── m11_time_search.py    # M11 跨年代查询扩展
 │   ├── m12_time_map.py       # M12 逐年累计快照，固定 M8 布局
+│   ├── build_scale_queries.py # M13 合并基础查询和 CS 扩展查询
 │   ├── build_map_html.py     # 交互地图原型的 HTML 生成器
 │   ├── build_map_standalone.py # 单文件版生成器，内联 D3
 │   ├── build_map_artifact.py # Artifact 版生成器，D3 走 CDN
@@ -134,6 +138,7 @@ concept_life/
 │   ├── test_evolution.py     # Jaccard、合并/分裂、出生/死亡
 │   ├── test_time_search.py   # PMI、邻居排序、年代图过滤
 │   ├── test_time_map.py      # 时间地图渲染、D3 内联、快照输入
+│   ├── test_scale_queries.py # M13 查询集去重和基础查询保留
 │   └── test_dashboard.py     # 时间线补年、概念排序、事件统计
 ├── data/
 │   ├── raw/                  # 原始响应和 manifest，只增不改，git 忽略
@@ -190,6 +195,9 @@ concept_life/
 | `m11.json` | M11 年代窗口、demo 查询、PMI 参数 | 不改变 M9 的图 |
 | `m12_time_map.py` | 在 M8 top 300 节点上生成 2010-2020 逐年累计快照 | 不重排布局，不改变 M8 的图 |
 | `m12.json` | M12 快照年、边阈值、Louvain 参数 | 不改变 M10 的快照 |
+| `m1_scale.json` | M13 扩量缓存、输出和领域过滤 | 不改变主 `data/processed` |
+| `queries_scale.json` | 356 个基础 + 扩展查询 | 不保证每个查询都有足量结果 |
+| `build_scale_queries.py` | 合并查询并做大小写去重 | 不调用 API |
 | `research_map.py` | 研究地图和时间地图的 HTML 渲染、D3 内联 | 不计算图，不读原始响应 |
 | `time_map_template.html` | 时间地图的滑块、播放、聚焦和标签层 | 不写数据，不调用 API |
 | `build_map_html.py` | 生成独立交互地图 HTML | 不接 Streamlit，不写数据 |
@@ -227,8 +235,8 @@ configs/queries.json
         │
         ▼
    scripts/crawl.py ──► data/raw/acemap/*.json
-        │               data/raw/acemap_manifest.jsonl
-        │               data/raw/crawl_summary.json
+        │               data/raw/acemap/manifest.jsonl
+        │               data/raw/acemap/crawl_summary.json
         ▼
    m0_from_cache.py --config configs/m1.json
         │
@@ -304,8 +312,9 @@ uv run python scripts/crawl.py --pages 4 --size 100
 产物：
 
 - `data/raw/acemap/`：原始响应文件，文件名是查询哈希加页码。
-- `data/raw/acemap_manifest.jsonl`：每次请求的状态、结果数、错误。
-- `data/raw/crawl_summary.json`：查询数、请求数、缓存命中、失败数、耗时。
+- `data/raw/acemap/manifest.jsonl`：每次请求的状态、结果数、错误。
+- `data/raw/acemap/crawl_summary.json`：查询数、请求数、缓存命中、失败数、耗时。
+- 两个文件现在默认跟着 `--out` 走，避免不同缓存互相覆盖，见 `P-069`。
 
 断点续抓：直接重跑同一条命令，已有文件会跳过。只想检查缓存覆盖：
 
@@ -567,6 +576,23 @@ uv run python scripts/build_time_map.py
 
 浏览器验证：初始 2010 显示 158 节点、283 条边、14 个标签；滑块到 2020 显示 300 节点、7,294 条边；点击 Cloud computing 后 168 个节点压暗、131 条关联边可见，点击空白恢复；播放从 2010 走到 2015；控制台无错误。
 
+## M13 语料扩展（分支 `feature/scale-corpus`）
+
+把 Acemap 语料从 42,460 篇扩到 222,716 篇，用于补历史覆盖和 CS 子领域广度。扩量在独立目录里做，不覆盖主数据和当前海报结果。
+
+```bash
+uv run python scripts/build_scale_queries.py
+uv run python scripts/crawl.py --queries configs/queries_scale.json --out data/raw/acemap_scale --pages 12 --size 100 --delay 0.7
+uv run python scripts/m0_from_cache.py --config configs/m1_scale.json --out data/processed_scale --runs runs/m1_scale
+uv run python scripts/data_report.py --papers data/processed_scale/papers.jsonl --config configs/m1_scale.json --out runs/m1_scale/report
+```
+
+产物在 `data/raw/acemap_scale/` 和 `data/processed_scale/`，都是 git 忽略的本地数据。
+
+本次结果：4,242 个响应文件，423,975 条原始记录，约 3.63GB；解析出 222,716 篇论文、19,538 个概念。主语料 42,460 篇全部包含在内，新增 180,256 篇，新增率 80.9%。2010 年 1,531 篇，2015 年 4,960 篇，2020 年 28,123 篇，2024 年 11,837 篇，2025 年 4,494 篇，2026 年 0 篇。
+
+扩量语料不能直接替换主结果：top 500 概念只重合 418/500，现有 M2 阈值下黄金案例通过 21/30，而 42k 主数据是 30/30。Acemap 的 2025 仍然不足，2026 完全没有，近年覆盖必须另接 OpenAlex。见 `D-030`、`P-069`、`P-070`、`P-071`。
+
 ## 产物格式
 
 `data/processed/papers.jsonl` 每行一篇论文：
@@ -636,7 +662,7 @@ uv run python scripts/build_time_map.py
 uv run python -m unittest discover -s tests -v
 ```
 
-`uv run python -m unittest discover -s tests -v` 预期 47 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
+`uv run python -m unittest discover -s tests -v` 预期 50 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
 
 - Acemap 解析、层级过滤、top-k 截断、缺年份拒绝。
 - 领域过滤、topic 字段提取、无 topics 论文的保留策略。
@@ -657,6 +683,7 @@ uv run python -m unittest discover -s tests -v
 - 社区演化的 Jaccard、合并/分裂、出生/死亡。
 - 时间感知检索的 PMI、邻居排序、年代图过滤。
 - 时间地图的渲染、缺字段报错、D3 内联、快照输入读取和论文过滤。
+- 扩量查询集大小写去重、基础查询保留和查询数稳定。
 - 替代复核 precision 只算已标注行，未标注不计入分母。
 
 ## 如何扩展
@@ -693,7 +720,9 @@ uv run python -m unittest discover -s tests -v
 - 社区演化的节点宇宙固定为 top 500，出生事件被低估；社区编号每个快照独立；modularity 下降受图变密影响，不能直接说社区质量下降。见 `D-027`、`P-060`、`P-062`。
 - 时间感知检索只支持 level ≥2 的具体概念，泛概念不在图谱里；10 年窗口是折中，空列表表示当年没有邻居；它只做查询扩展，不替代 Acemap 的论文排序。见 `D-028`、`P-063`、`P-064`。
 - 时间地图沿用 M8 的 top 300 节点，2010 只有 158 个有边的节点，少于 M10 的 top 500 快照；两套社区数不能直接比较。颜色固定为 2020 社区，不是当年 Louvain 编号；动态社区换色和链式追踪还没做。见 `D-029`、`P-066`、`P-067`。
-- demo 已实现，见 M4 到 M12；海报和两分钟讲稿还没做。
+- 扩量语料 222,716 篇只放在 `feature/scale-corpus` 分支，没有替换主数据。top 500 概念只重合 418/500，现有 M2 阈值下黄金案例只通过 21/30；扩大语料不等于结论更好，见 `D-030`、`P-070`。
+- Acemap 扩量后 2025 仍然只有 4,494 篇，2026 为 0；2024-2026 必须用 OpenAlex，且要单独建概念体系，不能直接混进 Acemap 序列，见 `P-071`、`docs/DATA_SOURCES.md`。
+- demo 已实现，见 M4 到 M13；海报和两分钟讲稿还没做。
 
 ## 文档索引
 

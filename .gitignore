@@ -8,6 +8,8 @@ venv/
 data/raw/
 data/processed/
 data/processed_smoke/
+data/processed_pilot/
+data/processed_scale/
 runs/
 experiments/map_interactive.html
 experiments/map_artifact.html

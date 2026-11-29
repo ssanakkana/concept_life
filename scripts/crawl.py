@@ -101,10 +101,16 @@ def main() -> None:
     parser.add_argument("--queries", type=Path, default=ROOT / "configs" / "queries.json")
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "raw" / "acemap")
     parser.add_argument(
-        "--manifest", type=Path, default=ROOT / "data" / "raw" / "acemap_manifest.jsonl"
+        "--manifest",
+        type=Path,
+        default=None,
+        help="default: <out>/manifest.jsonl, so separate caches do not mix",
     )
     parser.add_argument(
-        "--summary", type=Path, default=ROOT / "data" / "raw" / "crawl_summary.json"
+        "--summary",
+        type=Path,
+        default=None,
+        help="default: <out>/crawl_summary.json",
     )
     parser.add_argument("--pages", type=int, default=4)
     parser.add_argument("--size", type=int, default=100)
@@ -119,7 +125,9 @@ def main() -> None:
     if args.max_queries:
         queries = queries[: args.max_queries]
     args.out.mkdir(parents=True, exist_ok=True)
-    args.manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path = args.manifest or (args.out / "manifest.jsonl")
+    summary_path = args.summary or (args.out / "crawl_summary.json")
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
 
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
@@ -150,7 +158,7 @@ def main() -> None:
                 count = len(data.get("results") or [])
                 query_records += count
                 append_manifest(
-                    args.manifest,
+                    manifest_path,
                     {
                         "query": query,
                         "category": category,
@@ -170,7 +178,7 @@ def main() -> None:
             if args.offline:
                 stats["missing"] += 1
                 append_manifest(
-                    args.manifest,
+                    manifest_path,
                     {
                         "query": query,
                         "category": category,
@@ -192,7 +200,7 @@ def main() -> None:
             except RuntimeError as exc:
                 stats["failed"] += 1
                 append_manifest(
-                    args.manifest,
+                    manifest_path,
                     {
                         "query": query,
                         "category": category,
@@ -213,7 +221,7 @@ def main() -> None:
             count = len(data.get("results") or [])
             query_records += count
             append_manifest(
-                args.manifest,
+                manifest_path,
                 {
                     "query": query,
                     "category": category,
@@ -240,8 +248,8 @@ def main() -> None:
     stats["files"] = len(list(args.out.glob("*.json")))
     stats["elapsed_sec"] = round(time.time() - started, 1)
     summary = {"out": str(args.out), "queries_file": str(args.queries), **stats}
-    args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 

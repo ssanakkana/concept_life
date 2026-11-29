@@ -89,6 +89,10 @@ def load_openalex(cache_dir: Path) -> list[Paper]:
 
 最适合作为第二源。免费、无需 key、支持年份过滤、支持 cursor 深翻页、有 `referenced_works`。缺点是概念体系在 2024 年从 concepts 换成了 topics，字段名和层级会变，接之前先用一条记录确认。
 
+2026-11-29 实测：Computer Science 是 field 17；`type:article` 的 CS 论文 2024 年 269,479 篇，2025 年 333,516 篇，2026 年 386,953 篇。API 仍然返回 `concepts`（平均每篇约 10 个，带 level、score、wikidata）和 `topics`（通常 3 个）；2025 样本的 DOI 覆盖率 100%。按 200 条一页，20 万篇约 1,000 次请求，接近无 key 的每日免费额度；50 万篇需要免费 API key 或分几天跑。`select` 能显著减小响应，但不会降低请求成本。
+
+不要把 OpenAlex 的 `concepts` 直接拼到 Acemap 的概念序列里。两套 ID、层级和标签分布都不同；先各跑单源，再按 DOI/Wikidata 做对比或合并。
+
 抓取示例：
 
 ```text

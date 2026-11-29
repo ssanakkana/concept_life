@@ -1052,3 +1052,59 @@ uv run python scripts/smoke_demo.py
 - 输出采纳/拒绝：选择补齐 2010 到 2020 的每一年，而不是扩展到 2005 或 2023；保持原来的 2010/2015/2020 三个锚点，避免引入更早的稀疏年份和 2021 之后的索引滞后。发现并修复滑块上界、11 列统计和播放过慢三个问题。
 
 **Commit**：d7d56dc
+
+## W-20261129-06 · 2026-11-29 · 会话 03（续，分支 feature/scale-corpus）
+
+**目标**：把 Acemap 语料从 42,460 篇扩到 20 万篇以上，先补历史覆盖和子领域广度；2025-2026 留给 OpenAlex。
+
+**做了什么**：
+
+- 新建分支 `feature/scale-corpus`，主分支和 `data/processed` 不动。
+- 新增 `scripts/build_scale_queries.py` 和 `configs/queries_scale.json`：在 170 个基础查询上增加 186 个 CS 子领域/方法/系统/安全/数据/网络查询，共 356 个。
+- 新增 `configs/m1_scale.json`：缓存指向 `data/raw/acemap_scale`，输出走 `data/processed_scale`。
+- 先做 50 个查询 × 2 页试点，再跑 356 个查询 × 8 页，最后补到 12 页。
+- 修复 `crawl.py` 的隔离问题：`--manifest` 和 `--summary` 现在默认写到 `<out>/` 下，不再覆盖主缓存摘要和 manifest。
+- 用 `--offline` 从缓存重建了主 Acemap 摘要和扩量 manifest。
+
+**命令**：
+
+```bash
+uv run python scripts/build_scale_queries.py
+uv run python scripts/crawl.py --queries configs/queries_scale.json --out data/raw/acemap_scale --pages 12 --size 100 --delay 0.7
+uv run python scripts/m0_from_cache.py --config configs/m1_scale.json --out data/processed_scale --runs runs/m1_scale
+uv run python scripts/data_report.py --papers data/processed_scale/papers.jsonl --config configs/m1_scale.json --out runs/m1_scale/report
+uv run python scripts/m2_events.py --series data/processed_scale/concept_series.csv --totals runs/m1_scale/report/year_histogram.csv --out data/processed_scale/events.jsonl --csv-out data/processed_scale/concept_events.csv --summary runs/m2_scale/summary.json
+uv run python scripts/check_golden_cases.py --events data/processed_scale/events.jsonl
+```
+
+**结果**：
+
+- 4,242 个响应文件，423,975 条原始记录，原始缓存约 3.63GB；分 8 页和 12 页两批抓取。
+- 解析、去重、CS 过滤后 222,716 篇论文，19,538 个概念，1,496,197 个概念实例，平均每篇 6.72 个。
+- 当前 42,460 篇全部包含在内，新增 180,256 篇，新增率 80.9%。
+- 年份覆盖：2010 年 1,531 篇，2015 年 4,960 篇，2018 年 14,382 篇，2020 年 28,123 篇，2023 年 29,449 篇，2024 年 11,837 篇，2025 年 4,494 篇，2026 年 0 篇。
+- CS 覆盖 221,634/222,716，约 99.5%。
+- 和 42k 语料相比，top 500 概念重合 418/500，top 300 重合 233/300；地图和社区结果会明显变化。
+- 用现有 M2 阈值跑扩量语料：5,046 个概念有事件，7,951 个事件；黄金案例只通过 21/30，42k 语料是 30/30。失败主要是 birth 提前、burst/peak 位移和 CNN decline 缺失，说明阈值和黄金案例范围需要重标，不能直接替换。
+- 50 个查询 × 2 页试点：9,900 条原始记录，7,739 篇，6,211 篇是新增，新增率 80.3%。
+- 2025 年仍然只有 4,494 篇，2026 年 0 篇；Acemap 索引滞后没有解决。
+
+**踩坑**：
+
+- `crawl.py --out` 原来不隔离 `--summary` 和 `--manifest`，扩量时覆盖了主摘要，还把扩量记录追加进主 manifest。见 `P-069`。
+- 扩量语料不是“同一套结论的更大样本”。M2 的 birth 是全语料首次出现，数据变大后 SVM、RNN、Deep learning、Transformer、Knowledge graph 的 birth 都提前；黄金案例的年份范围是在 42k 上人工设的，需要重新核对。见 `P-070`。
+- Acemap 的 2025 仍然严重不足，2026 完全没有；扩量不能替代 OpenAlex。见 `P-071`。
+- 扩量后 top 500 和 top 300 都会变，M8/M10/M12 不能直接复用旧图。
+
+**下一步**：
+
+- 在 `feature/scale-corpus` 上提交扩量配置、crawl 修复和文档。
+- 决定是重标 M2 阈值/黄金案例，还是把 222k 语料留给下一次分析，不替换海报结果。
+- OpenAlex 另开分支，先做 2024-2026 的单源管线，不把两套 concepts 混进同一条序列。
+
+**AI 交互**：
+
+- 关键提示：用户说“acemap没有2025-2026的论文吧？可以先扩展 然后再openalex，换体系。记住没有把握就建一个新branch”。
+- 输出采纳/拒绝：先扩 Acemap 到 22 万，不冲百万；2025-2026 不在 Acemap 上硬补，转 OpenAlex；扩量结果只放分支，不覆盖 42k 主数据。黄金案例 21/30 是重要反例，没有把扩量语料包装成“更好且可直接替换”。
+
+**Commit**：待提交
