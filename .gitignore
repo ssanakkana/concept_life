@@ -14,6 +14,8 @@ experiments/map_artifact.html
 experiments/map_preview*.png
 experiments/map_artifact*.png
 experiments/map_standalone*.png
+experiments/map_standalone(*).html
+experiments/map_standalonev*.html
 experiments/_map_check.js
 .DS_Store
 Thumbs.db
