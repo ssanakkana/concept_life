@@ -1147,4 +1147,4 @@ uv run python scripts/data_report.py --papers data/processed_openalex/papers.jso
 - 关键提示：用户说“20万篇吧也不要都是2025-2026的，我推荐随机抽样，不然样本分布太不均衡了”，随后提供了 API key。
 - 输出采纳/拒绝：采用按年分层随机抽样，不用只抓近年；key 只用于请求，不写日志；没有把 OpenAlex concepts 直接拼进 Acemap 序列。
 
-**Commit**：待提交
+**Commit**：5553aa9
