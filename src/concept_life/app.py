@@ -31,6 +31,8 @@ from concept_life.dashboard import (  # noqa: E402
     load_early_metrics,
     load_early_predictions,
     load_events,
+    load_evolution_events,
+    load_evolution_summary,
     load_link_metrics,
     load_link_predictions,
     load_predictions,
@@ -77,6 +79,7 @@ def require_artifacts() -> None:
                 "uv run python scripts/m8_map.py",
                 "uv run python scripts/m9_link.py",
                 "uv run python scripts/m9_link.py --core --metrics runs/m9/link_metrics_core.json --predictions data/processed/link_predictions_core.csv",
+                "uv run python scripts/m10_evolution.py",
             ]
         ),
         language="bash",
@@ -612,6 +615,97 @@ def page_trend(summaries: dict) -> None:
     st.caption("actual_future_growth 为 -1 表示未来份额低于 0.5%，不在标签里。")
 
 
+def page_evolution() -> None:
+    st.title("社区演化")
+    st.caption(
+        "2010、2015、2020 三个累计快照，Louvain 社区按成员 Jaccard 匹配。"
+        "节点宇宙固定为全语料 top 500，所以出生会低估；主信号是社区合并。"
+    )
+    summary = load_evolution_summary()
+    events = load_evolution_events()
+    snapshots = summary["snapshots"]
+
+    columns = st.columns(3)
+    for column, year in zip(columns, ["2010", "2015", "2020"]):
+        data = snapshots[year]
+        column.metric(
+            f"{year} 社区", data["communities"],
+            f"modularity {data['modularity']:.2f}",
+        )
+
+    frame = pd.DataFrame(
+        [
+            {
+                "year": int(year),
+                "communities": data["communities"],
+                "modularity": data["modularity"],
+            }
+            for year, data in snapshots.items()
+        ]
+    )
+    left, right = st.columns(2)
+    with left:
+        st.subheader("社区数量")
+        st.bar_chart(frame.set_index("year")["communities"], height=240)
+    with right:
+        st.subheader("modularity")
+        st.line_chart(frame.set_index("year")["modularity"], height=240)
+
+    st.divider()
+    transition = st.selectbox("看一个过渡", list(summary["transitions"]))
+    transition_data = summary["transitions"][transition]
+    st.write(
+        f"前一快照 {transition_data['previous_communities']} 个社区，"
+        f"后一快照 {transition_data['current_communities']} 个；"
+        f"重叠对 {transition_data['overlapping_pairs']} 个。"
+    )
+    transition_events = events[events["transition"] == transition]
+    counts = (
+        transition_events.groupby(["side", "event"])
+        .size()
+        .reset_index(name="count")
+    )
+    st.bar_chart(
+        counts.pivot(index="event", columns="side", values="count").fillna(0),
+        height=240,
+    )
+
+    selected = st.multiselect(
+        "事件类型",
+        sorted(transition_events["event"].unique()),
+        default=[value for value in ["merge", "split"] if value in set(transition_events["event"])],
+    )
+    table = transition_events[transition_events["event"].isin(selected)]
+    st.dataframe(
+        table[
+            [
+                "side",
+                "community",
+                "event",
+                "matched",
+                "max_jaccard",
+                "size",
+                "top_concepts",
+            ]
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+
+    st.subheader("每个快照的 top 社区")
+    for year, data in snapshots.items():
+        with st.expander(f"{year} · {data['communities']} 个社区"):
+            table_frame = pd.DataFrame(data["top_communities"])
+            table_frame["top_concepts"] = table_frame["top_concepts"].apply(
+                lambda values: "、".join(values)
+            )
+            st.dataframe(table_frame, hide_index=True, width="stretch")
+    st.caption(
+        "“合并”表示两个早期社区的成员大部分进入同一个后期社区，"
+        "不是研究领域正式合并。社区编号每个快照独立，匹配靠 Jaccard。"
+    )
+
+
 def page_link() -> None:
     st.title("链路预测")
     st.caption(
@@ -726,6 +820,7 @@ def main() -> None:
             "生命周期类型",
             "早期预测",
             "研究地图",
+            "社区演化",
             "上升与替代",
             "替代复核",
             "趋势回测",
@@ -749,6 +844,8 @@ def main() -> None:
         page_early()
     elif page == "研究地图":
         page_map()
+    elif page == "社区演化":
+        page_evolution()
     elif page == "上升与替代":
         page_rising()
     elif page == "替代复核":

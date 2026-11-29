@@ -12,14 +12,15 @@
 | M1 | Acemap 全量抓取、领域过滤、数据质量报告 | 已实现，42,460 篇论文，10,957 个概念 |
 | M2 | 生命周期事件：出生、爆发、峰值、衰退、复活、死亡 | 已实现，3,003 个事件，黄金案例 30/30 |
 | M3 | 候选替代检测、趋势预测 | 已实现，趋势 precision@10 0.20，替代候选 30 对 |
-| M4 | Streamlit demo、海报、讲稿 | demo 已实现，10 页 smoke test 通过；海报和讲稿未做 |
+| M4 | Streamlit demo、海报、讲稿 | demo 已实现，11 页 smoke test 通过；海报和讲稿未做 |
 | M5 | 生命周期聚类（扩展） | 已实现，5 类，silhouette 0.285 |
 | M6 | 替代复核页（扩展） | 已实现，20/20 标注，precision@10 0.60，precision@20 0.45 |
 | M7 | 生命周期早期预测（扩展） | 已实现，5 折 accuracy 0.656，macro-F1 0.482 |
 | M8 | 研究地图（扩展） | 已实现，8 个社区，modularity 0.328 |
 | M9 | 链路预测（扩展） | 已实现，RA AUC 0.850，precision@20 0.933（全部 500 概念） |
+| M10 | 社区演化（扩展） | 已实现，33→16→9 个社区，modularity 0.79→0.39 |
 
-扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M9 和 demo，海报和讲稿还没有。
+扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M10 和 demo，海报和讲稿还没有。
 
 ## 环境
 
@@ -54,6 +55,7 @@ concept_life/
 │   ├── m7.json               # M7 配置：早期窗口、切分年份、模型参数
 │   ├── m8.json               # M8 配置：图规模、边阈值、Louvain 分辨率
 │   ├── m9.json               # M9 配置：时间窗、支持度、负采样比例
+│   ├── m10.json              # M10 配置：快照年、匹配阈值、Louvain 参数
 │   ├── golden_cases.json     # 9 个黄金案例的期望年份范围
 │   └── queries.json          # 170 个抓取查询，分 seeds/classic/recent
 ├── docs/
@@ -81,6 +83,7 @@ concept_life/
 │   ├── m7_early.py           # M7 早期预测，写 metrics 和预测表
 │   ├── m8_map.py             # M8 共现图、Louvain、桥接概念、地图产物
 │   ├── m9_link.py            # M9 链路预测，全部和核心两套结果
+│   ├── m10_evolution.py      # M10 社区演化，快照和事件
 │   ├── build_map_html.py     # 交互地图原型的 HTML 生成器
 │   ├── build_map_standalone.py # 单文件版生成器，内联 D3
 │   ├── build_map_artifact.py # Artifact 版生成器，D3 走 CDN
@@ -102,6 +105,7 @@ concept_life/
 │       ├── early.py          # 早期特征、softmax、macro-F1、混淆矩阵
 │       ├── community.py      # Louvain 社区发现、betweenness 桥接分数
 │       ├── link.py           # 链路预测、负采样、AUC/AP
+│       ├── evolution.py      # 社区 Jaccard 匹配、合并/分裂/出生/死亡
 │       ├── dashboard.py      # demo 的只读数据加载
 │       └── app.py            # Streamlit 五页界面
 ├── tests/
@@ -115,6 +119,7 @@ concept_life/
 │   ├── test_early.py         # 早期特征不读未来、softmax、macro-F1
 │   ├── test_map.py           # Louvain 两个块、桥接节点 betweenness
 │   ├── test_link.py          # AUC、AP、共享邻居优先
+│   ├── test_evolution.py     # Jaccard、合并/分裂、出生/死亡
 │   └── test_dashboard.py     # 时间线补年、概念排序、事件统计
 ├── data/
 │   ├── raw/                  # 原始响应和 manifest，只增不改，git 忽略
@@ -163,13 +168,16 @@ concept_life/
 | `link.py` | 时间累计边、负采样、CN/AA/RA/PA、AUC/AP | 不用未来边训练 |
 | `m9_link.py` | 三个时间窗评估，全部和核心两套结果 | 不做因果推断 |
 | `m9.json` | M9 时间窗、支持度、负采样比例 | 不改变 M8 的图 |
+| `evolution.py` | 社区 Jaccard 匹配和事件定义 | 不做因果推断 |
+| `m10_evolution.py` | 三个快照的社区演化和事件表 | 不改变 M8 的图 |
+| `m10.json` | M10 快照年、匹配阈值、Louvain 参数 | 不改变 M9 的窗口 |
 | `build_map_html.py` | 生成独立交互地图 HTML | 不接 Streamlit，不写数据 |
 | `build_map_standalone.py` | 把 D3 内联，生成单文件版 | 不重新计算图 |
 | `build_map_artifact.py` | 生成 Artifact 版，D3 走 CDN | 不发布 Artifact |
 | `dashboard.py` | demo 的只读数据加载、复核标签合并和 precision 计算 | 不写原始数据，不调 API |
-| `app.py` | Streamlit 十页界面，含替代复核和保存 | 不做模型训练 |
+| `app.py` | Streamlit 十一页界面，含替代复核和保存 | 不做模型训练 |
 | `evaluate_replacements.py` | 从 `replacement_review.csv` 算 precision@10/20 | 不替人做判断 |
-| `smoke_demo.py` | 用 AppTest 执行十个页面 | 不做视觉回归 |
+| `smoke_demo.py` | 用 AppTest 执行十一个页面 | 不做视觉回归 |
 
 ## 数据流
 
@@ -407,13 +415,14 @@ uv run streamlit run src/concept_life/app.py
 
 demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run python scripts/m5_clusters.py`，否则会提示缺少 `lifecycle_clusters.csv`。
 
-十个页面：
+十一个页面：
 
 - 总览：42,460 篇论文、10,957 个概念、3,003 个事件、30 个替代候选；年份直方图和事件分布。
 - 概念时间线：选择概念，看 share 曲线和事件虚线，下面是事件表和证据。
 - 生命周期类型：五类概念的柱状图、peak position × decline speed 散点、按类型看 top 30。
 - 早期预测：只用前三年特征预测五类，同分布 5 折和出生年份切分，混淆矩阵和测试例子。
 - 研究地图：交互式 Louvain 概念图、社区表、桥接概念榜。
+- 社区演化：2010/2015/2020 三个快照的社区数量、modularity、合并/分裂/死亡事件。
 - 上升与替代：上升榜、候选替代表、人工复核表。
 - 替代复核：逐对看时间线，标是/否/不确定，保存后算 precision。
 - 趋势回测：模型和三条基线的指标，2020 窗口的预测表。
@@ -426,7 +435,7 @@ demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run 
 uv run python scripts/smoke_demo.py
 ```
 
-预期十个页面各 0 异常。`streamlit.testing.v1.AppTest` 会真正执行页面代码，不只是检查服务器端口。
+预期十一个页面各 0 异常。`streamlit.testing.v1.AppTest` 会真正执行页面代码，不只是检查服务器端口。
 
 ## M7 生命周期早期预测（扩展）
 
@@ -482,6 +491,23 @@ uv run python scripts/m9_link.py --core --metrics runs/m9/link_metrics_core.json
 本次结果：全部 500 概念上，Resource Allocation 平均 AUC 0.850、AP 0.415、precision@20 0.933；核心 66 个 CS 概念上，RA AUC 0.790、AP 0.322、precision@20 0.467；随机基线 AUC 0.507。训练边和未来边都要求支持度 ≥3，负样本按 1:10 采样。
 
 全部图的指标更高，但 top 边常被 `Function (biology)`、`Context (archaeology)` 这类泛概念标签占据；核心子集更可读但指标更低。两套都报，不能只挑高的。链路预测的 AP 依赖负采样比例，不能和不同比例的结果直接比。见 `D-026`、`P-057`、`P-058`。
+
+## M10 社区演化（扩展）
+
+在 2010、2015、2020 三个累计快照上跑 Louvain，用成员 Jaccard 匹配相邻快照的社区。
+
+```bash
+uv run python scripts/m10_evolution.py
+```
+
+产物：
+
+- `data/processed/community_evolution.csv`：每个过渡的社区事件、匹配、Jaccard、top 概念。
+- `runs/m10/evolution_summary.json`：快照规模、社区数、modularity、事件计数。
+
+本次结果：2010 年 248 节点、447 条边、33 个社区，modularity 0.792；2015 年 399 节点、1,522 条边、16 个社区，0.643；2020 年 499 节点、9,853 条边、9 个社区，0.386。2010 到 2015：延续 30、分裂 1、死亡 13、合并 5；2015 到 2020：延续 14、分裂 2、死亡 5、合并 4。主信号是社区合并：ML/CV 社区从 43 个成员增到 121 个，云/系统社区也合并。
+
+节点宇宙固定为全语料 top 500，所以“出生”会低估；事件是描述性的，不是研究领域正式合并。社区编号每个快照独立，匹配靠 Jaccard 阈值 0.15。modularity 下降同时受图变密影响，不能直接解释为社区质量下降。见 `D-027`、`P-060`、`P-061`、`P-062`。
 
 ## 产物格式
 
@@ -552,7 +578,7 @@ uv run python scripts/m9_link.py --core --metrics runs/m9/link_metrics_core.json
 uv run python -m unittest discover -s tests -v
 ```
 
-`uv run python -m unittest discover -s tests -v` 预期 35 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
+`uv run python -m unittest discover -s tests -v` 预期 38 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
 
 - Acemap 解析、层级过滤、top-k 截断、缺年份拒绝。
 - 领域过滤、topic 字段提取、无 topics 论文的保留策略。
@@ -570,6 +596,7 @@ uv run python -m unittest discover -s tests -v
 - 早期特征不读未来年份、softmax 能学、macro-F1。
 - Louvain 两个块、桥接节点 betweenness 最高。
 - 链路预测的 AUC、AP、共享邻居优先。
+- 社区演化的 Jaccard、合并/分裂、出生/死亡。
 - 替代复核 precision 只算已标注行，未标注不计入分母。
 
 ## 如何扩展
@@ -603,7 +630,8 @@ uv run python -m unittest discover -s tests -v
 - 早期预测的标签是 M5 聚类类型，不是现实成败。时间切分里类别分布漂移严重，复活型测试只有 4 个，按类指标不稳定，见 `D-024`、`P-047`、`P-048`。
 - 研究地图的桥接概念多为泛概念，betweenness 偏向 hub；地图只画 top 300 节点和每个节点最强 6 条边；社区是静态全语料，不做时间演化，见 `P-052`、`D-025`。
 - 链路预测的负样本按 1:10 采样，AP 对比例敏感；未来支持度低于 3 的真实新边被当成负样本，有标签噪声。全部图和核心子集的指标不能只挑高的报，见 `D-026`、`P-057`、`P-059`。
-- demo 已实现，见 M4 到 M9；海报和两分钟讲稿还没做。
+- 社区演化的节点宇宙固定为 top 500，出生事件被低估；社区编号每个快照独立；modularity 下降受图变密影响，不能直接说社区质量下降。见 `D-027`、`P-060`、`P-062`。
+- demo 已实现，见 M4 到 M10；海报和两分钟讲稿还没做。
 
 ## 文档索引
 

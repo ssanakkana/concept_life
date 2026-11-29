@@ -1,0 +1,13 @@
+{
+  "analysis": {
+    "start_year": 1995,
+    "end_year": 2023
+  },
+  "evolution": {
+    "snapshots": [2010, 2015, 2020],
+    "min_support": 5,
+    "match_threshold": 0.15,
+    "louvain_resolution": 1.0,
+    "seed": 42
+  }
+}
