@@ -232,7 +232,7 @@
 <div class="timebar">
   <div class="year-readout"><strong id="year-label">2010</strong><small>累计到该年</small></div>
   <div class="slider-wrap">
-    <input id="year" type="range" min="0" max="2" step="1" value="0" aria-label="选择年份">
+    <input id="year" type="range" min="0" max="10" step="1" value="0" aria-label="选择年份">
     <div class="ticks" id="ticks"></div>
   </div>
 </div>
@@ -257,6 +257,8 @@ const years = DATA.years;
 const snapshots = DATA.snapshots;
 const communities = DATA.communities;
 const layout = DATA.layout;
+const yearSlider = document.getElementById("year");
+yearSlider.max = String(Math.max(0, years.length - 1));
 
 const palette = [
   "#4e79a7", "#f28e2b", "#e15759", "#76b7b2",
@@ -463,7 +465,7 @@ function updateStats() {
   document.getElementById("stats").textContent =
     `${stats.year} · 累计 ${stats.nodes} 个概念 · ${stats.edges} 条共现 · ` +
     `${stats.communities} 个社区 · 模块度 ${stats.modularity.toFixed(3)}`;
-  const slider = document.getElementById("year");
+  const slider = yearSlider;
   slider.value = String(yearIndex);
   slider.style.setProperty(
     "--progress",
@@ -701,6 +703,7 @@ function togglePlay() {
   const button = document.getElementById("play");
   button.textContent = "暂停";
   button.setAttribute("aria-pressed", "true");
+  const delay = years.length > 6 ? 900 : 1700;
   playTimer = window.setInterval(() => {
     const next = yearIndex + 1;
     if (next >= years.length) {
@@ -709,10 +712,10 @@ function togglePlay() {
     }
     setYear(next);
     if (next >= years.length - 1) stopPlay();
-  }, 1700);
+  }, delay);
 }
 
-document.getElementById("year").addEventListener("input", event => {
+yearSlider.addEventListener("input", event => {
   stopPlay();
   setYear(Number(event.target.value));
 });

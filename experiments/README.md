@@ -39,10 +39,10 @@ uv run python scripts/build_map_artifact.py
 
 ## 时间地图（M12）
 
-`time_map_template.html` 是独立的 2010/2015/2020 时间滑块版本，和上面的静态地图分开，避免改动已经接入的「研究地图」页。
+`time_map_template.html` 是独立的 2010 到 2020 逐年时间滑块版本，和上面的静态地图分开，避免改动已经接入的「研究地图」页。
 
 - `time_map_interactive.html`：本地开发版，引用同目录 D3。git 忽略。
-- `time_map_standalone.html`：单文件版，D3 和三个快照都内联。git 忽略，需要时本地生成。
+- `time_map_standalone.html`：单文件版，D3 和 11 个逐年快照都内联。git 忽略，需要时本地生成。
 
 生成：
 
@@ -51,6 +51,6 @@ uv run python scripts/m12_time_map.py
 uv run python scripts/build_time_map.py
 ```
 
-数据来自 `data/processed/time_map_snapshots.json`，由 M8 的 top 300 节点坐标和社区摘要生成。三个快照共用 2020 布局；颜色固定为 2020 社区；滑块只改变节点、边、大小和当年社区统计。点击节点聚焦邻域，点击空白退出，可拖动、缩放，`?year=2020` 可直达某年。
+数据来自 `data/processed/time_map_snapshots.json`，由 M8 的 top 300 节点坐标和社区摘要生成。2010 到 2020 每年一档，共 11 个累计快照；它们共用 2020 布局，颜色固定为 2020 社区，滑块只改变节点、边、大小和当年社区统计。点击节点聚焦邻域，点击空白退出，可拖动、缩放，`?year=2020` 可直达某年。
 
 2010 的 158 个节点少于 M10 的 248 个，因为节点宇宙是 M8 top 300 且只保留有边的节点，见 `docs/PITFALLS.md` 的 `P-066`、`P-067`。

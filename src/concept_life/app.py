@@ -326,20 +326,22 @@ def page_map() -> None:
 def page_time_map() -> None:
     st.title("时间地图")
     st.caption(
-        "把 2010、2015、2020 三个累计快照放在同一张固定布局的地图上。"
+        "把 2010 到 2020 的逐年累计快照放在同一张固定布局的地图上。"
         "颜色按 2020 社区固定，拖动年份可以看到早期的小社区怎样逐步并进最终社区。"
     )
     payload = load_time_map()
     years = payload["years"]
     snapshots = payload["snapshots"]
-    columns = st.columns(len(years))
-    for column, year in zip(columns, years):
+    anchor_years = [years[0], years[len(years) // 2], years[-1]]
+    columns = st.columns(len(anchor_years))
+    for column, year in zip(columns, anchor_years):
         stats = snapshots[str(year)]["stats"]
         column.metric(str(year), f"{stats['nodes']} 节点")
         column.caption(
             f"{stats['edges']:,} 条边 · {stats['communities']} 个社区 · "
             f"模块度 {stats['modularity']:.3f}"
         )
+    st.caption(f"时间地图内共 {len(years)} 个累计快照：{years[0]} 到 {years[-1]} 每年一档。")
 
     map_html = render_time_map_html(
         DATA_DIR / "time_map_snapshots.json",
