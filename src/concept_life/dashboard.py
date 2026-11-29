@@ -61,6 +61,16 @@ def load_early_metrics(path: Path | None = None) -> Any:
     return load_json(path or RUNS_DIR / "m7" / "early_metrics.json")
 
 
+def load_link_metrics(core: bool = False) -> Any:
+    name = "link_metrics_core.json" if core else "link_metrics.json"
+    return load_json(RUNS_DIR / "m9" / name)
+
+
+def load_link_predictions(core: bool = False) -> pd.DataFrame:
+    name = "link_predictions_core.csv" if core else "link_predictions_2020.csv"
+    return load_csv(DATA_DIR / name)
+
+
 def load_communities(path: Path | None = None) -> pd.DataFrame:
     return load_csv(path or DATA_DIR / "communities.csv")
 
@@ -200,6 +210,10 @@ def check_artifacts() -> list[Path]:
         DATA_DIR / "research_map_edges.csv",
         RUNS_DIR / "m7" / "early_metrics.json",
         RUNS_DIR / "m8" / "community_summary.json",
+        RUNS_DIR / "m9" / "link_metrics.json",
+        RUNS_DIR / "m9" / "link_metrics_core.json",
+        DATA_DIR / "link_predictions_2020.csv",
+        DATA_DIR / "link_predictions_core.csv",
         LABELS_DIR / "replacement_review.csv",
         RUNS_DIR / "m1" / "report" / "year_histogram.csv",
         RUNS_DIR / "m1" / "report" / "summary.json",

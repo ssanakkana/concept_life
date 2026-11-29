@@ -1,0 +1,16 @@
+{
+  "analysis": {
+    "start_year": 1995,
+    "end_year": 2023
+  },
+  "link": {
+    "windows": [2016, 2018, 2020],
+    "horizon_years": 2,
+    "min_support_train": 3,
+    "min_support_future": 3,
+    "negative_ratio": 10,
+    "seed": 42,
+    "top_k": 20,
+    "eval_k": [20, 50]
+  }
+}

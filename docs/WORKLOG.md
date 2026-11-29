@@ -37,6 +37,7 @@
 | W-20261126-12 | 2026-11-26 | M8 社区发现与研究地图 | 完成，54855e6 |
 | W-20261127-01 | 2026-11-27 | 研究地图交互原型 | 完成，0c59186 |
 | W-20261127-02 | 2026-11-27 | 聚焦视野、单文件版与上传 | 完成，f61b036 |
+| W-20261129-01 | 2026-11-29 | M9 链路预测 | 完成，待提交 |
 
 ## W-20261126-01 · 2026-11-26 · 会话 01
 
@@ -786,3 +787,50 @@ uv run python scripts/build_map_artifact.py
 **AI 交互**：用户确认同伴同意新版，要求完成集成并上传。Codex 复用模板，接入 Demo，运行自动化测试并实测浏览器交互。
 
 **Commit**：d1b738b
+
+## W-20261129-01 · 2026-11-29 · 会话 03
+
+**目标**：实现 I-007 链路预测：用 T 年以前的共现图预测 T+1 到 T+2 年新出现的概念连接。
+
+**做了什么**：
+
+- 新增 `configs/m9.json`：三个时间窗 2016/2018/2020、horizon 2 年、训练和未来边支持度 ≥3、负样本 1:10。
+- 新增 `src/concept_life/link.py`：时间累计边、负采样、CN、AA、RA、PA、Jaccard、随机基线、AUC、AP、precision@k。
+- 新增 `scripts/m9_link.py`：三个窗口评估，输出 `runs/m9/link_metrics.json` 和 `data/processed/link_predictions_2020.csv`。
+- 增加 `--core` 模式：用 `configs/queries.json` 的 170 个查询匹配出 66 个干净 CS 概念，生成核心子集指标和预测表。
+- `dashboard.py` 和 `app.py` 增加“链路预测”页：全部 500 概念 / 核心 CS 概念切换、预测器指标、2020 top 预测、每窗口指标。
+- 新增 `tests/test_link.py`：AUC、AP、共享邻居优先，测试从 32 到 35。
+- `scripts/smoke_demo.py` 覆盖十个页面。
+
+**命令**：
+
+```bash
+uv run python scripts/m9_link.py
+uv run python scripts/m9_link.py --core --metrics runs/m9/link_metrics_core.json --predictions data/processed/link_predictions_core.csv
+uv run python -m unittest discover -s tests -v
+uv run python scripts/smoke_demo.py
+```
+
+**结果**：
+
+- 全部 500 概念：Resource Allocation 平均 AUC 0.850、AP 0.415、precision@20 0.933；AA 0.845/0.419；CN 0.837；随机 0.507。
+- 核心 66 个 CS 概念：RA AUC 0.790、AP 0.322、precision@20 0.467；随机 0.476。
+- 35 个测试通过，demo 十页 0 异常。
+
+**踩坑**：
+
+- 全部 500 概念的指标很高，但 top 边被 `Function (biology)`、`Context (archaeology)`、`Process (computing)` 这类标签噪声占据，不能直接当海报例子。
+- 核心 66 个 CS 概念的例子更可读，但指标更低；两套结果都要报，不能只挑高的。
+- 负样本按 1:10 采样，AP 对比例敏感；不能和别的负采样比例直接比。
+- 未来边支持度 ≥3，低于 3 的未来边被当成负样本，有标签噪声。
+
+**下一步**：
+
+- 更新 README、PLAN、IDEAS、PITFALLS、DECISIONS。
+- 提交并推送。
+- 最后做海报和两分钟讲稿；社区时间演化和地图时间滑块作为可选扩展。
+
+**AI 交互**：
+
+- 关键提示：用户说“我们已经改好了，可以放入了。现在，我们推进下一个 idea 吧”。
+- 输出采纳/拒绝：选择 I-007 链路预测，因为它和趋势预测互补、不依赖新数据；保留全部 500 和核心 66 两套结果，没有只挑指标高的一套。

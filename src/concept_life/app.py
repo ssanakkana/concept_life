@@ -31,6 +31,8 @@ from concept_life.dashboard import (  # noqa: E402
     load_early_metrics,
     load_early_predictions,
     load_events,
+    load_link_metrics,
+    load_link_predictions,
     load_predictions,
     load_replacements,
     load_review,
@@ -73,6 +75,8 @@ def require_artifacts() -> None:
                 "uv run python scripts/m5_clusters.py",
                 "uv run python scripts/m7_early.py",
                 "uv run python scripts/m8_map.py",
+                "uv run python scripts/m9_link.py",
+                "uv run python scripts/m9_link.py --core --metrics runs/m9/link_metrics_core.json --predictions data/processed/link_predictions_core.csv",
             ]
         ),
         language="bash",
@@ -608,6 +612,76 @@ def page_trend(summaries: dict) -> None:
     st.caption("actual_future_growth 为 -1 表示未来份额低于 0.5%，不在标签里。")
 
 
+def page_link() -> None:
+    st.title("链路预测")
+    st.caption(
+        "用 T 年以前的共现图，预测 T+1 到 T+2 年新出现的概念连接。"
+        "负样本按 1:10 采样，指标是 2016、2018、2020 三个窗口的平均。"
+    )
+    scope = st.radio(
+        "候选范围", ["全部 500 概念", "核心 CS 概念"], horizontal=True
+    )
+    core = scope == "核心 CS 概念"
+    metrics = load_link_metrics(core)
+    predictions = load_link_predictions(core)
+    mean = metrics["mean"]
+    best = metrics["best_predictor"]
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("最佳预测器", best)
+    col2.metric("平均 AUC", f"{mean[best]['auc']:.3f}")
+    col3.metric("平均 precision@20", f"{mean[best]['precision@20']:.3f}")
+
+    rows = []
+    for name, values in sorted(mean.items(), key=lambda item: -item[1]["auc"]):
+        rows.append({"predictor": name, **values})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption(
+        "AUC 越接近 0.5 越接近随机；AP 对 1:10 的不平衡更敏感。"
+    )
+
+    st.divider()
+    st.subheader(f"{metrics['latest_window']} 窗口的 top 预测")
+    st.dataframe(
+        predictions[
+            [
+                "rank",
+                "source_name",
+                "target_name",
+                "score",
+                "is_new_edge",
+                "future_support",
+            ]
+        ],
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "score": st.column_config.NumberColumn(format="%.4f"),
+        },
+    )
+    st.caption(
+        "is_new_edge 表示这对概念在 2021-2022 真的成为共现边。"
+        "全部 500 概念的指标更高，但 top 边常被泛概念标签占据；核心 CS 子集更可读，指标更低。"
+    )
+
+    with st.expander("每个窗口的 AUC / AP"):
+        window_rows = []
+        for year, row in metrics["windows"].items():
+            for name, values in row["predictors"].items():
+                window_rows.append(
+                    {
+                        "window": year,
+                        "predictor": name,
+                        "auc": values["auc"],
+                        "ap": values["ap"],
+                        "precision@20": values["precision@20"],
+                    }
+                )
+        st.dataframe(
+            pd.DataFrame(window_rows), hide_index=True, width="stretch"
+        )
+
+
 def page_data() -> None:
     st.title("数据与方法")
     st.markdown(
@@ -655,6 +729,7 @@ def main() -> None:
             "上升与替代",
             "替代复核",
             "趋势回测",
+            "链路预测",
             "数据与方法",
         ],
     )
@@ -680,6 +755,8 @@ def main() -> None:
         page_review(series)
     elif page == "趋势回测":
         page_trend(summaries)
+    elif page == "链路预测":
+        page_link()
     else:
         page_data()
 

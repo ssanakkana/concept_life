@@ -60,4 +60,7 @@
 | P-054 | 生成的交互 HTML 内嵌了 300 个节点数据 | 生成物包含 `data/processed` 的内容，不适合进 git | 只提交生成器和本地 D3；HTML 和截图 gitignore，随时可重建 | `.gitignore`、`scripts/build_map_html.py` |
 | P-055 | 点击节点后聚焦效果看不见，节点被右侧图例挡住 | 节点位置靠近右边缘，图例是绝对定位覆盖层 | 聚焦时隐藏图例，并自动把“节点 + 邻居”的包围盒平移到视野中央；点击空白恢复 | `build_map_html.py`、`experiments/README.md` |
 | P-056 | `map_standalone.html` 内嵌 300 节点数据，数据更新后文件会过期 | 单文件版是有意提交的分享版，不是普通生成物 | 数据或图更新后重新跑 `build_map_html.py` 和 `build_map_standalone.py`，再提交单文件版 | `scripts/build_map_standalone.py`、`experiments/README.md` |
+| P-057 | 链路预测的 AP 和 precision@k 看起来很高 | 负样本按 1:10 采样，正例比例约 9%，比真实全网稀疏场景高很多 | 报告负采样比例；不要和不同比例的结果直接比；AP 比 accuracy 更能反映不平衡 | `scripts/m9_link.py`、`D-026` |
+| P-058 | 全局 top 预测边是 `Function (biology)`、`Context (archaeology)` 这类噪声 | 顶部 500 概念里有大量泛概念和消歧标签，共同邻居会优先连这些 hub | 同时报告全部 500 和核心 66 两套结果；海报例子用核心子集，指标两套都写 | `m9_link.py`、`D-026` |
+| P-059 | 未来支持度低于 3 的真实新边被当成负样本 | 负样本只排除未来支持度 ≥3 的边，弱边仍是负样本 | 承认标签噪声；可以调高未来支持度阈值做敏感性分析 | `configs/m9.json` |
 | P-057 | 分享版可能比本地 M8 产物旧 | 分享版内嵌生成时的数据 | Streamlit 读取当前 M8 产物并渲染同一模板，分享文件按需重新构建 | `app.py`、`research_map.py`、`D-026` |
