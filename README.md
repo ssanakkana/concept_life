@@ -21,7 +21,7 @@
 | M10 | 社区演化（扩展） | 已实现，33→16→9 个社区，modularity 0.79→0.39 |
 | M11 | 时间感知检索（扩展） | 已实现，10 年窗口，16 个查询的跨年代扩展 |
 | M12 | 时间滑块地图（扩展，分支） | 已实现，2010-2020 每年一档（11 个累计快照），固定 2020 布局和颜色 |
-| M13 | 语料扩展（分支） | 已实现，222,716 篇；扩量语料未替换 42k 主数据 |
+| M13 | 语料扩展（分支） | 已实现，338,432 篇；扩量语料未替换 42k 主数据 |
 
 扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M13 和 demo，海报和讲稿还没有。
 
@@ -578,20 +578,20 @@ uv run python scripts/build_time_map.py
 
 ## M13 语料扩展（分支 `feature/scale-corpus`）
 
-把 Acemap 语料从 42,460 篇扩到 222,716 篇，用于补历史覆盖和 CS 子领域广度。扩量在独立目录里做，不覆盖主数据和当前海报结果。
+把 Acemap 语料从 42,460 篇扩到 338,432 篇，用于补近年覆盖和 CS 子领域广度。扩量在独立目录里做，不覆盖主数据和当前海报结果。
 
 ```bash
 uv run python scripts/build_scale_queries.py
-uv run python scripts/crawl.py --queries configs/queries_scale.json --out data/raw/acemap_scale --pages 12 --size 100 --delay 0.7
+uv run python scripts/crawl.py --queries configs/queries_scale.json --out data/raw/acemap_scale --pages 20 --size 100 --delay 0.7
 uv run python scripts/m0_from_cache.py --config configs/m1_scale.json --out data/processed_scale --runs runs/m1_scale
 uv run python scripts/data_report.py --papers data/processed_scale/papers.jsonl --config configs/m1_scale.json --out runs/m1_scale/report
 ```
 
 产物在 `data/raw/acemap_scale/` 和 `data/processed_scale/`，都是 git 忽略的本地数据。
 
-本次结果：4,242 个响应文件，423,975 条原始记录，约 3.63GB；解析出 222,716 篇论文、19,538 个概念。主语料 42,460 篇全部包含在内，新增 180,256 篇，新增率 80.9%。2010 年 1,531 篇，2015 年 4,960 篇，2020 年 28,123 篇，2024 年 11,837 篇，2025 年 4,494 篇，2026 年 0 篇。
+本次结果：7,025 个响应文件，702,275 条原始记录，约 6.15GB；解析出 338,432 篇论文、22,452 个概念。2010 年 2,514 篇，2015 年 7,538 篇，2020 年 40,590 篇，2024 年 21,417 篇，2025 年 9,656 篇，2026 年 0 篇。2014–2024 共 300,237 篇。
 
-扩量语料不能直接替换主结果：top 500 概念只重合 418/500，现有 M2 阈值下黄金案例通过 21/30，而 42k 主数据是 30/30。Acemap 的 2025 仍然不足，2026 完全没有，近年覆盖必须另接 OpenAlex。见 `D-030`、`P-069`、`P-070`、`P-071`。
+扩量语料不能直接替换主结果：现有 M2 阈值下黄金案例通过 15/30，而 42k 主数据是 30/30；社区数、链路预测、社区演化都发生了结构性变化。完整重跑结果见 `docs/SCALE_RUN_20261130.md`。见 `D-030`、`P-069`、`P-070`、`P-071`。
 
 ## 产物格式
 
@@ -720,8 +720,8 @@ uv run python -m unittest discover -s tests -v
 - 社区演化的节点宇宙固定为 top 500，出生事件被低估；社区编号每个快照独立；modularity 下降受图变密影响，不能直接说社区质量下降。见 `D-027`、`P-060`、`P-062`。
 - 时间感知检索只支持 level ≥2 的具体概念，泛概念不在图谱里；10 年窗口是折中，空列表表示当年没有邻居；它只做查询扩展，不替代 Acemap 的论文排序。见 `D-028`、`P-063`、`P-064`。
 - 时间地图沿用 M8 的 top 300 节点，2010 只有 158 个有边的节点，少于 M10 的 top 500 快照；两套社区数不能直接比较。颜色固定为 2020 社区，不是当年 Louvain 编号；动态社区换色和链式追踪还没做。见 `D-029`、`P-066`、`P-067`。
-- 扩量语料 222,716 篇只放在 `feature/scale-corpus` 分支，没有替换主数据。top 500 概念只重合 418/500，现有 M2 阈值下黄金案例只通过 21/30；扩大语料不等于结论更好，见 `D-030`、`P-070`。
-- Acemap 扩量后 2025 仍然只有 4,494 篇，2026 为 0；2024-2026 必须用 OpenAlex，且要单独建概念体系，不能直接混进 Acemap 序列，见 `P-071`、`docs/DATA_SOURCES.md`。
+- 扩量语料 338,432 篇只放在 `feature/scale-corpus` 分支，没有替换主数据。现有 M2 阈值下黄金案例只通过 15/30；扩大语料不等于结论更好，见 `D-030`、`P-070`、`docs/SCALE_RUN_20261130.md`。
+- Acemap 扩量后 2024 有 21,417 篇、2025 有 9,656 篇，2026 为 0；2025 仍是索引滞后，2026 必须另接数据源，见 `P-071`、`docs/DATA_SOURCES.md`。
 - demo 已实现，见 M4 到 M13；海报和两分钟讲稿还没做。
 
 ## 文档索引
@@ -736,6 +736,7 @@ uv run python -m unittest discover -s tests -v
 | `docs/DECISIONS.md` | 想知道为什么这样设计 |
 | `docs/IDEAS.md` | 想找扩展、备选方向、或换题 |
 | `docs/DATA_SOURCES.md` | 想接 OpenAlex、Semantic Scholar、DBLP、arXiv 时 |
+| `docs/SCALE_RUN_20261130.md` | 想看 338k 扩量语料的 M0–M12 重跑结果和与 42k 的对照 |
 | `docs/AI_USAGE.md` | 写课程 AI 使用说明时 |
 
 ## 提交规范
