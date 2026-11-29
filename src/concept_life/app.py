@@ -42,11 +42,12 @@ from concept_life.dashboard import (  # noqa: E402
     load_series,
     load_summaries,
     load_time_aware,
+    load_time_map,
     review_precision,
     timeline,
 )
 
-from concept_life.research_map import render_map_html  # noqa: E402
+from concept_life.research_map import render_map_html, render_time_map_html  # noqa: E402
 
 st.set_page_config(page_title="Concept Life", page_icon="🌱", layout="wide")
 
@@ -82,6 +83,7 @@ def require_artifacts() -> None:
                 "uv run python scripts/m9_link.py --core --metrics runs/m9/link_metrics_core.json --predictions data/processed/link_predictions_core.csv",
                 "uv run python scripts/m10_evolution.py",
                 "uv run python scripts/m11_time_search.py",
+                "uv run python scripts/m12_time_map.py",
             ]
         ),
         language="bash",
@@ -319,6 +321,37 @@ def page_map() -> None:
             },
         )
         st.caption("按 betweenness 排序。泛概念占比较高，见 P-052。")
+
+
+def page_time_map() -> None:
+    st.title("时间地图")
+    st.caption(
+        "把 2010、2015、2020 三个累计快照放在同一张固定布局的地图上。"
+        "颜色按 2020 社区固定，拖动年份可以看到早期的小社区怎样逐步并进最终社区。"
+    )
+    payload = load_time_map()
+    years = payload["years"]
+    snapshots = payload["snapshots"]
+    columns = st.columns(len(years))
+    for column, year in zip(columns, years):
+        stats = snapshots[str(year)]["stats"]
+        column.metric(str(year), f"{stats['nodes']} 节点")
+        column.caption(
+            f"{stats['edges']:,} 条边 · {stats['communities']} 个社区 · "
+            f"模块度 {stats['modularity']:.3f}"
+        )
+
+    map_html = render_time_map_html(
+        DATA_DIR / "time_map_snapshots.json",
+        inline_d3=True,
+    )
+    st.iframe(map_html, height=680, tab_index=0, alt="带时间滑块的研究地图")
+    st.caption(
+        "三个快照都是累计窗口（≤2010、≤2015、≤2020），布局固定为 M8 的 2020 地图坐标。"
+        "节点大小是截至该年的论文数，边是截至该年的共现。"
+        "每年的社区数由该年子图重新跑 Louvain 得到，不能用编号跨年追踪；"
+        "颜色只是 2020 社区的固定标签，方便看成员合并，不代表当年社区编号。"
+    )
 
 
 def page_early() -> None:
@@ -902,6 +935,7 @@ def main() -> None:
             "生命周期类型",
             "早期预测",
             "研究地图",
+            "时间地图",
             "社区演化",
             "上升与替代",
             "替代复核",
@@ -927,6 +961,8 @@ def main() -> None:
         page_early()
     elif page == "研究地图":
         page_map()
+    elif page == "时间地图":
+        page_time_map()
     elif page == "社区演化":
         page_evolution()
     elif page == "上升与替代":

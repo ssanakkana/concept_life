@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究地图 · 时间 · Concept Life</title>
+<style>
+  :root {
+    --ink: #17202a;
+    --muted: #5d6d7e;
+    --line: #d9e1ec;
+    --paper: #f6f8fb;
+    --panel: rgba(255, 255, 255, 0.94);
+    --accent: #2c5a86;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 22px 10px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+  }
+  h1 { margin: 0; font-size: 22px; letter-spacing: 0.02em; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  #play[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .timebar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 22px 10px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.55);
+  }
+  .year-readout {
+    flex: 0 0 54px;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+  .year-readout strong {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  .year-readout small { color: var(--muted); font-size: 10.5px; margin-top: 3px; }
+  .slider-wrap { flex: 1; min-width: 0; }
+  #year {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    outline: none;
+    background: linear-gradient(
+      to right,
+      var(--accent) 0 var(--progress, 0%),
+      #dbe3ee var(--progress, 0%) 100%
+    );
+    cursor: pointer;
+  }
+  #year::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(23, 32, 42, 0.25);
+    cursor: pointer;
+  }
+  #year::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(23, 32, 42, 0.25);
+    cursor: pointer;
+  }
+  #year:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticks span { transition: color 160ms; }
+  .ticks span.active { color: var(--accent); font-weight: 700; }
+  main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+  }
+  #canvas { position: relative; flex: 1; min-width: 0; }
+  svg { width: 100%; height: 100%; display: block; cursor: grab; }
+  svg:active { cursor: grabbing; }
+  .link { stroke: #9aa7b8; pointer-events: none; }
+  .node { cursor: pointer; }
+  .node:focus { outline: none; }
+  .node:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+  .node circle { stroke: #fff; transition: fill 220ms, opacity 220ms; }
+  .labels text {
+    fill: #34495e;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.92);
+    stroke-width: 2.6px;
+    pointer-events: none;
+  }
+  #legend[hidden] { display: none !important; }
+  #legend {
+    flex: 0 0 232px;
+    align-self: flex-start;
+    margin: 14px 14px 14px 0;
+    max-height: calc(100% - 28px);
+    overflow: auto;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 0 10px 30px rgba(23, 32, 42, 0.08);
+    font-size: 12px;
+  }
+  #legend h2 { margin: 0 0 4px; font-size: 13px; }
+  .legend-note { margin: 0 0 8px; color: var(--muted); font-size: 10.5px; line-height: 1.45; }
+  .legend-row {
+    display: grid;
+    grid-template-columns: 10px 1fr auto;
+    gap: 7px;
+    align-items: start;
+    padding: 5px 0;
+    border-top: 1px solid #eef2f7;
+  }
+  .legend-row:first-of-type { border-top: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 3px; }
+  .legend-name { font-weight: 600; }
+  .legend-top { color: var(--muted); font-size: 10.5px; line-height: 1.35; }
+  .legend-size { color: var(--muted); font-variant-numeric: tabular-nums; }
+  #tooltip {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+    max-width: 270px;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 8px 24px rgba(23, 32, 42, 0.12);
+    font-size: 12px;
+    line-height: 1.5;
+    z-index: 5;
+  }
+  #tooltip b { color: var(--accent); }
+  #focus-label {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    display: none;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(23, 32, 42, 0.08);
+    z-index: 4;
+  }
+  #hint {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  @media (max-width: 760px) {
+    header { align-items: flex-start; flex-direction: column; }
+    #legend { flex-basis: 190px; }
+    #hint { max-width: calc(100% - 32px); }
+  }
+  @media (max-width: 570px) {
+    #legend { display: none; }
+    #hint { display: none; }
+    .timebar { gap: 10px; padding-left: 14px; padding-right: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .node circle, .ticks span { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>研究地图 · 时间</h1>
+    <p class="sub" id="stats"></p>
+  </div>
+  <div class="controls">
+    <button id="play" aria-pressed="false">播放</button>
+    <button id="reset-view">重置视图</button>
+  </div>
+</header>
+<div class="timebar">
+  <div class="year-readout"><strong id="year-label">2010</strong><small>累计到该年</small></div>
+  <div class="slider-wrap">
+    <input id="year" type="range" min="0" max="2" step="1" value="0" aria-label="选择年份">
+    <div class="ticks" id="ticks"></div>
+  </div>
+</div>
+<main>
+  <div id="canvas">
+    <svg id="graph" aria-label="随年份变化的研究概念共现图"></svg>
+    <div id="tooltip"></div>
+    <div id="focus-label" role="status"></div>
+    <div id="hint">拖动年份滑块看结构生长 · 点击节点聚焦，点击空白退出 · 滚轮缩放，拖拽平移</div>
+  </div>
+  <aside id="legend" aria-label="2020 社区图例">
+    <h2>2020 社区</h2>
+    <p class="legend-note">颜色按 2020 社区固定；数字是当前快照中该社区的节点数。</p>
+    <div id="legend-body"></div>
+  </aside>
+</main>
+<script src="d3.v7.min.js"></script>
+<script id="graph-data" type="application/json">__DATA_JSON__</script>
+<script>
+const DATA = JSON.parse(document.getElementById("graph-data").textContent);
+const years = DATA.years;
+const snapshots = DATA.snapshots;
+const communities = DATA.communities;
+const layout = DATA.layout;
+
+const palette = [
+  "#4e79a7", "#f28e2b", "#e15759", "#76b7b2",
+  "#59a14f", "#edc948", "#b07aa1", "#ff9da7",
+  "#9c755f", "#bab0ac", "#86bcb6", "#d37295"
+];
+const color = d3.scaleOrdinal()
+  .domain(communities.map(d => d.community))
+  .range(palette);
+const allSizes = years.flatMap(year => snapshots[year].nodes.map(d => d.size));
+const radius = d3.scaleSqrt().domain(d3.extent(allSizes)).range([4, 17]);
+const labelMeasure = document.createElement("canvas").getContext("2d");
+labelMeasure.font = '10.5px "Segoe UI", "Microsoft YaHei", sans-serif';
+
+const canvas = document.getElementById("canvas");
+const svg = d3.select("#graph");
+const viewport = svg.append("g");
+const linkLayer = viewport.append("g").attr("class", "links");
+const nodeLayer = viewport.append("g").attr("class", "nodes");
+const labelLayer = viewport.append("g").attr("class", "labels");
+
+const positions = new Map();
+for (const [id, point] of Object.entries(layout)) {
+  positions.set(id, { nx: point.x, ny: point.y });
+}
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+
+let width = 1;
+let height = 1;
+let zoomK = 1;
+const requestedYear = Number(new URLSearchParams(location.search).get("year"));
+let yearIndex = years.includes(requestedYear) ? years.indexOf(requestedYear) : 0;
+let nodes = [];
+let links = [];
+let byId = new Map();
+let linkSel = linkLayer.selectAll("line");
+let nodeSel = nodeLayer.selectAll("g.node");
+let labelSel = labelLayer.selectAll("text");
+let focusedId = null;
+let labelIds = new Set();
+let focusState = null;
+let playTimer = null;
+let hoveredId = null;
+
+const zoom = d3.zoom()
+  .scaleExtent([0.3, 5])
+  .on("zoom", event => {
+    viewport.attr("transform", event.transform);
+    zoomK = event.transform.k;
+    refreshLabels();
+  });
+svg.call(zoom);
+
+function project(point) {
+  return [
+    width * 0.08 + point.nx * width * 0.84,
+    height * 0.10 + point.ny * height * 0.80
+  ];
+}
+
+function resize() {
+  const nextWidth = Math.max(1, canvas.clientWidth);
+  const nextHeight = Math.max(1, canvas.clientHeight);
+  if (nextWidth === width && nextHeight === height) return;
+  width = nextWidth;
+  height = nextHeight;
+  svg.attr("viewBox", [0, 0, width, height]);
+  svg.call(zoom.transform, d3.zoomIdentity);
+  render(yearIndex, false);
+}
+
+new ResizeObserver(resize).observe(canvas);
+
+function yearOf(index) {
+  return years[Math.max(0, Math.min(years.length - 1, index))];
+}
+
+function buildFocusState() {
+  if (!focusedId || !byId.has(focusedId)) {
+    focusState = null;
+    return;
+  }
+  const weights = new Map();
+  const edgeSet = new Set();
+  let maxWeight = 1;
+  for (const edge of links) {
+    let other = null;
+    if (edge.source === focusedId) other = edge.target;
+    else if (edge.target === focusedId) other = edge.source;
+    if (!other) continue;
+    edgeSet.add(edge);
+    weights.set(other, (weights.get(other) || 0) + edge.support);
+    maxWeight = Math.max(maxWeight, weights.get(other));
+  }
+  focusState = { weights, edges: edgeSet, maxWeight };
+}
+
+function inFocus(d) {
+  if (!focusedId) return true;
+  if (d.id === focusedId) return true;
+  return Boolean(focusState && focusState.weights.has(d.id));
+}
+
+function labelVisible(d) {
+  if (focusedId) return inFocus(d);
+  if (zoomK < 0.55) return false;
+  return labelIds.has(d.id);
+}
+
+function nodeRadius(d) {
+  const base = radius(d.size);
+  if (!focusedId || !focusState) return base;
+  if (d.id === focusedId) return Math.min(27, base * 2.4);
+  if (!focusState.weights.has(d.id)) return base * 0.8;
+  const weight = focusState.weights.get(d.id) / focusState.maxWeight;
+  return Math.min(22, base * (1 + 0.75 * weight));
+}
+
+function nodeOpacity(d) {
+  if (!focusedId) return 1;
+  return inFocus(d) ? 1 : 0.13;
+}
+
+function linkVisible(edge) {
+  if (!focusedId || !focusState) return true;
+  return focusState.edges.has(edge);
+}
+
+function refreshLabels() {
+  if (!labelSel) return;
+  labelSel
+    .attr("x", d => d.px)
+    .attr("y", d => d.py + nodeRadius(d) + 12)
+    .style("display", d => labelVisible(d) ? null : "none")
+    .attr("font-size", d => d.id === focusedId ? 13 : 10.5)
+    .attr("font-weight", d => d.id === focusedId ? 700 : 500);
+}
+
+function buildLabelIds(candidates) {
+  const placed = [];
+  const result = new Set();
+  for (const d of candidates) {
+    const textWidth = Math.min(230, labelMeasure.measureText(d.name).width);
+    const r = radius(d.size);
+    const box = {
+      x1: d.px - textWidth / 2 - 3,
+      x2: d.px + textWidth / 2 + 3,
+      y1: d.py + r,
+      y2: d.py + r + 16
+    };
+    const overlaps = placed.some(other =>
+      !(box.x2 < other.x1 || box.x1 > other.x2 ||
+        box.y2 < other.y1 || box.y1 > other.y2)
+    );
+    if (overlaps) continue;
+    placed.push(box);
+    result.add(d.id);
+  }
+  return result;
+}
+
+function refreshStyles() {
+  nodeSel.select("circle")
+    .attr("r", nodeRadius)
+    .attr("fill", d => color(d.stable))
+    .style("opacity", nodeOpacity)
+    .attr("stroke-width", d => d.id === focusedId ? 2.8 : 0.9);
+  const linkBase = 1.8 / Math.sqrt(Math.max(1, links.length));
+  linkSel
+    .style("display", edge => linkVisible(edge) ? null : "none")
+    .attr("stroke-opacity", edge => focusedId
+      ? 0.58
+      : Math.min(0.2, linkBase + 0.045 * Math.min(1, edge.support / 60)))
+    .attr("stroke-width", edge => {
+      const base = 0.2 + Math.sqrt(edge.support) / 10;
+      return focusedId ? Math.min(3.2, base + 0.7) : Math.min(2.2, base);
+    });
+  nodeSel
+    .style("pointer-events", d => focusedId && !inFocus(d) ? "none" : null)
+    .attr("aria-hidden", d => focusedId && !inFocus(d) ? "true" : null)
+    .attr("tabindex", d => focusedId && !inFocus(d) ? -1 : 0);
+  refreshLabels();
+  if (focusedId && focusState) {
+    nodeSel.filter(d => inFocus(d)).raise();
+  }
+}
+
+function positionLinks() {
+  linkSel
+    .attr("x1", edge => byId.get(edge.source).px)
+    .attr("y1", edge => byId.get(edge.source).py)
+    .attr("x2", edge => byId.get(edge.target).px)
+    .attr("y2", edge => byId.get(edge.target).py);
+}
+
+function placeNodes() {
+  nodeSel.attr("transform", d => `translate(${d.px},${d.py})`);
+}
+
+function updateStats() {
+  const snapshot = snapshots[yearOf(yearIndex)];
+  const stats = snapshot.stats;
+  document.getElementById("year-label").textContent = stats.year;
+  document.getElementById("stats").textContent =
+    `${stats.year} · 累计 ${stats.nodes} 个概念 · ${stats.edges} 条共现 · ` +
+    `${stats.communities} 个社区 · 模块度 ${stats.modularity.toFixed(3)}`;
+  const slider = document.getElementById("year");
+  slider.value = String(yearIndex);
+  slider.style.setProperty(
+    "--progress",
+    `${years.length > 1 ? (yearIndex / (years.length - 1)) * 100 : 0}%`
+  );
+  d3.selectAll("#ticks span")
+    .classed("active", (d, index) => index === yearIndex);
+}
+
+function updateLegend() {
+  const counts = d3.rollup(nodes, group => group.length, d => d.stable);
+  d3.selectAll("#legend-body .legend-row")
+    .select(".legend-size")
+    .text(d => `${counts.get(d.community) || 0}/${d.size}`);
+}
+
+function setYear(index, animate = true) {
+  const next = Math.max(0, Math.min(years.length - 1, Math.round(index)));
+  if (next === yearIndex && nodeSel.size() > 0 && animate) {
+    updateStats();
+    return;
+  }
+  render(next, animate);
+}
+
+function render(index, animate = true) {
+  yearIndex = Math.max(0, Math.min(years.length - 1, Math.round(index)));
+  const snapshot = snapshots[yearOf(yearIndex)];
+  nodes = snapshot.nodes.map(d => {
+    const point = positions.get(d.id) || { nx: d.x, ny: d.y };
+    const [px, py] = project(point);
+    return { ...d, px, py };
+  });
+  links = snapshot.links.map(d => ({ ...d }));
+  byId = new Map(nodes.map(d => [d.id, d]));
+
+  if (focusedId && !byId.has(focusedId)) {
+    focusedId = null;
+    document.getElementById("focus-label").style.display = "none";
+  }
+  buildFocusState();
+
+  const labelGroups = d3.group(
+    nodes.slice().sort((a, b) => b.size - a.size),
+    d => d.stable
+  );
+  const labelCandidates = [];
+  for (const group of labelGroups.values()) {
+    labelCandidates.push(...group.slice(0, 2));
+  }
+  labelCandidates.sort((a, b) => b.size - a.size);
+  labelIds = buildLabelIds(labelCandidates);
+
+  linkSel = linkLayer.selectAll("line")
+    .data(links, d => `${d.source}|${d.target}`)
+    .join(
+      enter => enter.append("line").attr("class", "link"),
+      update => update,
+      exit => exit.remove()
+    );
+
+  nodeSel = nodeLayer.selectAll("g.node")
+    .data(nodes, d => d.id)
+    .join(
+      enter => {
+        const group = enter.append("g")
+          .attr("class", "node")
+          .attr("role", "button")
+          .attr("tabindex", 0)
+          .attr("aria-label", d => d.name)
+          .call(dragBehavior)
+          .on("keydown", (event, d) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              focusNode(d);
+            }
+          })
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            focusNode(d);
+          })
+          .on("mouseenter", (event, d) => showTooltip(event, d))
+          .on("mousemove", moveTooltip)
+          .on("mouseleave", clearHover);
+        group.append("circle").attr("stroke-width", 0.9);
+        return group;
+      },
+      update => update,
+      exit => exit.remove()
+    );
+
+  labelSel = labelLayer.selectAll("text")
+    .data(nodes, d => d.id)
+    .join("text")
+    .text(d => d.name)
+    .attr("text-anchor", "middle");
+
+  placeNodes();
+  positionLinks();
+  refreshStyles();
+  updateStats();
+  updateLegend();
+  if (animate) {
+    nodeSel.select("circle")
+      .style("opacity", 0)
+      .transition()
+      .duration(260)
+      .style("opacity", nodeOpacity);
+  }
+}
+
+function showTooltip(event, d) {
+  hoveredId = d.id;
+  const tooltip = document.getElementById("tooltip");
+  const community = communities.find(item => item.community === d.stable);
+  const label = community ? `社区 ${community.community}` : `社区 ${d.stable}`;
+  tooltip.innerHTML =
+    `<b>${escapeHtml(d.name)}</b><br>` +
+    `累计论文：${d.size}<br>` +
+    `连边：${d.degree}<br>` +
+    `2020 ${label}<br>` +
+    `当年社区：${d.community}`;
+  tooltip.style.display = "block";
+  moveTooltip(event);
+}
+
+function moveTooltip(event) {
+  const tooltip = document.getElementById("tooltip");
+  if (tooltip.style.display !== "block") return;
+  const rect = canvas.getBoundingClientRect();
+  const left = event.clientX - rect.left;
+  const top = event.clientY - rect.top;
+  const maxLeft = Math.max(8, canvas.clientWidth - tooltip.offsetWidth - 12);
+  tooltip.style.left = `${Math.min(left + 14, maxLeft)}px`;
+  tooltip.style.top = `${Math.max(8, top - tooltip.offsetHeight - 14)}px`;
+}
+
+function clearHover() {
+  hoveredId = null;
+  document.getElementById("tooltip").style.display = "none";
+}
+
+function focusNode(d) {
+  focusedId = d.id;
+  buildFocusState();
+  refreshStyles();
+  const label = document.getElementById("focus-label");
+  label.style.display = "block";
+  label.textContent = `${d.name} · 点击空白退出`;
+}
+
+function resetFocus() {
+  focusedId = null;
+  focusState = null;
+  refreshStyles();
+  document.getElementById("focus-label").style.display = "none";
+}
+
+svg.on("click", resetFocus);
+
+function dragBehavior(selection) {
+  selection.call(d3.drag()
+    .clickDistance(4)
+    .on("start", event => {
+      event.sourceEvent.stopPropagation();
+    })
+    .on("drag", (event, d) => {
+      const nx = clamp((event.x - width * 0.08) / (width * 0.84), 0, 1);
+      const ny = clamp((event.y - height * 0.10) / (height * 0.80), 0, 1);
+      positions.set(d.id, { nx, ny });
+      d.px = event.x;
+      d.py = event.y;
+      nodeSel.filter(item => item.id === d.id)
+        .attr("transform", `translate(${d.px},${d.py})`);
+      labelSel.filter(item => item.id === d.id)
+        .attr("x", d.px)
+        .attr("y", d.py + nodeRadius(d) + 12);
+      positionLinks();
+      if (hoveredId === d.id) {
+        showTooltip(event.sourceEvent, d);
+      }
+    }));
+}
+
+function buildLegend() {
+  const body = d3.select("#legend-body");
+  const rows = body.selectAll(".legend-row")
+    .data(communities, d => d.community)
+    .join("div")
+    .attr("class", "legend-row");
+  rows.append("span").attr("class", "dot")
+    .style("background", d => color(d.community));
+  const text = rows.append("div");
+  text.append("div").attr("class", "legend-name")
+    .text(d => `社区 ${d.community}`);
+  text.append("div").attr("class", "legend-top")
+    .text(d => d.top_concepts.slice(0, 3).join(" · "));
+  rows.append("span").attr("class", "legend-size")
+    .attr("title", d => `2020 年共 ${d.size} 个概念`)
+    .text(d => `${d.size}/${d.size}`);
+}
+
+function buildTicks() {
+  d3.select("#ticks")
+    .selectAll("span")
+    .data(years)
+    .join("span")
+    .text(d => d)
+    .on("click", (event, year) => {
+      stopPlay();
+      setYear(years.indexOf(year));
+    });
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function stopPlay() {
+  if (playTimer) window.clearInterval(playTimer);
+  playTimer = null;
+  const button = document.getElementById("play");
+  button.textContent = "播放";
+  button.setAttribute("aria-pressed", "false");
+}
+
+function togglePlay() {
+  if (playTimer) {
+    stopPlay();
+    return;
+  }
+  if (yearIndex >= years.length - 1) setYear(0);
+  const button = document.getElementById("play");
+  button.textContent = "暂停";
+  button.setAttribute("aria-pressed", "true");
+  playTimer = window.setInterval(() => {
+    const next = yearIndex + 1;
+    if (next >= years.length) {
+      stopPlay();
+      return;
+    }
+    setYear(next);
+    if (next >= years.length - 1) stopPlay();
+  }, 1700);
+}
+
+document.getElementById("year").addEventListener("input", event => {
+  stopPlay();
+  setYear(Number(event.target.value));
+});
+document.getElementById("play").addEventListener("click", togglePlay);
+document.getElementById("reset-view").addEventListener("click", () => {
+  stopPlay();
+  svg.transition().duration(350).call(zoom.transform, d3.zoomIdentity);
+  resetFocus();
+});
+
+buildTicks();
+buildLegend();
+resize();
+render(yearIndex, false);
+</script>
+</body>
+</html>

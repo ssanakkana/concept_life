@@ -940,3 +940,56 @@ uv run python scripts/smoke_demo.py
 - 输出采纳/拒绝：选择 I-008；发现并修复模糊匹配不确定性；没有调用 Acemap，只做图上的查询扩展。
 
 **Commit**：7fcf7c1
+
+## W-20261129-04 · 2026-11-29 · 会话 03（续，分支 feature/map-time-slider）
+
+**目标**：实现 I-012 的时间滑块地图：在 2010/2015/2020 三个累计快照上，看研究地图的节点和边怎样长出来、早期小组怎样并进 2020 社区。
+
+**做了什么**：
+
+- 新建分支 `feature/map-time-slider`，不改已有的「研究地图」页，新增独立「时间地图」页。
+- 新增 `configs/m12.json`：快照年 2010/2015/2020、边支持度 5、Louvain resolution 1.0、seed 42。
+- 新增 `scripts/m12_time_map.py`：读 M8 的 top 300 节点坐标和社区摘要，在固定节点宇宙上生成三个累计快照；每年重新跑 Louvain，输出节点、边、当年社区数、modularity。
+- 新增 `experiments/time_map_template.html`：固定布局、固定 2020 社区颜色、年份滑块、播放、点击聚焦、空白退出、拖动、缩放、图例当前节点数、`?year=` 深链接。
+- 新增 `research_map.render_time_map_html` 和 `scripts/build_time_map.py`：Streamlit 内联 D3；同时生成本地单文件版。
+- `dashboard.py` 增加 `load_time_map`，`check_artifacts` 增加快照文件；`app.py` 增加“时间地图”页。
+- `tests/test_time_map.py`：渲染器、缺字段、D3 内联、快照输入读取和论文过滤；测试从 42 到 47。
+- `scripts/smoke_demo.py` 覆盖十三个页面。
+
+**命令**：
+
+```bash
+uv run python scripts/m12_time_map.py
+uv run python scripts/build_time_map.py
+uv run python -m unittest discover -s tests -v
+uv run python scripts/smoke_demo.py
+```
+
+**结果**：
+
+- 2010：158 节点、283 条边、19 个当年社区，modularity 0.721。
+- 2015：260 节点、1,084 条边、12 个当年社区，modularity 0.588。
+- 2020：300 节点、7,294 条边、8 个当年社区，modularity 0.346。
+- 浏览器验证：初始 2010 显示 158 节点/283 边/14 个标签；滑块到 2020 显示 300/7,294；点击 Cloud computing 聚焦后 168 个节点压暗、131 条关联边可见，点击空白恢复；播放从 2010 走到 2015；控制台无错误。
+- 47 个测试通过，demo 十三页 0 异常。
+
+**踩坑**：
+
+- 2020 年 7,294 条边在固定透明度下是一团灰雾；改成按边数动态降低透明度（`1.8 / sqrt(边数)`，再按支持度微调），2010 年仍保持可读。
+- 标签最初直接放在节点组里，后画的节点圆会盖住先画的标签；改成单独的 `labels` 层，始终在所有节点之上。
+- 标签贪心避让按投影后的像素框计算；只按每个 2020 社区取前两个候选，避免 300 个标签互相压。
+- 时间地图的 2010 节点数少于 M10，因为节点宇宙是 M8 top 300 且只保留有边的节点；不能拿两套社区数直接比较。
+- 颜色固定为 2020 社区，不是当年社区；页面和图例都要写清楚，否则会被误读。
+
+**下一步**：
+
+- 更新 README、PLAN、IDEAS、PITFALLS、DECISIONS。
+- 在分支上提交并推送；是否合并 main 由用户决定。
+- 海报和两分钟讲稿仍未做。
+
+**AI 交互**：
+
+- 关键提示：用户问“地图时间滑块是什么？”，随后说“要做，在新的branch上做”。
+- 输出采纳/拒绝：选择独立页面而不是改造现有模板，避免破坏已经接入的研究地图；用固定 2020 布局和颜色换取可跟踪性，把动态社区换色留作后续。浏览器交互验证发现并修复了边过密、标签被节点覆盖两个问题。
+
+**Commit**：待提交

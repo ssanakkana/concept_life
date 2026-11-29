@@ -11,6 +11,10 @@ data/processed_smoke/
 runs/
 experiments/map_interactive.html
 experiments/map_artifact.html
+experiments/time_map_interactive.html
+experiments/time_map_standalone.html
+experiments/time_map_preview*.png
+experiments/time_map_streamlit.png
 experiments/map_preview*.png
 experiments/map_artifact*.png
 experiments/map_standalone*.png

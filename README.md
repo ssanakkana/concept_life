@@ -12,7 +12,7 @@
 | M1 | Acemap 全量抓取、领域过滤、数据质量报告 | 已实现，42,460 篇论文，10,957 个概念 |
 | M2 | 生命周期事件：出生、爆发、峰值、衰退、复活、死亡 | 已实现，3,003 个事件，黄金案例 30/30 |
 | M3 | 候选替代检测、趋势预测 | 已实现，趋势 precision@10 0.20，替代候选 30 对 |
-| M4 | Streamlit demo、海报、讲稿 | demo 已实现，12 页 smoke test 通过；海报和讲稿未做 |
+| M4 | Streamlit demo、海报、讲稿 | demo 已实现，13 页 smoke test 通过；海报和讲稿未做 |
 | M5 | 生命周期聚类（扩展） | 已实现，5 类，silhouette 0.285 |
 | M6 | 替代复核页（扩展） | 已实现，20/20 标注，precision@10 0.60，precision@20 0.45 |
 | M7 | 生命周期早期预测（扩展） | 已实现，5 折 accuracy 0.656，macro-F1 0.482 |
@@ -20,8 +20,9 @@
 | M9 | 链路预测（扩展） | 已实现，RA AUC 0.850，precision@20 0.933（全部 500 概念） |
 | M10 | 社区演化（扩展） | 已实现，33→16→9 个社区，modularity 0.79→0.39 |
 | M11 | 时间感知检索（扩展） | 已实现，10 年窗口，16 个查询的跨年代扩展 |
+| M12 | 时间滑块地图（扩展，分支） | 已实现，2010/2015/2020 三个累计快照，固定 2020 布局和颜色 |
 
-扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M11 和 demo，海报和讲稿还没有。
+扩展想法和备选方向在 `docs/IDEAS.md`。当前仓库已实现 M0 到 M12 和 demo，海报和讲稿还没有。
 
 ## 环境
 
@@ -58,10 +59,11 @@ concept_life/
 │   ├── m9.json               # M9 配置：时间窗、支持度、负采样比例
 │   ├── m10.json              # M10 配置：快照年、匹配阈值、Louvain 参数
 │   ├── m11.json              # M11 配置：年代窗口、demo 查询、PMI 参数
+│   ├── m12.json              # M12 配置：时间地图快照年、边阈值、Louvain 参数
 │   ├── golden_cases.json     # 9 个黄金案例的期望年份范围
 │   └── queries.json          # 170 个抓取查询，分 seeds/classic/recent
 ├── docs/
-│   ├── PLAN.md               # M0 到 M4 的阶段、任务、验收标准
+│   ├── PLAN.md               # M0 到 M12 的阶段、任务、验收标准
 │   ├── WORKLOG.md            # 每次工作做了什么、结果、坑、下一步
 │   ├── PITFALLS.md           # 已知的坑，动手前先看
 │   ├── DECISIONS.md          # 影响架构和评测口径的决定
@@ -73,7 +75,10 @@ concept_life/
 │   ├── d3.v7.min.js          # 本地 D3，离线可用
 │   ├── map_interactive.html  # 本地开发版，git 忽略
 │   ├── map_standalone.html   # 单文件版，进 git，可直接分发
-│   └── map_artifact.html     # Artifact 版，git 忽略
+│   ├── map_artifact.html     # Artifact 版，git 忽略
+│   ├── time_map_template.html # M12 时间地图模板，固定布局 + 年份滑块
+│   ├── time_map_interactive.html # M12 本地开发版，git 忽略
+│   └── time_map_standalone.html  # M12 单文件版，git 忽略，可本地生成
 ├── scripts/
 │   ├── m0_from_cache.py      # M0 命令行入口
 │   ├── crawl.py              # M1 Acemap 抓取，缓存、断点续抓、manifest
@@ -87,11 +92,13 @@ concept_life/
 │   ├── m9_link.py            # M9 链路预测，全部和核心两套结果
 │   ├── m10_evolution.py      # M10 社区演化，快照和事件
 │   ├── m11_time_search.py    # M11 跨年代查询扩展
+│   ├── m12_time_map.py       # M12 三个累计快照，固定 M8 布局
 │   ├── build_map_html.py     # 交互地图原型的 HTML 生成器
 │   ├── build_map_standalone.py # 单文件版生成器，内联 D3
 │   ├── build_map_artifact.py # Artifact 版生成器，D3 走 CDN
+│   ├── build_time_map.py     # M12 时间地图 HTML 生成器
 │   ├── evaluate_replacements.py # M6 从人工标签算 precision@k
-│   ├── smoke_demo.py         # M4 七个 Streamlit 页面的冒烟测试
+│   ├── smoke_demo.py         # M4 十三个 Streamlit 页面的冒烟测试
 │   └── check_golden_cases.py # M2 黄金案例回归检查
 ├── src/
 │   └── concept_life/
@@ -110,8 +117,9 @@ concept_life/
 │       ├── link.py           # 链路预测、负采样、AUC/AP
 │       ├── evolution.py      # 社区 Jaccard 匹配、合并/分裂/出生/死亡
 │       ├── time_search.py    # 年代图、PMI、精确概念匹配
+│       ├── research_map.py   # 研究地图和时间地图的 HTML 渲染
 │       ├── dashboard.py      # demo 的只读数据加载
-│       └── app.py            # Streamlit 五页界面
+│       └── app.py            # Streamlit 十三页界面
 ├── tests/
 │   ├── test_schema.py        # 解析、层级过滤、top-k、领域过滤
 │   ├── test_ingest.py        # 停用词、空概念论文丢弃
@@ -125,6 +133,7 @@ concept_life/
 │   ├── test_link.py          # AUC、AP、共享邻居优先
 │   ├── test_evolution.py     # Jaccard、合并/分裂、出生/死亡
 │   ├── test_time_search.py   # PMI、邻居排序、年代图过滤
+│   ├── test_time_map.py      # 时间地图渲染、D3 内联、快照输入
 │   └── test_dashboard.py     # 时间线补年、概念排序、事件统计
 ├── data/
 │   ├── raw/                  # 原始响应和 manifest，只增不改，git 忽略
@@ -179,13 +188,18 @@ concept_life/
 | `time_search.py` | 年代图、PMI、精确概念匹配 | 不调用 Acemap，不做最终排序 |
 | `m11_time_search.py` | 16 个查询的跨年代扩展 | 不改变 M10 的社区 |
 | `m11.json` | M11 年代窗口、demo 查询、PMI 参数 | 不改变 M9 的图 |
+| `m12_time_map.py` | 在 M8 top 300 节点上生成三个累计快照 | 不重排布局，不改变 M8 的图 |
+| `m12.json` | M12 快照年、边阈值、Louvain 参数 | 不改变 M10 的快照 |
+| `research_map.py` | 研究地图和时间地图的 HTML 渲染、D3 内联 | 不计算图，不读原始响应 |
+| `time_map_template.html` | 时间地图的滑块、播放、聚焦和标签层 | 不写数据，不调用 API |
 | `build_map_html.py` | 生成独立交互地图 HTML | 不接 Streamlit，不写数据 |
 | `build_map_standalone.py` | 把 D3 内联，生成单文件版 | 不重新计算图 |
 | `build_map_artifact.py` | 生成 Artifact 版，D3 走 CDN | 不发布 Artifact |
+| `build_time_map.py` | 生成时间地图的本地版和单文件版 | 不重新计算快照 |
 | `dashboard.py` | demo 的只读数据加载、复核标签合并和 precision 计算 | 不写原始数据，不调 API |
-| `app.py` | Streamlit 十二页界面，含替代复核和保存 | 不做模型训练 |
+| `app.py` | Streamlit 十三页界面，含替代复核和保存 | 不做模型训练 |
 | `evaluate_replacements.py` | 从 `replacement_review.csv` 算 precision@10/20 | 不替人做判断 |
-| `smoke_demo.py` | 用 AppTest 执行十二个页面 | 不做视觉回归 |
+| `smoke_demo.py` | 用 AppTest 执行十三个页面 | 不做视觉回归 |
 
 ## 数据流
 
@@ -423,13 +437,14 @@ uv run streamlit run src/concept_life/app.py
 
 demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run python scripts/m5_clusters.py`，否则会提示缺少 `lifecycle_clusters.csv`。
 
-十二个页面：
+十三个页面：
 
 - 总览：42,460 篇论文、10,957 个概念、3,003 个事件、30 个替代候选；年份直方图和事件分布。
 - 概念时间线：选择概念，看 share 曲线和事件虚线，下面是事件表和证据。
 - 生命周期类型：五类概念的柱状图、peak position × decline speed 散点、按类型看 top 30。
 - 早期预测：只用前三年特征预测五类，同分布 5 折和出生年份切分，混淆矩阵和测试例子。
 - 研究地图：交互式 Louvain 概念图、社区表、桥接概念榜。
+- 时间地图：2010/2015/2020 三个累计快照，固定 2020 布局和颜色，滑块和播放看节点、边、社区成员怎样长出来。
 - 社区演化：2010/2015/2020 三个快照的社区数量、modularity、合并/分裂/死亡事件。
 - 上升与替代：上升榜、候选替代表、人工复核表。
 - 替代复核：逐对看时间线，标是/否/不确定，保存后算 precision。
@@ -444,7 +459,7 @@ demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run 
 uv run python scripts/smoke_demo.py
 ```
 
-预期十二个页面各 0 异常。`streamlit.testing.v1.AppTest` 会真正执行页面代码，不只是检查服务器端口。
+预期十三个页面各 0 异常。`streamlit.testing.v1.AppTest` 会真正执行页面代码，不只是检查服务器端口。
 
 ## M7 生命周期早期预测（扩展）
 
@@ -532,6 +547,26 @@ uv run python scripts/m11_time_search.py
 
 查询必须用 level ≥2 的具体概念；Machine learning、Database、Data mining 这些 level 0/1 泛概念不在图谱里，模糊匹配会随集合顺序跳，所以只接受精确匹配。窗口 10 年是为了让早期年份有足够边；空列表是年代信息，不是 bug。这是检索前的查询扩展，不是最终论文排序，没有调用 Acemap。见 `D-028`、`P-063`、`P-064`。
 
+## M12 时间滑块地图（扩展，分支 `feature/map-time-slider`）
+
+在 M8 的研究地图上加年份滑块：2010、2015、2020 三个累计快照共用同一套 2020 布局，颜色固定为 2020 社区，滑块只改变该年出现的节点、边、节点大小和当年社区统计。
+
+```bash
+uv run python scripts/m12_time_map.py
+uv run python scripts/build_time_map.py
+```
+
+产物：
+
+- `data/processed/time_map_snapshots.json`：三个快照的节点、边、当年社区数、modularity，以及 M8 布局和 2020 社区摘要。
+- `experiments/time_map_interactive.html`：本地开发版，引用同目录 D3，git 忽略。
+- `experiments/time_map_standalone.html`：单文件版，D3 和数据都内联，git 忽略，可本地生成后分发。
+- Streamlit「时间地图」页：直方图式的年份指标、滑块、播放、点击聚焦、空白退出、拖动、缩放。
+
+本次结果：2010 年 158 节点、283 条边、19 个当年社区，modularity 0.721；2015 年 260/1,084/12，0.588；2020 年 300/7,294/8，0.346。2010 的节点数少于 M10 的 248，因为时间地图沿用 M8 的 top 300 地图节点，且只保留至少有一条边的节点；两套社区数不能直接对比。颜色是固定的 2020 社区，不是当年 Louvain 编号；当年社区数单独显示。见 `D-029`、`P-066`、`P-067`。
+
+浏览器验证：初始 2010 显示 158 节点、283 条边、14 个标签；滑块到 2020 显示 300 节点、7,294 条边；点击 Cloud computing 后 168 个节点压暗、131 条关联边可见，点击空白恢复；播放从 2010 走到 2015；控制台无错误。
+
 ## 产物格式
 
 `data/processed/papers.jsonl` 每行一篇论文：
@@ -601,7 +636,7 @@ uv run python scripts/m11_time_search.py
 uv run python -m unittest discover -s tests -v
 ```
 
-`uv run python -m unittest discover -s tests -v` 预期 42 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
+`uv run python -m unittest discover -s tests -v` 预期 47 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
 
 - Acemap 解析、层级过滤、top-k 截断、缺年份拒绝。
 - 领域过滤、topic 字段提取、无 topics 论文的保留策略。
@@ -621,6 +656,7 @@ uv run python -m unittest discover -s tests -v
 - 链路预测的 AUC、AP、共享邻居优先。
 - 社区演化的 Jaccard、合并/分裂、出生/死亡。
 - 时间感知检索的 PMI、邻居排序、年代图过滤。
+- 时间地图的渲染、缺字段报错、D3 内联、快照输入读取和论文过滤。
 - 替代复核 precision 只算已标注行，未标注不计入分母。
 
 ## 如何扩展
@@ -652,11 +688,12 @@ uv run python -m unittest discover -s tests -v
 - 趋势特征一度用全语料共现图，泄漏未来信息；现在每个窗口只用 T 年以前的图，见 `P-030`、`D-016`。
 - 生命周期聚类只用形状特征，类型名是描述性的，不是金标。没有出现“常青型”，复活型只有 37 个且事件有噪声，见 `D-020`、`P-038`。
 - 早期预测的标签是 M5 聚类类型，不是现实成败。时间切分里类别分布漂移严重，复活型测试只有 4 个，按类指标不稳定，见 `D-024`、`P-047`、`P-048`。
-- 研究地图的桥接概念多为泛概念，betweenness 偏向 hub；地图只画 top 300 节点和每个节点最强 6 条边；社区是静态全语料，不做时间演化，见 `P-052`、`D-025`。
+- 研究地图的桥接概念多为泛概念，betweenness 偏向 hub；地图只画 top 300 节点和每个节点最强 6 条边；「研究地图」页本身是静态全语料，时间变化看「时间地图」页，见 `P-052`、`D-025`。
 - 链路预测的负样本按 1:10 采样，AP 对比例敏感；未来支持度低于 3 的真实新边被当成负样本，有标签噪声。全部图和核心子集的指标不能只挑高的报，见 `D-026`、`P-057`、`P-059`。
 - 社区演化的节点宇宙固定为 top 500，出生事件被低估；社区编号每个快照独立；modularity 下降受图变密影响，不能直接说社区质量下降。见 `D-027`、`P-060`、`P-062`。
 - 时间感知检索只支持 level ≥2 的具体概念，泛概念不在图谱里；10 年窗口是折中，空列表表示当年没有邻居；它只做查询扩展，不替代 Acemap 的论文排序。见 `D-028`、`P-063`、`P-064`。
-- demo 已实现，见 M4 到 M11；海报和两分钟讲稿还没做。
+- 时间地图沿用 M8 的 top 300 节点，2010 只有 158 个有边的节点，少于 M10 的 top 500 快照；两套社区数不能直接比较。颜色固定为 2020 社区，不是当年 Louvain 编号；动态社区换色和链式追踪还没做。见 `D-029`、`P-066`、`P-067`。
+- demo 已实现，见 M4 到 M12；海报和两分钟讲稿还没做。
 
 ## 文档索引
 

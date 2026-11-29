@@ -20,6 +20,22 @@ def inline_map_d3(html: str) -> str:
     )
 
 
+def render_time_map_html(
+    snapshots_path: Path,
+    *,
+    inline_d3: bool = False,
+) -> str:
+    payload = json.loads(snapshots_path.read_text(encoding="utf-8"))
+    missing = {"years", "layout", "communities", "snapshots"} - payload.keys()
+    if missing:
+        raise ValueError(f"time map data missing keys: {sorted(missing)}")
+    data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    template = (EXPERIMENTS / "time_map_template.html").read_text(encoding="utf-8")
+    if inline_d3:
+        template = inline_map_d3(template)
+    return template.replace("__DATA_JSON__", data_json, 1)
+
+
 def render_map_html(
     nodes_path: Path,
     edges_path: Path,

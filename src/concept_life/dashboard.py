@@ -99,6 +99,10 @@ def load_community_summary(path: Path | None = None) -> Any:
     return load_json(path or RUNS_DIR / "m8" / "community_summary.json")
 
 
+def load_time_map(path: Path | None = None) -> Any:
+    return load_json(path or DATA_DIR / "time_map_snapshots.json")
+
+
 def _normalize_label(value: object) -> int | None:
     if value is None:
         return None
@@ -220,6 +224,7 @@ def check_artifacts() -> list[Path]:
         DATA_DIR / "communities.csv",
         DATA_DIR / "research_map_nodes.csv",
         DATA_DIR / "research_map_edges.csv",
+        DATA_DIR / "time_map_snapshots.json",
         RUNS_DIR / "m7" / "early_metrics.json",
         RUNS_DIR / "m8" / "community_summary.json",
         RUNS_DIR / "m9" / "link_metrics.json",

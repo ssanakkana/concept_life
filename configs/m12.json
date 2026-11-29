@@ -1,0 +1,8 @@
+{
+  "time_map": {
+    "years": [2010, 2015, 2020],
+    "min_support": 5,
+    "louvain_resolution": 1.0,
+    "seed": 42
+  }
+}
