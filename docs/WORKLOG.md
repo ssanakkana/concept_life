@@ -1052,3 +1052,52 @@ uv run python scripts/smoke_demo.py
 - 输出采纳/拒绝：选择补齐 2010 到 2020 的每一年，而不是扩展到 2005 或 2023；保持原来的 2010/2015/2020 三个锚点，避免引入更早的稀疏年份和 2021 之后的索引滞后。发现并修复滑块上界、11 列统计和播放过慢三个问题。
 
 **Commit**：d7d56dc
+
+## W-20261130-01 · 2026-11-30 · 会话 03（续，分支 feature/openalex-corpus）
+
+**目标**：用 OpenAlex 做 1990-2025 的 20 万篇分层随机样本，解决 Acemap 2025-2026 覆盖不足，同时不把样本做成只有近两年。
+
+**做了什么**：
+
+- 新建分支 `feature/openalex-corpus`，从 main 出发，不改 Acemap 主数据。
+- 新增 `src/concept_life/openalex.py`：把 OpenAlex work 映射到现有 `Paper`/`Concept`，ID 加 `openalex:` 前缀，DOI 去 URL，source 写 `openalex`。
+- 新增 `scripts/crawl_openalex.py`：按年 `group_by` 统计 CS article，按论文量分配 20 万配额，每年重复 `sample=200` 随机抽取，去重后保存原始页面。
+- `scripts/m0_from_cache.py` 增加 `--source openalex`，复用现有 series/rising 逻辑。
+- 新增 `configs/m1_openalex.json`。
+- 新增 `tests/test_openalex.py`：ID/DOI 归一化、loader 去重、年份解析、配额分配，测试从 47/50 到 52。
+- 第一次抓取遇到 504 时脚本把整年跳过，已加重试；第二次续跑触发免费 API 额度 429。
+
+**命令**：
+
+```bash
+uv run python scripts/crawl_openalex.py --out data/raw/openalex --years 1990-2025 --target 200000 --max-requests 1020 --delay 0.2 --retries 3
+uv run python scripts/m0_from_cache.py --source openalex --config configs/m1_openalex.json --out data/processed_openalex --runs runs/m1_openalex
+```
+
+**当前结果**：
+
+- 947 个响应文件，约 737MB。
+- 原始缓存去重后 185,383 篇，解析后 153,420 篇，21,873 个概念。
+- 年份分布覆盖 1990-2025，但 2011 只有 600 篇、2012 是 0 篇；这两年因为 504 和 429 没补完。
+- 20 万 raw 目标还需要约 14,600 条；如果要求 20 万条通过 level ≥2 概念过滤的可用论文，需要约 24 万条 raw，约 1,250 次请求。
+- OpenAlex 免费日额度约 1,000 次请求，当前已触发 429；需要免费 API key 或等 UTC 重置后续跑。
+
+**踩坑**：
+
+- OpenAlex `sample=200` 每次是新随机集，但同一批重复请求会有少量重复；必须按 work id 去重，最终 unique 会略低于请求数 × 200。见 `P-073`。
+- 504 不能直接跳过整年；已改成 3 次重试，重试仍失败才记录。见 `P-072`。
+- 200k raw 不等于 200k 可用：OpenAlex concepts 里只有 level ≥2 的才进入现有契约，约 80% 通过。见 `P-074`。
+- 免费 API 预算不够 20 万 raw + 24 万 raw 两次目标，需要 key 或分日。见 `P-075`。
+
+**下一步**：
+
+- 让用户决定：接受当前 15.3 万可用样本，还是用免费 API key 补到 20 万可用（约 24 万 raw）。
+- 如果补全，重跑 m0，和 Acemap 按 DOI 比较重合。
+- OpenAlex concepts/topics 的取舍单独记录，不混进 Acemap 序列。
+
+**AI 交互**：
+
+- 关键提示：用户说“20万篇吧也不要都是2025-2026的，我推荐随机抽样，不然样本分布太不均衡了”。
+- 输出采纳/拒绝：接受随机抽样建议，采用按年分层、按论文量分配配额，而不是只抓近年；当前遇到 API 预算上限，没有偷偷用用户的邮箱去申请 key。
+
+**Commit**：待提交

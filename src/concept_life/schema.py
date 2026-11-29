@@ -44,6 +44,7 @@ def parse_work(
     top_k: int = 10,
     min_level: int | None = 2,
     min_score: float | None = 0.0,
+    source: str = "acemap",
 ) -> Paper | None:
     """Parse one Acemap work record.
 
@@ -109,5 +110,5 @@ def parse_work(
         cited_by_count=work.get("cited_by_count"),
         concepts=tuple(concepts),
         fields=tuple(sorted(fields)),
-        source="acemap",
+        source=source,
     )

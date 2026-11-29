@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""M0: build a paper table and concept timelines from the pilot cache.
+"""M0: build a paper table and concept timelines from a local cache.
 
-This is the smallest end-to-end slice: no network, no third-party packages.
-It reads Acemap responses cached by the pilot project, deduplicates papers,
-filters concepts by level, and writes:
+This is the smallest end-to-end slice: no network. It reads Acemap responses
+or OpenAlex sample pages, deduplicates papers, filters concepts by level, and
+writes:
 
   data/processed/papers.jsonl
   data/processed/concept_series.csv
@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from concept_life.config import load_config  # noqa: E402
 from concept_life.ingest import load_cache, write_jsonl  # noqa: E402
+from concept_life.openalex import load_openalex  # noqa: E402
 from concept_life.rising import rising_table  # noqa: E402
 from concept_life.series import build_series  # noqa: E402
 
@@ -80,6 +81,7 @@ def write_rising_csv(path: Path, rows: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "configs" / "default.json")
+    parser.add_argument("--source", choices=["acemap", "openalex"], default="acemap")
     parser.add_argument("--cache", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=ROOT / "data" / "processed")
     parser.add_argument("--runs", type=Path, default=ROOT / "runs" / "m0")
@@ -90,7 +92,8 @@ def main() -> None:
     if not cache_dir.exists():
         raise SystemExit(f"cache dir not found: {cache_dir}")
 
-    papers = load_cache(
+    loader = load_openalex if args.source == "openalex" else load_cache
+    papers = loader(
         cache_dir,
         top_k=config["concepts"]["top_k_per_paper"],
         min_level=config["concepts"]["min_level"],
@@ -125,6 +128,7 @@ def main() -> None:
     year_counts = Counter(paper.year for paper in papers)
     summary = {
         "config": config,
+        "source": args.source,
         "papers": len(papers),
         "concepts": len(series_by_id),
         "years": {"min": min(year_counts), "max": max(year_counts)},
