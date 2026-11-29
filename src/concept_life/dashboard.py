@@ -79,6 +79,10 @@ def load_evolution_summary(path: Path | None = None) -> Any:
     return load_json(path or RUNS_DIR / "m10" / "evolution_summary.json")
 
 
+def load_time_aware(path: Path | None = None) -> Any:
+    return load_json(path or DATA_DIR / "time_aware_expansions.json")
+
+
 def load_communities(path: Path | None = None) -> pd.DataFrame:
     return load_csv(path or DATA_DIR / "communities.csv")
 
@@ -223,6 +227,7 @@ def check_artifacts() -> list[Path]:
         DATA_DIR / "link_predictions_2020.csv",
         DATA_DIR / "link_predictions_core.csv",
         DATA_DIR / "community_evolution.csv",
+        DATA_DIR / "time_aware_expansions.json",
         RUNS_DIR / "m10" / "evolution_summary.json",
         LABELS_DIR / "replacement_review.csv",
         RUNS_DIR / "m1" / "report" / "year_histogram.csv",

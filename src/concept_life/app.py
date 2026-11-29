@@ -41,6 +41,7 @@ from concept_life.dashboard import (  # noqa: E402
     load_rising,
     load_series,
     load_summaries,
+    load_time_aware,
     review_precision,
     timeline,
 )
@@ -80,6 +81,7 @@ def require_artifacts() -> None:
                 "uv run python scripts/m9_link.py",
                 "uv run python scripts/m9_link.py --core --metrics runs/m9/link_metrics_core.json --predictions data/processed/link_predictions_core.csv",
                 "uv run python scripts/m10_evolution.py",
+                "uv run python scripts/m11_time_search.py",
             ]
         ),
         language="bash",
@@ -615,6 +617,86 @@ def page_trend(summaries: dict) -> None:
     st.caption("actual_future_growth 为 -1 表示未来份额低于 0.5%，不在标签里。")
 
 
+def page_time_search() -> None:
+    st.title("时间感知检索")
+    st.caption(
+        "同一个查询，在不同年代的 10 年窗口里用共现图做查询扩展。"
+        "空列表表示这个概念当年还没有达到支持度阈值的邻居。"
+    )
+    data = load_time_aware()
+    queries = data["queries"]
+    query = st.selectbox("查询概念", list(queries))
+    entry = queries[query]
+    if entry["concept_id"] is None:
+        st.warning("这个概念不在 level ≥2 的图谱里，无法扩展。")
+        return
+
+    years = [str(year) for year in data["years"]]
+    left, right = st.columns(2)
+    with left:
+        year_a = st.selectbox("基准年", years, index=0)
+    with right:
+        year_b = st.selectbox("对比年", years, index=len(years) - 1)
+
+    neighbors_a = entry["years"].get(year_a, {}).get("neighbors", [])
+    neighbors_b = entry["years"].get(year_b, {}).get("neighbors", [])
+
+    left, right = st.columns(2)
+    with left:
+        st.subheader(f"{year_a} 扩展")
+        if neighbors_a:
+            st.dataframe(
+                pd.DataFrame(neighbors_a)[["name", "support", "pmi"]],
+                hide_index=True,
+                width="stretch",
+            )
+        else:
+            st.info("这一年没有达到支持度阈值的邻居。")
+    with right:
+        st.subheader(f"{year_b} 扩展")
+        if neighbors_b:
+            st.dataframe(
+                pd.DataFrame(neighbors_b)[["name", "support", "pmi"]],
+                hide_index=True,
+                width="stretch",
+            )
+        else:
+            st.info("这一年没有达到支持度阈值的邻居。")
+
+    ids_a = {row["id"] for row in neighbors_a}
+    ids_b = {row["id"] for row in neighbors_b}
+    changes = []
+    for row in neighbors_a:
+        changes.append(
+            {
+                "name": row["name"],
+                "status": "共同" if row["id"] in ids_b else "消失",
+                "pmi_基准": row["pmi"],
+                "pmi_对比": next(
+                    (item["pmi"] for item in neighbors_b if item["id"] == row["id"]),
+                    None,
+                ),
+            }
+        )
+    for row in neighbors_b:
+        if row["id"] not in ids_a:
+            changes.append(
+                {
+                    "name": row["name"],
+                    "status": "新增",
+                    "pmi_基准": None,
+                    "pmi_对比": row["pmi"],
+                }
+            )
+    st.subheader("变化")
+    st.dataframe(pd.DataFrame(changes), hide_index=True, width="stretch")
+    st.caption(
+        f"窗口 {data['window_years']} 年；PMI 排序。"
+        "这是检索前的查询扩展，不是最终论文排序；没有调用 Acemap。"
+        "level 0/1 的泛概念（如 Machine learning、Database）不在图谱里，所以查询用具体概念。"
+    )
+
+
 def page_evolution() -> None:
     st.title("社区演化")
     st.caption(
@@ -825,6 +907,7 @@ def main() -> None:
             "替代复核",
             "趋势回测",
             "链路预测",
+            "时间感知检索",
             "数据与方法",
         ],
     )
@@ -854,6 +937,8 @@ def main() -> None:
         page_trend(summaries)
     elif page == "链路预测":
         page_link()
+    elif page == "时间感知检索":
+        page_time_search()
     else:
         page_data()
 

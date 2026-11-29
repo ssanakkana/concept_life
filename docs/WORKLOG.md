@@ -39,6 +39,7 @@
 | W-20261127-02 | 2026-11-27 | 聚焦视野、单文件版与上传 | 完成，f61b036 |
 | W-20261129-01 | 2026-11-29 | M9 链路预测 | 完成，eb40a36 |
 | W-20261129-02 | 2026-11-29 | M10 社区演化 | 完成，dd8c194 |
+| W-20261129-03 | 2026-11-29 | M11 时间感知检索 | 完成，待提交 |
 
 ## W-20261126-01 · 2026-11-26 · 会话 01
 
@@ -888,3 +889,52 @@ uv run python scripts/smoke_demo.py
 - 输出采纳/拒绝：选择 I-009 社区演化，复用 M8 的图和 Louvain；固定节点宇宙，明确说明出生被低估，没有把合并包装成研究领域正式合并。
 
 **Commit**：dd8c194
+
+## W-20261129-03 · 2026-11-29 · 会话 03（续）
+
+**目标**：实现 I-008 时间感知检索：同一个查询在 2010/2015/2020 的图里扩展词怎么变。
+
+**做了什么**：
+
+- 新增 `configs/m11.json`：10 年窗口、16 个具体 CS 查询、边支持度 3、PMI、top 10。
+- 新增 `src/concept_life/time_search.py`：年代图、PMI、邻居排序、精确概念匹配。
+- 新增 `scripts/m11_time_search.py`：生成 `data/processed/time_aware_expansions.json`。
+- `dashboard.py` 和 `app.py` 增加“时间感知检索”页：查询选择、两个年份对比、扩展词表和新增/消失/共同。
+- 新增 `tests/test_time_search.py`：PMI、邻居排序、精确匹配、年代图过滤，测试从 38 到 42。
+- `scripts/smoke_demo.py` 覆盖十二个页面。
+
+**命令**：
+
+```bash
+uv run python scripts/m11_time_search.py
+uv run python -m unittest discover -s tests -v
+uv run python scripts/smoke_demo.py
+```
+
+**结果**：
+
+- RNN 2010 只扩到 Artificial neural network，2020 扩到 LSTM、Reservoir computing。
+- SVM 从 kernel method、quadratic programming 扩到 structured SVM、Naive Bayes。
+- Cryptography 从 public-key、financial cryptography 扩到 post-quantum cryptography、cryptographic primitive。
+- Machine translation 从评估和软件可用性扩到 BLEU、example-based MT。
+- Random forest 从 ensemble、boosting 扩到 gradient boosting、AdaBoost。
+- Knowledge graph、CNN、GAN、federated learning、object detection 在 2010 没有邻居。
+- 42 个测试通过，demo 十二页 0 异常。
+
+**踩坑**：
+
+- `Machine learning`、`Database`、`Data mining` 这些 level 0/1 泛概念在 M1 的 level ≥2 过滤里不存在；模糊匹配会把 `machine learning` 随机映射到 `Boosting (machine learning)` 或 `Extreme learning machine`，因为候选 set 的迭代顺序受 Python 哈希随机化影响。
+- 修复：候选按概念总量降序排序，只接受精确匹配；模糊匹配阈值从 0.5 提到 0.8。demo 查询换成 16 个确实存在的具体概念。
+- 5 年窗口对 2010 太稀疏，很多查询为空；改成 10 年窗口。空列表是年代信息，不是 bug。
+- PMI 在支持度 3 的小样本上不稳定；同时显示支持度，不要只看 PMI。
+
+**下一步**：
+
+- 更新 README、PLAN、IDEAS、PITFALLS、DECISIONS。
+- 提交并推送。
+- 功能到此收口；开始海报和两分钟讲稿。
+
+**AI 交互**：
+
+- 关键提示：用户说“继续，先做功能，后续我们会选择一些最值得我们展示的展示”。
+- 输出采纳/拒绝：选择 I-008；发现并修复模糊匹配不确定性；没有调用 Acemap，只做图上的查询扩展。

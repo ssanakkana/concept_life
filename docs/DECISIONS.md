@@ -272,6 +272,16 @@
 
 **后果**：2010 年 33 个社区、2015 年 16 个、2020 年 9 个，modularity 0.792/0.643/0.386。主信号是合并，出生被固定宇宙低估。modularity 下降同时受图变密影响，不能直接解释为社区质量下降。地图时间滑块和当年 top 500 的版本留作后续。
 
+## D-028 时间感知检索用 10 年窗口、精确概念匹配、PMI 排序
+
+**背景**：I-008 要看同一个查询在不同年代的扩展词。5 年窗口下早期语料太稀疏；level 0/1 泛概念不在 level ≥2 的图谱里；模糊匹配会受集合迭代顺序影响，结果不稳定。
+
+**决定**：每个年代用 10 年窗口建图，边支持度 ≥3。查询只接受精确的 level ≥2 概念名；候选按概念总量降序排序，模糊匹配阈值 0.8，避免 `machine learning` 跳到 Boosting 或 Extreme learning machine。扩展词按 PMI 排序，同时显示支持度。16 个 demo 查询都是具体 CS 概念。
+
+**备选**：用累计图；用当年 top 500 动态节点宇宙；用嵌入相似度做概念匹配。
+
+**后果**：RNN 从 ANN 扩到 LSTM，SVM 从 kernel method 扩到 structured SVM，cryptography 从公钥扩到后量子，machine translation 从评估扩到 BLEU，random forest 从 ensemble 扩到 gradient boosting。Knowledge graph、CNN、GAN、federated learning、object detection 在 2010 为空，是年代信息。查询扩展不是最终论文排序，没有调用 Acemap。
+
 ## D-026 Streamlit 和分享版共用地图模板
 
 Streamlit 读取当前本地 M8 节点、边和社区汇总，渲染 `experiments/map_template.html` 并内联仓库中的 D3。单文件分享版也用该模板，内嵌生成时的数据快照。两种入口共用交互代码，Streamlit 的统计表和图都来自同一批本地数据。
