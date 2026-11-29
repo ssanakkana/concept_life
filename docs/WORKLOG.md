@@ -1107,4 +1107,4 @@ uv run python scripts/check_golden_cases.py --events data/processed_scale/events
 - 关键提示：用户说“acemap没有2025-2026的论文吧？可以先扩展 然后再openalex，换体系。记住没有把握就建一个新branch”。
 - 输出采纳/拒绝：先扩 Acemap 到 22 万，不冲百万；2025-2026 不在 Acemap 上硬补，转 OpenAlex；扩量结果只放分支，不覆盖 42k 主数据。黄金案例 21/30 是重要反例，没有把扩量语料包装成“更好且可直接替换”。
 
-**Commit**：待提交
+**Commit**：6737a1c
