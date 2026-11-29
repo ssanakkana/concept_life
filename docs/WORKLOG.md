@@ -1154,4 +1154,4 @@ uv run python scripts/check_golden_cases.py --events data/processed_scale/events
 - 关键提示：用户说“请帮我继续推进，然后重跑吧，我可能要先睡觉了，希望明天早上看到成果”。
 - 输出采纳/拒绝：继续扩页并完整重跑 M0–M12；没有覆盖主数据；没有把黄金案例下降包装成“结果更好”，而是明确写出需要重标。
 
-**Commit**：待提交
+**Commit**：a458146
