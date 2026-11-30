@@ -3,9 +3,11 @@
 文件：
 
 - `experiments/homepage_b2.html`：1440 宽、纵向滚动的静态原型。
-- `experiments/homepage_b2.png`：Playwright 全页截图（1440 × 9653）。
+- `experiments/homepage_b2.png`：Playwright 全页截图（1440 × 9610）。
 - `experiments/homepage_b2_mobile.png`：390 × 844 移动端首屏。
-- `experiments/map_community1.png`：从 `poster/assets/map.png` 裁出的社区 1 局部。
+- `experiments/map_dark.png`：研究地图的深色实例截图（来自独立地图页）。
+- `experiments/ego_network.svg`：Transformer 2020 年的真实局部共现网络。
+- `experiments/workbench_demo.png`：当前概念工作台的截图。
 - `experiments/transformer_timeline_zoom.svg`：2013–2023 的 Transformer 份额曲线。
 - 本文件：设计说明。
 
@@ -37,7 +39,7 @@ B 被选为首页方向。B2 在 B 的基础上把叙事拆成 12 拍：**上下
 | 02 | 01 社区 | 点、线、颜色是什么 | 先看颜色，不读节点名 | 这是一张共现地图，不是学科树 |
 | 03 | 01 社区 | 十年里社区变多还是合并 | 只看社区数、边数、modularity | 社区数下降常是图变密、社区合并 |
 | 04 | 01 社区 | 这张图不能告诉你什么 | 找最大的几个点 | 地图适合提假设，不适合下结论 |
-| 05 | 02 放大 | 八个社区里挑哪一个 | 找蓝色的一大团 | 社区决定它和谁一起被研究 |
+| 05 | 02 放大 | 八个社区里挑哪一个 | 找 Pattern recognition 和 Deep learning 所在的一团 | 社区决定它和谁一起被研究 |
 | 06 | 02 放大 | Transformer 和谁连在一起 | 看中心节点和三条线的粗细 | 局部邻居回答“和谁在一起” |
 | 07 | 03 概念 | 一条曲线先看哪三个点 | 找 birth、burst、peak 三条竖线 | 曲线看份额，不看绝对篇数 |
 | 08 | 03 概念 | 为什么是 2015、2019、2022 | 只看规则和绝对篇数的区别 | 事件是语料检测结果，不是现实编年史 |
@@ -66,6 +68,7 @@ B 被选为首页方向。B2 在 B 的基础上把叙事拆成 12 拍：**上下
 - B 的转场靠章节标题；B2 每一拍都有读图任务和一句话，转场靠“问题 → 证据 → 结论”。
 - B 的地图选区是示意圆；B2 换成真实的社区 1 局部裁图，并明确标注“不是严格边界”。
 - B 的时间线是 1995–2023 的全景；B2 单独生成了 2013–2023 的放大曲线，让 birth/burst/peak 三个点真正可读。
+- B2 的邻居图从三节点示意图换成真实的八邻居共现网络，数据来自 2020 年快照；Voltage 等同名歧义概念没有画进来。
 - B2 增加了 Transformer 与 CNN 的同社区对照：同一社区，一个新兴型、一个爆发后衰退，直接回答“宏观结构能不能解释微观命运”。
 
 ## 能不能做成海报

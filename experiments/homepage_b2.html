@@ -188,6 +188,13 @@
   .concept-list { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
   .concept-list li { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: #c7d2e5; font-size: 10px; }
   .panel-note { margin: 15px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .kicker { color: var(--violet); font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .comm-bars { display: grid; gap: 8px; margin-top: 20px; }
+  .comm-bar { display: grid; grid-template-columns: 52mm 1fr 14mm; gap: 9px; align-items: center; }
+  .comm-label { color: #c7d2e5; font-size: 9pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .comm-track { height: 12px; border-radius: 99px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+  .comm-track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--violet), var(--cyan)); }
+  .comm-count { color: #fff; font-size: 9pt; font-weight: 700; text-align: right; }
 
   .radial { width: 100%; height: auto; display: block; }
   .radial text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
@@ -317,6 +324,8 @@
   @media (max-width: 520px) {
     .hero-title { font-size: 28px; }
     .hero-lead { font-size: 15px; }
+    .act-head h2 { font-size: 25px; }
+    h3.beat-q { font-size: 22px; }
     .metrics { grid-template-columns: repeat(2, 1fr); }
     .eval-grid { grid-template-columns: 1fr; }
     .dock-label { font-size: 11px; }
@@ -399,7 +408,7 @@
       <h3 class="beat-q">这张图上，点、线、颜色分别是什么？</h3>
       <div class="cue"><b>看这里</b><span>先看颜色，不要急着读节点名字。同一种颜色，代表这些概念经常出现在同一批论文里。</span></div>
       <div class="map-panel">
-        <img src="../poster/assets/map.png" alt="研究社区地图">
+        <img src="map_dark.png" alt="研究社区地图（深色版）">
         <div class="map-caption">500 concepts · 17,661 edges · 8 communities</div>
       </div>
       <div class="legend-row">
@@ -464,20 +473,28 @@
       </div>
       <div class="beat-kicker"><b>BEAT 04</b><span>选区</span></div>
       <h3 class="beat-q">八个社区里，先挑哪一个？</h3>
-      <div class="cue"><b>看这里</b><span>找到蓝色的一大团。它包含 Pattern recognition、Deep learning、CNN，也是 Transformer 所在的社区。</span></div>
+      <div class="cue"><b>看这里</b><span>找到 Pattern recognition 和 Deep learning 所在的一团。它是 Transformer 所在的社区。</span></div>
       <div class="split">
-        <div class="panel community-shot">
-          <img src="map_community1.png" alt="AI/ML 社区的地图局部">
-          <div class="pin"><i></i>社区 1 · 128 concepts</div>
-        </div>
         <div class="panel panel-pad panel-dark">
           <div class="big-number">128</div>
           <div class="big-label">concepts in community 1</div>
+          <div class="comm-bars">
+            <div class="comm-bar"><span class="comm-label">Pattern recognition</span><div class="comm-track"><i style="width:100%"></i></div><span class="comm-count">5,195</span></div>
+            <div class="comm-bar"><span class="comm-label">Artificial neural network</span><div class="comm-track"><i style="width:79%"></i></div><span class="comm-count">4,129</span></div>
+            <div class="comm-bar"><span class="comm-label">Deep learning</span><div class="comm-track"><i style="width:60%"></i></div><span class="comm-count">3,136</span></div>
+            <div class="comm-bar"><span class="comm-label">Image (mathematics)</span><div class="comm-track"><i style="width:48%"></i></div><span class="comm-count">2,513</span></div>
+            <div class="comm-bar"><span class="comm-label">CNN</span><div class="comm-track"><i style="width:36%"></i></div><span class="comm-count">1,901</span></div>
+          </div>
+          <p class="panel-note">按累计论文数排序。社区是共现图上的群，不是正式学科划分。</p>
+        </div>
+        <div class="panel panel-pad panel-dark">
+          <div class="kicker">WHY THIS COMMUNITY</div>
+          <h3 style="margin:8px 0 6px; font-size:24px;">Transformer 不是孤立的点</h3>
           <p class="panel-note">社区 1 的头部概念是 Pattern recognition、Artificial neural network、Deep learning、Image、Convolutional neural network。Transformer 也在这一团里。</p>
           <ul class="concept-list">
             <li>Pattern recognition</li><li>Artificial neural network</li><li>Deep learning</li><li>CNN</li><li>Transformer</li>
           </ul>
-          <p class="panel-note" style="margin-top:20px;">这是地图的局部放大，不是严格的社区边界。坐标和颜色来自 M8 地图；我们只把它当作叙事入口。</p>
+          <p class="panel-note" style="margin-top:20px;">这是叙事入口，不是严格的社区边界。社区只说明“它和谁常一起出现”，不解释“为什么”。</p>
         </div>
       </div>
       <div class="takeaway"><b>一句话</b><span>社区不是背景。它决定了 Transformer <strong>和谁一起被研究</strong>，也为后面的“替代”提供了上下文。</span></div>
@@ -495,26 +512,11 @@
           <div class="big-number" style="font-size:38px;">2015 → 2020</div>
           <div class="big-label">局部邻居的累计共现</div>
           <p class="panel-note">截至 2020 年，和 Transformer 共现最多的三个主题是 Encoder（47 篇）、Language model（42 篇）、Machine translation（39 篇）。</p>
-          <p class="panel-note">这不是“影响力排名”。共现只说明它们一起出现在论文标签里，不说明谁导致谁。</p>
+          <p class="panel-note">这不是“影响力排名”。共现只说明它们一起出现在论文标签里，不说明谁导致谁。图中只保留语义相关的邻居；Voltage 等同名歧义概念没有画进来。</p>
           <div class="line-key"><span><i></i>线宽 = 共现论文数</span><span><i style="background:#fbbf24"></i>中心 = 当前概念</span></div>
         </div>
-        <div class="panel panel-pad">
-          <svg class="radial" viewBox="0 0 560 330" role="img" aria-label="Transformer 局部邻居图">
-            <line x1="280" y1="165" x2="120" y2="72" stroke="#67e8f9" stroke-width="4.6" opacity="0.75"/>
-            <line x1="280" y1="165" x2="452" y2="72" stroke="#67e8f9" stroke-width="4.1" opacity="0.78"/>
-            <line x1="280" y1="165" x2="430" y2="264" stroke="#67e8f9" stroke-width="3.8" opacity="0.72"/>
-            <circle cx="120" cy="72" r="13" fill="#b3e2f5"/>
-            <circle cx="452" cy="72" r="13" fill="#b3e2f5"/>
-            <circle cx="430" cy="264" r="13" fill="#b3e2f5"/>
-            <circle cx="280" cy="165" r="24" fill="#fbbf24" stroke="#0b1220" stroke-width="5"/>
-            <text x="142" y="64" fill="#e8eefb" font-size="16" font-weight="700">Encoder</text>
-            <text x="142" y="84" fill="#9aa9c2" font-size="12">47 篇共标</text>
-            <text x="472" y="64" fill="#e8eefb" font-size="16" font-weight="700" text-anchor="end">Language model</text>
-            <text x="472" y="84" fill="#9aa9c2" font-size="12" text-anchor="end">42 篇共标</text>
-            <text x="450" y="256" fill="#e8eefb" font-size="16" font-weight="700" text-anchor="end">Machine translation</text>
-            <text x="450" y="276" fill="#9aa9c2" font-size="12" text-anchor="end">39 篇共标</text>
-            <text x="280" y="208" fill="#fbbf24" font-size="16" font-weight="800" text-anchor="middle">Transformer</text>
-          </svg>
+        <div class="panel panel-pad" style="display:grid; place-items:center; background:#08111f;">
+          <img class="radial" src="ego_network.svg" alt="Transformer 2020 年局部共现网络">
         </div>
       </div>
       <div class="takeaway"><b>一句话</b><span>局部邻居回答的是<strong>“它和谁在一起”</strong>；下一拍才回答<strong>“它自己什么时候热”</strong>。</span></div>
@@ -677,7 +679,7 @@
   <section class="beat" id="beat-5-1" data-act="5" data-act-name="05 探索" data-label="换你来看">
     <div class="beat-inner">
       <div class="explore">
-        <img class="explore-shot" src="../poster/assets/workbench.png" alt="概念工作台">
+        <img class="explore-shot" src="workbench_demo.png" alt="概念工作台（当前 demo 截图）">
         <div class="act-num" style="color:#c4b5fd;">05 / EXPLORE<span>YOUR TURN</span></div>
         <h3>现在，换你来看。</h3>
         <p>从整张地图开始，或者直接跟一个概念走。两个尺度都保留在完整 demo 里，不是二选一。</p>

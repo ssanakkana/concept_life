@@ -1342,3 +1342,50 @@ uv run python scripts/smoke_demo.py
 **AI 交互**：人类选择 B，提出“这个版本甚至能做成海报”“左右切换还是上下切换”“粒度可以细一点引导”。AI 判断 B2 是长页不是 A1，推荐上下滚动为主、左右按钮控制节奏，并把六幕拆成 12 拍；随后生成静态原型、两张新图、截图和设计说明。
 
 **Commit**：a92771c
+
+## W-20261201-17 · 2026-12-01 · B2 换真实实例与 A1 叙事海报 v2
+
+**目标**：把 B2 首页里的示意图和裁图换成真实数据实例，并参考用户上传的 ScholarRAG A1 海报要素重做一份可直接送印的 Concept Life 海报。
+
+**B2 改动**：
+
+- 研究地图从浅色 `poster/assets/map.png` 换成深色独立地图页截图 `experiments/map_dark.png`，并裁掉截图顶部的浅色应用标题条。
+- 社区 1 从模糊的局部裁图改成真实累计篇数横向条形图：Pattern recognition 5,195、ANN 4,129、Deep learning 3,136、Image 2,513、CNN 1,901。
+- 邻居图从三节点示意图换成真实的八邻居共现网络 `experiments/ego_network.svg`；支持篇数来自 2020 年时间地图，保留 Encoder 47、Language model 42、Machine translation 39 等语义邻居，Voltage 等同名歧义概念不画。
+- 结尾工作台截图换成当前 demo 的 `experiments/workbench_demo.png`。
+- 重新生成 `experiments/homepage_b2.png`（1440 × 9610）和移动端首屏（390 × 844）。
+
+**海报 v2**：
+
+- 新增 `poster/poster_v2.html`：A1 竖版 594 × 841 mm，深色背景，三栏内容加底部 Reproduce / AI / Next 带。
+- 参考海报要素：巨大渐变标题、作者与课程信息、三栏圆角面板、流水线框图、真实地图与工作台截图、图表、指标卡、二维码。
+- 内容结构：问题、Transformer 曲线、五类生命周期、数据、流水线、研究地图、时间地图、局部邻居、证据、替代候选、demo、限制、复现、AI 协作、下一步。
+- 新增素材：`poster/assets/map_dark.png`、`workbench_demo.png`、`ego_network.svg`、`transformer_timeline_zoom.svg`。
+- 产出 `poster/poster_v2.pdf`、`poster/poster_v2_preview.png`、`poster/poster_v2_pdfpreview.png`，并更新 `poster/README.md`。
+- 更新 `docs/DECISIONS.md`：D-039 首页纵向十二拍，D-040 海报 v2 采用 A1 HTML。
+
+**验证**：
+
+- `pdfinfo poster/poster_v2.pdf`：`Pages: 1`，`Page size: 1685.04 x 2383.92 pts (A1)`。
+- Playwright 预览：`poster/poster_v2_preview.png` 为 2245 × 3179；PDF 60 dpi 校验图 1405 × 1987。
+- B2 全页截图：1440 × 9610；移动端 390 × 844。
+- 资源检查：B2 和海报的图片引用全部 `OK`，没有 CDN 或联网资源。
+- 未修改 `app.py`，因此没有重跑 unittest 和 smoke。
+
+**踩坑**：
+
+- 独立地图截图顶部有一条约 78 px 的浅色应用标题条，直接嵌入深色页面会露出白边；必须裁掉。
+- 社区局部裁图会被容器放大到模糊，标签也被截断；改用真实累计篇数的条形图，比裁图更清楚。
+- 海报卡片一开始用固定高度，内容不足时每张卡底部留下大块空白；改成自适应高度后，列内出现大间隙；最终用“三栏 + 底部通栏”重新分配空间。
+- 深色海报正文如果保持 8–9 pt，会在 A1 上偏小且留白过多；正文提到 10–11 pt，标题提到 23 pt，可读性和密度更平衡。
+- Playwright CLI 的 `pdf --paper-format A1` 可以直接输出单页 A1，但需要等待图片加载；加 `--wait-for-timeout 1500`。
+
+**下一步**：
+
+- 人类检查 v2 海报的版式和数字，确认后按 100% A1 彩印或喷绘。
+- B2 首页的“一拍一屏”接入 `page_welcome` 仍未开始。
+- 若海报还要更接近参考图的密度，可把三栏中的部分卡片改成跨栏大图，而不是继续缩小字号。
+
+**AI 交互**：人类指出 B2 里的图片“不太好看”，希望换成实例；并上传 ScholarRAG 的 A1 海报，要求参考要素重做，大小和工具由 AI 决定。AI 把 B2 的浅色地图、裁图和示意图换成深色地图、真实条形图、真实邻居网络和当前工作台截图；选择 A1 HTML/Playwright 方案，做出深色三栏加底部通栏的 v2 海报，并保留旧版。
+
+**Commit**：待提交

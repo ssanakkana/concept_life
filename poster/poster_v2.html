@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Concept Life · Poster v2</title>
+<style>
+  @page { size: A1 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  :root {
+    --bg: #070c17;
+    --card: #0d172b;
+    --card-2: #111d34;
+    --ink: #e8eefb;
+    --muted: #9aa9c2;
+    --line: rgba(148, 163, 184, 0.22);
+    --violet: #a78bfa;
+    --cyan: #22d3ee;
+    --mint: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  body {
+    width: 594mm;
+    height: 841mm;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .poster {
+    width: 594mm;
+    height: 841mm;
+    padding: 11mm;
+    display: flex;
+    flex-direction: column;
+    gap: 6mm;
+    background:
+      radial-gradient(260mm 190mm at 8% -4%, rgba(139, 92, 246, 0.20), transparent 62%),
+      radial-gradient(260mm 190mm at 97% 14%, rgba(34, 211, 238, 0.11), transparent 62%),
+      radial-gradient(240mm 200mm at 50% 108%, rgba(52, 211, 153, 0.07), transparent 66%),
+      var(--bg);
+  }
+
+  /* ---------- header ---------- */
+  header {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 92mm;
+    padding: 10mm 12mm 9mm;
+    border: 0.35mm solid rgba(148, 163, 184, 0.22);
+    border-radius: 6mm;
+    background:
+      radial-gradient(150mm 130mm at 84% 10%, rgba(34, 211, 238, 0.18), transparent 68%),
+      radial-gradient(170mm 160mm at 2% 108%, rgba(139, 92, 246, 0.30), transparent 68%),
+      linear-gradient(118deg, #080d19 0%, #131d3c 55%, #0a2d3b 100%);
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    right: -22mm;
+    top: -44mm;
+    width: 150mm;
+    height: 150mm;
+    border: 0.7mm solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 0.6mm;
+    background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+  }
+  .header-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 9mm; height: 100%; }
+  .header-left { display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { color: #8be9fd; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 {
+    margin: 2.2mm 0 1.2mm;
+    font-size: 72pt;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 900;
+    background: linear-gradient(92deg, #f5edff 0%, #a5f3fc 58%, #86efac 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle { margin: 0; color: #d9e4f7; font-size: 17pt; line-height: 1.25; font-weight: 600; }
+  .subtitle-zh { margin: 1.2mm 0 0; color: #aebbd2; font-size: 11.5pt; }
+  .byline { margin-top: 4mm; color: #9fb0c9; font-size: 9.8pt; line-height: 1.5; }
+  .byline strong { color: #fff; font-weight: 700; }
+  .header-right { display: flex; flex-direction: column; justify-content: center; gap: 3mm; }
+  .hstats { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .hstat { padding: 3.2mm 3.6mm; border: 0.3mm solid rgba(255, 255, 255, 0.16); border-radius: 3.2mm; background: rgba(8, 13, 25, 0.34); }
+  .hstat b { display: block; color: #fff; font-size: 18pt; line-height: 1; letter-spacing: -0.02em; }
+  .hstat span { display: block; margin-top: 1.2mm; color: #9fb0c9; font-size: 7pt; }
+  .header-note { color: #8fa3c0; font-size: 8.2pt; line-height: 1.55; border-left: 0.5mm solid var(--cyan); padding-left: 3mm; }
+
+  /* ---------- columns ---------- */
+  main.grid { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 5mm; }
+  .cols { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .bottom-band { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .col { display: flex; flex-direction: column; justify-content: space-between; gap: 5mm; min-height: 0; }
+  .card {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 5mm 5.2mm;
+    border: 0.3mm solid var(--line);
+    border-radius: 4.2mm;
+    background: linear-gradient(155deg, rgba(17, 29, 52, 0.96), rgba(10, 19, 35, 0.98));
+    box-shadow: 0 3mm 10mm rgba(0, 0, 0, 0.16);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 0.55mm;
+    background: linear-gradient(90deg, rgba(167, 139, 250, 0.65), rgba(34, 211, 238, 0.18), transparent 75%);
+    opacity: 0.75;
+  }
+  .card.light {
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.10);
+    background: #f8fafc;
+    box-shadow: 0 3mm 10mm rgba(0, 0, 0, 0.14);
+  }
+  .card.light::before { background: linear-gradient(90deg, #6d5bd0, #0ea5e9, transparent 75%); }
+  .kicker { margin: 0 0 1.4mm; color: var(--cyan); font-size: 8.6pt; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+  .card.light .kicker { color: #0e7490; }
+  .card h2 { margin: 0 0 1.8mm; color: #fff; font-size: 23pt; line-height: 1.14; letter-spacing: -0.025em; font-weight: 800; }
+  .card.light h2 { color: #0f172a; }
+  .lead { margin: 0 0 2.6mm; color: #b7c3d8; font-size: 10.8pt; line-height: 1.55; }
+  .card.light .lead { color: #475569; }
+  .small { margin: 0; color: var(--muted); font-size: 8.8pt; line-height: 1.5; }
+  .card.light .small { color: #64748b; }
+  .small b { color: #e8eefb; }
+  .card.light .small b { color: #0f172a; }
+  .fill { flex: 1 1 auto; }
+
+  .numbered { display: grid; gap: 2.2mm; margin-top: 2mm; }
+  .num-row { display: grid; grid-template-columns: 7mm 1fr; gap: 2.4mm; align-items: start; }
+  .num-badge { width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; color: #08111f; background: linear-gradient(135deg, #c4b5fd, #67e8f9); font-size: 10pt; font-weight: 900; }
+  .num-row p { margin: 0; color: #b7c3d8; font-size: 10pt; line-height: 1.48; }
+  .num-row p b { color: #fff; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.2mm; }
+  .stat { padding: 2.8mm 3mm; border: 0.25mm solid var(--line); border-radius: 2.6mm; background: rgba(8, 13, 25, 0.36); }
+  .stat b { display: block; color: #fff; font-size: 20pt; line-height: 1; letter-spacing: -0.03em; }
+  .stat span { display: block; margin-top: 1.1mm; color: var(--muted); font-size: 8pt; }
+  .card.light .stat { border-color: rgba(15,23,42,0.10); background: rgba(255,255,255,0.72); }
+  .card.light .stat b { color: #0f172a; }
+  .card.light .stat span { color: #64748b; }
+
+  /* timeline */
+  .timeline-card { flex: 0 0 auto; }
+  .timeline-figure { margin: 0; padding: 2.5mm; border-radius: 2.6mm; background: #fffdf8; }
+  .timeline-figure img { display: block; width: 100%; height: auto; }
+  .event-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; margin-top: 2.6mm; }
+  .event { padding: 2.2mm 2.4mm; border-radius: 2.4mm; border: 0.25mm solid var(--line); background: rgba(8,13,25,0.34); }
+  .event b { display: block; font-size: 8pt; letter-spacing: 0.08em; }
+  .event strong { display: block; margin-top: 0.8mm; color: #fff; font-size: 15pt; line-height: 1; }
+  .event span { display: block; margin-top: 0.8mm; color: var(--muted); font-size: 7.5pt; }
+
+  /* bars */
+  .bar-list { display: grid; gap: 2.2mm; margin-top: 2.4mm; }
+  .bar-item { display: grid; grid-template-columns: 26mm 1fr 10mm; gap: 2mm; align-items: center; }
+  .bar-label { color: #c7d2e5; font-size: 9.2pt; }
+  .bar-track { height: 3.2mm; border-radius: 99mm; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+  .bar-track i { display: block; height: 100%; border-radius: 99mm; background: linear-gradient(90deg, #8b5cf6, #22d3ee); }
+  .bar-count { color: #fff; font-size: 9.4pt; font-weight: 700; text-align: right; }
+  .card.light .bar-label { color: #334155; }
+  .card.light .bar-count { color: #0f172a; }
+  .card.light .bar-track { background: #e2e8f0; }
+
+  /* pipeline */
+  .pipe { display: grid; gap: 1.2mm; margin-top: 1.2mm; }
+  .pipe-stage { display: grid; grid-template-columns: 22mm 1fr; gap: 2.4mm; align-items: center; }
+  .pipe-label { color: var(--violet); font-size: 7.6pt; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pipe-box { padding: 2.2mm 2.6mm; border: 0.25mm solid var(--line); border-radius: 2.4mm; background: rgba(8, 13, 25, 0.36); color: #c7d2e5; font-size: 8.6pt; line-height: 1.4; }
+  .pipe-box b { color: #fff; }
+  .pipe-chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .pipe-chip { padding: 1.1mm 2mm; border: 0.25mm solid rgba(34, 211, 238, 0.26); border-radius: 99mm; background: rgba(34, 211, 238, 0.06); color: #b7e8f5; font-size: 7.9pt; }
+  .pipe-arrow { color: rgba(148, 163, 184, 0.5); font-size: 8pt; line-height: 0.9; text-align: center; }
+
+  /* map */
+  .map-card { flex: 0 0 auto; }
+  .map-figure { margin: 0; border-radius: 2.8mm; overflow: hidden; border: 0.25mm solid var(--line); background: #08111f; }
+  .map-figure img { display: block; width: 100%; height: auto; }
+  .map-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; margin-top: 2.2mm; }
+  .map-stat { padding: 2mm 1.6mm; border: 0.25mm solid var(--line); border-radius: 2.2mm; background: rgba(8,13,25,0.34); text-align: center; }
+  .map-stat b { display: block; color: #fff; font-size: 14pt; line-height: 1; }
+  .map-stat span { display: block; margin-top: 0.8mm; color: var(--muted); font-size: 7pt; }
+
+  /* time */
+  .time-card { flex: 0 0 auto; }
+  .time-flow { display: flex; align-items: stretch; gap: 0; margin-top: 1.4mm; }
+  .time-cell { flex: 1; padding: 2.6mm 2mm; border: 0.25mm solid var(--line); border-radius: 2.6mm; background: rgba(8,13,25,0.34); text-align: center; }
+  .time-cell .year { color: var(--cyan); font-size: 8pt; font-weight: 800; letter-spacing: 0.08em; }
+  .time-cell b { display: block; margin-top: 0.8mm; color: #fff; font-size: 26pt; line-height: 1; letter-spacing: -0.04em; }
+  .time-cell span { display: block; margin-top: 0.8mm; color: var(--muted); font-size: 7.2pt; }
+  .time-cell em { display: block; margin-top: 1.2mm; color: #8be9fd; font-size: 7pt; font-style: normal; }
+  .time-arrow { flex: 0 0 6mm; display: grid; place-items: center; color: var(--violet); font-size: 9pt; }
+
+  /* ego */
+  .ego-card { flex: 0 0 auto; }
+  .ego-figure { margin: 0; border-radius: 2.6mm; overflow: hidden; background: #08111f; border: 0.25mm solid var(--line); }
+  .ego-figure img { display: block; width: 100%; height: auto; }
+
+  /* evidence */
+  .evidence-card { flex: 0 0 auto; }
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm; margin-top: 1.6mm; }
+  .metric { padding: 2.6mm 2.8mm; border: 0.25mm solid var(--line); border-radius: 2.6mm; background: rgba(8,13,25,0.34); }
+  .metric b { display: block; color: #fff; font-size: 20pt; line-height: 1; letter-spacing: -0.03em; }
+  .metric span { display: block; margin-top: 1mm; color: var(--muted); font-size: 7.6pt; }
+  .metric.accent b { color: var(--mint); }
+
+  /* replacement */
+  .replace-card { flex: 0 0 auto; }
+  .replace-row { padding: 2.6mm 2.8mm; border: 0.25mm solid var(--line); border-radius: 2.6mm; background: rgba(8,13,25,0.34); margin-top: 1.8mm; }
+  .replace-pair { display: flex; align-items: center; gap: 1.8mm; flex-wrap: wrap; font-size: 11.5pt; font-weight: 700; }
+  .replace-pair .old { color: #c4b5fd; }
+  .replace-pair .new { color: #67e8f9; }
+  .replace-pair .arrow { color: var(--muted); font-weight: 400; }
+  .replace-row p { margin: 1mm 0 0; color: var(--muted); font-size: 7.8pt; }
+  .replace-row p b { color: #fff; }
+
+  /* demo */
+  .demo-card { flex: 0 0 auto; }
+  .demo-figure { margin: 0; border-radius: 2.6mm; overflow: hidden; border: 0.25mm solid var(--line); background: #08111f; }
+  .demo-figure img { display: block; width: 100%; height: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.4mm; margin-top: 2mm; }
+  .chip { padding: 1.1mm 2mm; border: 0.25mm solid rgba(148,163,184,0.28); border-radius: 99mm; color: #c7d2e5; font-size: 7.8pt; background: rgba(8,13,25,0.34); }
+
+  /* limits */
+  .limits-card { flex: 0 0 auto; }
+  .limit-list { display: grid; gap: 2.2mm; margin-top: 2mm; }
+  .limit { display: grid; grid-template-columns: 1.6mm 1fr; gap: 2.2mm; align-items: start; }
+  .limit i { display: block; width: 1.6mm; height: 1.6mm; border-radius: 50%; margin-top: 1.2mm; background: var(--amber); }
+  .limit p { margin: 0; color: #b7c3d8; font-size: 9pt; line-height: 1.48; }
+  .limit p b { color: #fff; }
+
+  /* footer */
+  footer {
+    flex: 0 0 74mm;
+    display: grid;
+    grid-template-columns: 1.45fr 0.55fr;
+    gap: 6mm;
+    padding: 5mm 6mm;
+    border: 0.35mm solid var(--line);
+    border-radius: 5mm;
+    background:
+      radial-gradient(180mm 100mm at 0% 0%, rgba(139, 92, 246, 0.22), transparent 68%),
+      radial-gradient(160mm 100mm at 100% 100%, rgba(34, 211, 238, 0.12), transparent 70%),
+      linear-gradient(120deg, #0d172b, #0b2230);
+  }
+  .closing-left { display: flex; flex-direction: column; justify-content: center; }
+  .closing-left h2 { margin: 1mm 0 1.4mm; color: #fff; font-size: 24pt; line-height: 1.1; letter-spacing: -0.03em; }
+  .closing-left p { margin: 0; max-width: 300mm; color: #b7c3d8; font-size: 9.2pt; line-height: 1.5; }
+  .closing-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; margin-top: 3mm; }
+  .closing-step { padding: 2.4mm 2.6mm; border: 0.25mm solid var(--line); border-radius: 2.4mm; background: rgba(8,13,25,0.34); }
+  .closing-step b { display: block; color: var(--cyan); font-size: 7pt; letter-spacing: 0.1em; }
+  .closing-step strong { display: block; margin-top: 0.8mm; color: #fff; font-size: 13pt; line-height: 1; }
+  .closing-step span { display: block; margin-top: 0.9mm; color: var(--muted); font-size: 6.8pt; }
+  .closing-right { display: flex; align-items: center; gap: 4mm; }
+  .qr { width: 28mm; height: 28mm; padding: 1.2mm; border-radius: 2mm; background: #fff; }
+  .qr img { display: block; width: 100%; height: 100%; }
+  .repo { color: var(--muted); font-size: 7.8pt; line-height: 1.55; }
+  .repo b { display: block; color: #fff; font-size: 9pt; margin-bottom: 0.8mm; }
+  .repo .tiny { margin-top: 1.4mm; color: #7f8ea8; font-size: 6.8pt; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <div class="header-grid">
+      <div class="header-left">
+        <div class="eyebrow">AI3602 Data Mining · Final Project · 2026 Fall</div>
+        <h1>Concept Life</h1>
+        <p class="subtitle">From paper search to concept search</p>
+        <p class="subtitle-zh">学术概念的一生：从兴起到爆发、衰退、复活与替代</p>
+        <p class="byline"><strong>张涵宁</strong> · 上海交通大学 浦江国际学院<br>Acemap 42k 语料 · 时序挖掘 · 图结构 · 可解释 demo</p>
+      </div>
+      <div class="header-right">
+        <div class="hstats">
+          <div class="hstat"><b>42,460</b><span>CS papers</span></div>
+          <div class="hstat"><b>10,957</b><span>concepts</span></div>
+          <div class="hstat"><b>3,003</b><span>lifecycle events</span></div>
+          <div class="hstat"><b>1995–2023</b><span>analysis window</span></div>
+        </div>
+        <p class="header-note">一个概念什么时候出现、何时爆发、是否衰退，下一步会被谁替代？搜索给论文列表，Concept Life 给一条可追问的生命线。</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <div class="cols">
+    <!-- column 1 -->
+    <section class="col">
+      <div class="card">
+        <p class="kicker">01 / The problem</p>
+        <h2>Search finds papers.<br>It does not explain a concept's life.</h2>
+        <p class="lead">学术搜索返回论文列表，却很难回答一个概念的生命周期。我们把“论文检索”换成“概念检索”。</p>
+        <div class="numbered">
+          <div class="num-row"><span class="num-badge">1</span><p><b>Detect.</b> 从论文标签中检测 birth / burst / peak / decline / dormancy / revival / death。</p></div>
+          <div class="num-row"><span class="num-badge">2</span><p><b>Predict.</b> 预测下一阶段的上升概念、候选替代对和未来共现边。</p></div>
+          <div class="num-row"><span class="num-badge">3</span><p><b>Explain.</b> 把事件、社区、替代和预测组织成以概念为中心的交互工作台。</p></div>
+        </div>
+      </div>
+
+      <div class="card timeline-card">
+        <p class="kicker">02 / One concept's life</p>
+        <h2>A curve, not a paper list.</h2>
+        <figure class="timeline-figure">
+          <img src="assets/transformer_timeline_zoom.svg" alt="Transformer 2013–2023 年份额曲线">
+        </figure>
+        <div class="event-row">
+          <div class="event"><b style="color:#0ea5e9;">BIRTH</b><strong>2015</strong><span>首次达到最少篇数</span></div>
+          <div class="event"><b style="color:#f59e0b;">BURST</b><strong>2019</strong><span>份额异常上升</span></div>
+          <div class="event"><b style="color:#ef4444;">PEAK</b><strong>2022</strong><span>峰值占比 4.93%</span></div>
+        </div>
+        <div class="stat-row" style="grid-template-columns:repeat(3,1fr); margin-top:2.2mm;">
+          <div class="stat"><b>969</b><span>papers · 2015–2023</span></div>
+          <div class="stat"><b>4.93%</b><span>peak share</span></div>
+          <div class="stat"><b>新兴型</b><span>lifecycle cluster</span></div>
+        </div>
+        <p class="small" style="margin-top:2.2mm;">折线是占当年论文总数的比例，不是绝对篇数。2015 是语料中的 birth，不是 Transformer 在现实世界的发明年。</p>
+      </div>
+
+      <div class="card">
+        <p class="kicker">03 / Five lifecycle shapes</p>
+        <h2>Not every concept has the same fate.</h2>
+        <p class="lead">对 1,791 个可聚类概念做形状聚类，使用 span、active ratio、peak position、decline speed 等 11 个特征，不把绝对年份或论文总数放进去。</p>
+        <div class="bar-list">
+          <div class="bar-item"><span class="bar-label">昙花一现</span><div class="bar-track"><i style="width:100%"></i></div><span class="bar-count">781</span></div>
+          <div class="bar-item"><span class="bar-label">新兴型</span><div class="bar-track"><i style="width:60%"></i></div><span class="bar-count">465</span></div>
+          <div class="bar-item"><span class="bar-label">衰退型</span><div class="bar-track"><i style="width:42%"></i></div><span class="bar-count">331</span></div>
+          <div class="bar-item"><span class="bar-label">爆发后衰退</span><div class="bar-track"><i style="width:23%"></i></div><span class="bar-count">177</span></div>
+          <div class="bar-item"><span class="bar-label">复活型</span><div class="bar-track"><i style="width:6%"></i></div><span class="bar-count">37</span></div>
+        </div>
+        <p class="small" style="margin-top:2.6mm;">K-means, k=5, silhouette 0.285。类型名是描述性标签，不是现实世界成败的金标。</p>
+      </div>
+
+      <div class="card">
+        <p class="kicker">04 / Data</p>
+        <h2>42k papers, 11k concepts, 30 years.</h2>
+        <p class="lead">数据来自 Acemap 学术索引：170 个查询、67,896 条原始记录，领域过滤和去重后得到 42,460 篇 CS 论文、10,957 个概念。</p>
+        <div class="stat-row">
+          <div class="stat"><b>170</b><span>Acemap queries</span></div>
+          <div class="stat"><b>99.5%</b><span>CS coverage</span></div>
+          <div class="stat"><b>97.4%</b><span>DOI present</span></div>
+          <div class="stat"><b>0</b><span>runtime API calls</span></div>
+        </div>
+        <p class="small" style="margin-top:2.4mm;">所有频率按当年论文总数归一化：<b>s(c,t) = n(c,t) / N(t)</b>。语料在增长，原始计数会把“语料变大”误判成“概念变热”。</p>
+        <div class="chips" style="margin-top:2.4mm;">
+          <span class="chip">Acemap</span><span class="chip">1995–2023</span><span class="chip">share-normalized</span><span class="chip">offline</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- column 2 -->
+    <section class="col">
+      <div class="card">
+        <p class="kicker">05 / Pipeline</p>
+        <h2>From a paper graph<br>to a lifecycle signal.</h2>
+        <p class="lead">一条离线管线，从原始响应走到可交互的工作台。每步都有命令、产物和测试。</p>
+        <div class="pipe">
+          <div class="pipe-stage"><div class="pipe-label">Input</div><div class="pipe-box"><b>Acemap</b> · 170 queries · 67,896 raw records → <b>42,460 papers</b> · 10,957 concepts</div></div>
+          <div class="pipe-arrow">▼</div>
+          <div class="pipe-stage"><div class="pipe-label">Signal</div><div class="pipe-chips"><span class="pipe-chip">share s(c,t)</span><span class="pipe-chip">events</span><span class="pipe-chip">lifecycle clusters</span></div></div>
+          <div class="pipe-arrow">▼</div>
+          <div class="pipe-stage"><div class="pipe-label">Structure</div><div class="pipe-chips"><span class="pipe-chip">co-occurrence graph</span><span class="pipe-chip">Louvain communities</span><span class="pipe-chip">time map</span></div></div>
+          <div class="pipe-arrow">▼</div>
+          <div class="pipe-stage"><div class="pipe-label">Prediction</div><div class="pipe-chips"><span class="pipe-chip">replacement candidates</span><span class="pipe-chip">trend forecast</span><span class="pipe-chip">link prediction</span></div></div>
+          <div class="pipe-arrow">▼</div>
+          <div class="pipe-stage"><div class="pipe-label">Story</div><div class="pipe-chips"><span class="pipe-chip">research map</span><span class="pipe-chip">time map</span><span class="pipe-chip">concept workbench</span></div></div>
+        </div>
+        <p class="small" style="margin-top:2.4mm;">Burst 用 3 年 z-score 加绝对/相对下限；peak、decline、dormancy、revival 用份额和 gap 规则。预测严格按时间切分。</p>
+      </div>
+
+      <div class="card map-card">
+        <p class="kicker">06 / Research map</p>
+        <h2>The landscape behind the labels.</h2>
+        <figure class="map-figure">
+          <img src="assets/map_dark.png" alt="研究社区地图">
+        </figure>
+        <div class="map-stats">
+          <div class="map-stat"><b>500</b><span>nodes</span></div>
+          <div class="map-stat"><b>17,661</b><span>edges</span></div>
+          <div class="map-stat"><b>8</b><span>communities</span></div>
+          <div class="map-stat"><b>0.328</b><span>modularity</span></div>
+        </div>
+        <p class="small" style="margin-top:2mm;">地图展示 top 300 节点和每节点最强 6 条边。颜色是 Louvain 社区，不是正式学科分类。betweenness 最高的常是 Set、Process、Benchmark 这类泛概念，它们是“交通枢纽”，不一定是跨领域桥梁。</p>
+      </div>
+
+      <div class="card time-card">
+        <p class="kicker">07 / Time map</p>
+        <h2>Communities merge,<br>not disappear.</h2>
+        <div class="time-flow">
+          <div class="time-cell"><span class="year">2010</span><b>33</b><span>communities</span><em>447 edges</em></div>
+          <div class="time-arrow">→</div>
+          <div class="time-cell"><span class="year">2015</span><b>16</b><span>communities</span><em>1,522 edges</em></div>
+          <div class="time-arrow">→</div>
+          <div class="time-cell"><span class="year">2020</span><b>9</b><span>communities</span><em>9,853 edges</em></div>
+        </div>
+        <p class="small" style="margin-top:2.2mm;">固定 top 500 节点宇宙，避免“新节点出生”把社区数抬高。社区数下降主要是图变密、社区合并；modularity 从 0.792 降到 0.386。</p>
+      </div>
+
+      <div class="card ego-card">
+        <p class="kicker">08 / From map to concept</p>
+        <h2>A node is a neighborhood.</h2>
+        <figure class="ego-figure">
+          <img src="assets/ego_network.svg" alt="Transformer 局部共现网络">
+        </figure>
+        <p class="small" style="margin-top:1.6mm;">Transformer 在 2020 年有 9 个共现邻居；图中保留语义相关的 8 个。Encoder 47 篇、Language model 42 篇、Machine translation 39 篇。Voltage 等同名歧义概念未画。</p>
+      </div>
+
+    </section>
+
+    <!-- column 3 -->
+    <section class="col">
+      <div class="card evidence-card">
+        <p class="kicker">09 / Evidence</p>
+        <h2>Every claim has a baseline.</h2>
+        <p class="lead">黄金案例、人工复核、时间回测和随机基线。不是“图好看”，而是“比基线好”。</p>
+        <div class="metric-grid">
+          <div class="metric accent"><b>30/30</b><span>golden-case event checks</span></div>
+          <div class="metric"><b>0.60 / 0.45</b><span>replacement P@10 / P@20</span></div>
+          <div class="metric"><b>0.200</b><span>trend P@10 · 3 windows</span></div>
+          <div class="metric"><b>0.033</b><span>random baseline P@10</span></div>
+          <div class="metric"><b>0.850</b><span>link RA AUC · 500 concepts</span></div>
+          <div class="metric"><b>0.656</b><span>early-life accuracy · 5-fold</span></div>
+        </div>
+        <p class="small" style="margin-top:2.2mm;">Replacement 的 20 对标签由 1 人 + AI 辅助复核，最终人工确认；不包装成双人独立金标。链路预测 AP 0.415、P@20 0.933。</p>
+      </div>
+
+      <div class="card replace-card">
+        <p class="kicker">10 / Replacement</p>
+        <h2>Candidates, not causality.</h2>
+        <div class="replace-row">
+          <div class="replace-pair"><span class="old">Machine translation</span><span class="arrow">→</span><span class="new">Transformer</span></div>
+          <p>2018 peak → 2019 new · corr <b>−0.89</b> · 76 supporting papers</p>
+        </div>
+        <div class="replace-row">
+          <div class="replace-pair"><span class="old">Cryptocurrency</span><span class="arrow">→</span><span class="new">Blockchain</span></div>
+          <p>2016 peak → 2016 new · corr <b>−0.82</b> · 63 supporting papers</p>
+        </div>
+        <p class="small" style="margin-top:2mm;">共现支持、Jaccard、负相关和末期反超共同生成候选。相关为负只说明“此消彼长”，不能说明“谁导致谁”。</p>
+      </div>
+
+      <div class="card demo-card">
+        <p class="kicker">11 / Demo</p>
+        <h2>One concept, seven lenses.</h2>
+        <figure class="demo-figure">
+          <img src="assets/workbench_demo.png" alt="概念工作台">
+        </figure>
+        <div class="chips">
+          <span class="chip">概念工作台</span><span class="chip">研究版图</span><span class="chip">预测与验证</span><span class="chip">数据与方法</span><span class="chip">离线</span>
+        </div>
+        <p class="small" style="margin-top:1.8mm;">同一页组合时间线、事件、生命周期类型、社区位置、替代候选、时间感知扩展和链路预测。13 个并列页面收进 5 个工作区。AppTest 和浏览器交互均通过。</p>
+      </div>
+
+      <div class="card limits-card">
+        <p class="kicker">12 / Limits</p>
+        <h2>Signal is real; claims stay small.</h2>
+        <div class="limit-list">
+          <div class="limit"><i></i><p><b>事件是语料相对的。</b>42k 语料里只有 3 个 death；“死亡”只能写成“在语料中消失”，不能写成现实世界消亡。</p></div>
+          <div class="limit"><i></i><p><b>候选替代不是因果。</b>共现相似度偏向互补概念；真正的替代需要引用或文本信号，仍需人工复核。</p></div>
+          <div class="limit"><i></i><p><b>扩量改变故事。</b>Acemap 从 42k 扩到 338k 后，2024/2025 覆盖改善，但旧黄金案例从 30/30 降到 15/30；重标后 26/26。主结果仍是 42k。</p></div>
+          <div class="limit"><i></i><p><b>近期缺口。</b>Acemap 2025 索引滞后、2026 缺失；OpenAlex 样本只做对照，不把两套 concepts 直接混成一条序列。</p></div>
+        </div>
+      </div>
+
+    </section>
+    </div>
+
+    <section class="bottom-band">
+      <div class="card">
+        <p class="kicker">13 / Reproduce</p>
+        <h2>One repository,<br>one offline pipeline.</h2>
+        <div class="pipe" style="margin-top:0.6mm;">
+          <div class="pipe-stage"><div class="pipe-label">Run</div><div class="pipe-box"><b>uv run streamlit run src/concept_life/app.py</b></div></div>
+        </div>
+        <div class="chips" style="margin-top:2mm;">
+          <span class="chip">crawl</span><span class="chip">m0</span><span class="chip">m2</span><span class="chip">m3</span><span class="chip">m5</span><span class="chip">m8–m10</span><span class="chip">app</span>
+        </div>
+        <p class="small" style="margin-top:2.2mm;">演示只读预计算产物，不调用 API；每一步都有命令、产物和测试。<b>52 tests · 5 workspaces · 100% offline.</b></p>
+      </div>
+
+      <div class="card">
+        <p class="kicker">14 / AI collaboration</p>
+        <h2>Every decision<br>leaves a trail.</h2>
+        <p class="lead">AI 承担主要实现，人类负责方向、验收和复核。下一个 AI 不需要重新猜上下文。</p>
+        <div class="numbered">
+          <div class="num-row"><span class="num-badge">1</span><p><b>Direction.</b> 人类选题、设边界、决定哪些结论不能下。</p></div>
+          <div class="num-row"><span class="num-badge">2</span><p><b>Implementation.</b> AI 写代码、跑实验、生成图表和文档。</p></div>
+          <div class="num-row"><span class="num-badge">3</span><p><b>Verification.</b> 黄金案例、时间切分、AppTest、浏览器交互。</p></div>
+        </div>
+        <p class="small" style="margin-top:2mm;">记录入口：AGENTS.md · WORKLOG · DECISIONS · PITFALLS · IDEAS。每个 commit 对应一条工作日志。</p>
+      </div>
+
+      <div class="card">
+        <p class="kicker">15 / Next</p>
+        <h2>From 42k to a living corpus.</h2>
+        <p class="lead">扩量不是替换主结果，而是敏感性分析。旧阈值在 338k 上会漂移，重标后才有可比性。</p>
+        <div class="bar-list">
+          <div class="bar-item"><span class="bar-label">42k golden</span><div class="bar-track"><i style="width:100%"></i></div><span class="bar-count">30/30</span></div>
+          <div class="bar-item"><span class="bar-label">338k old cases</span><div class="bar-track"><i style="width:50%"></i></div><span class="bar-count">15/30</span></div>
+          <div class="bar-item"><span class="bar-label">338k retuned</span><div class="bar-track"><i style="width:87%"></i></div><span class="bar-count">26/26</span></div>
+        </div>
+        <p class="small" style="margin-top:2.2mm;">26/26 是重标后的 26 项检查，不是原始 30 项。Acemap 2025 滞后、2026 缺失；OpenAlex 204k 样本只做 2024–2025 对照，不混 concepts。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="closing-left">
+      <p class="kicker" style="margin-bottom:0.4mm;">The takeaway</p>
+      <h2>Search returns papers. Concept Life returns a story.</h2>
+      <p>从 paper search 到 concept search：先检测生命周期，再用图结构解释邻域，最后把预测放进一个人能追问、能复核的交互工作台。</p>
+      <div class="closing-steps">
+        <div class="closing-step"><b>01 DETECT</b><strong>3,003 events</strong><span>birth · burst · peak · decline · revival</span></div>
+        <div class="closing-step"><b>02 PREDICT</b><strong>0.200 P@10</strong><span>trend · 0.60 replacement P@10</span></div>
+        <div class="closing-step"><b>03 EXPLAIN</b><strong>8 communities</strong><span>one concept-centric workbench</span></div>
+      </div>
+    </div>
+    <div class="closing-right">
+      <div class="qr"><img src="assets/repo_qr.png" alt="GitHub QR"></div>
+      <div class="repo"><b>github.com/ssanakkana/concept_life</b>代码 · 数据产物 · 复现实验 · AI 工作日志<div class="tiny">AI3602 Data Mining · 2026 Fall<br>张涵宁 · 上海交通大学 浦江国际学院<br>52 tests · 5 workspaces · 0 runtime LLM calls</div></div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
