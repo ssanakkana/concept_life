@@ -262,17 +262,30 @@ def first_visit_theme() -> None:
           [class*="st-key-first_visit_step_"] .stExpander summary :is(p, [data-testid="stMarkdownContainer"]) {
             color: inherit;
           }
-          .st-key-guide_timeline_actions .stExpander details { border: 0; }
-          .st-key-guide_timeline_actions .stExpander:has(details:not([open])) {
+          :is(.st-key-guide_timeline_actions, .st-key-guide_map_panel) .stExpander details { border: 0; }
+          :is(.st-key-guide_timeline_actions, .st-key-guide_map_panel) .stExpander:has(details:not([open])) {
             width: fit-content;
             max-width: 100%;
           }
           .st-key-guide_timeline_actions .stExpander summary,
-          .st-key-guide_timeline_actions .stButton button {
+          .st-key-guide_timeline_actions .stButton button,
+          .st-key-guide_map_panel .stExpander summary {
             border-radius: 10px;
             min-height: 42px;
             padding: 0.5rem 0.8rem;
           }
+          .st-key-guide_map_panel button[data-variant="segmented_control"] {
+            min-height: 42px;
+            color: #f7fbff;
+            background: #3d536d;
+            border-color: #9cb2cf;
+          }
+          .st-key-guide_map_panel .stButtonGroup button[data-variant="segmented_control"][aria-checked="true"] {
+            background: #276b89;
+            border-color: #92ddf8;
+            font-weight: 700;
+          }
+          .st-key-guide_map_panel button[data-variant="segmented_control"] p { color: inherit; }
         </style>
         """,
         unsafe_allow_html=True,

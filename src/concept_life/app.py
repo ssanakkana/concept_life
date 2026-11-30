@@ -294,8 +294,9 @@ def explain_workbench_event(
         st.caption("依据为 Acemap 学术索引的年度论文统计，以及项目的事件判断规则。")
 
 
-def set_guide_step(step: int) -> None:
+def set_guide_step(step: int, *, direct_map: bool = False) -> None:
     st.session_state["guide_step"] = step
+    st.session_state["guide_map_direct"] = direct_map
 
 
 def open_workbench(concept: tuple[str, str] | None, topic: str | None = None) -> None:
@@ -316,19 +317,14 @@ def open_time_map() -> None:
 
 
 def welcome_map_preview() -> None:
-    payload = load_time_map()
-    first, last = payload["years"][0], payload["years"][-1]
-    first_count = payload["snapshots"][str(first)]["stats"]["nodes"]
-    last_count = payload["snapshots"][str(last)]["stats"]["nodes"]
     with st.container(key="home_map_preview", border=True):
         introduction, action = st.columns([3, 2], vertical_alignment="center")
         with introduction:
             st.subheader("研究版图")
-            st.write("把常在同一篇论文里出现的研究主题连起来，看看它们的联系如何随时间变化。")
-            st.caption(f"{first} 年 → {last} 年 · 有连线的概念从 {first_count:,} 个增至 {last_count:,} 个")
+            st.write("Transformer 和哪些研究主题一起出现？切换年份，看看它们的联系怎么变。")
         with action:
             with st.container(horizontal=True, horizontal_alignment="right"):
-                st.button("查看版图演化", on_click=open_time_map)
+                st.button("看研究版图示例", on_click=set_guide_step, args=(2,), kwargs={"direct_map": True})
 
 
 def map_neighbors(nodes: pd.DataFrame, edges: pd.DataFrame, concept_id: str) -> pd.DataFrame:
@@ -345,39 +341,102 @@ def map_neighbors(nodes: pd.DataFrame, edges: pd.DataFrame, concept_id: str) -> 
     return result.sort_values("support", ascending=False).drop_duplicates("name")
 
 
+def guide_map_snapshots(concept_id: str, topics: dict[str, str]) -> tuple[dict[int, dict[str, int]], int]:
+    payload = load_time_map()
+    years = sorted(payload["years"])
+    snapshots = payload["snapshots"]
+    topic_ids = {
+        node["id"]: topics[node["name"]]
+        for node in snapshots[str(years[-1])]["nodes"]
+        if node["name"] in topics
+    }
+    counts_by_year = {}
+    for year in years:
+        counts = {}
+        for link in snapshots[str(year)]["links"]:
+            source, target = link["source"], link["target"]
+            if source == concept_id and target in topic_ids:
+                counts[topic_ids[target]] = link["support"]
+            elif target == concept_id and source in topic_ids:
+                counts[topic_ids[source]] = link["support"]
+        if counts:
+            counts_by_year[year] = counts
+    return counts_by_year, payload["config"]["min_support"]
+
+
+def render_guide_map(name: str, examples: list[tuple[str, int | None]], max_support: int) -> None:
+    center_y = (len(examples) - 1) / 2
+    edges = pd.DataFrame(examples, columns=["name", "support"]).assign(
+        x=0, end_x=1, y=center_y, end_y=range(len(examples)),
+    )
+    edges = edges.dropna(subset=["support"]).copy()
+    edges["label"] = [f"{row.name} · {int(row.support):,} 篇" for row in edges.itertuples()]
+    base = alt.Chart(edges)
+    x = alt.Scale(domain=[-0.26, 2.48])
+    y = alt.Scale(domain=[-0.6, len(examples) - 0.4], reverse=True)
+    lines = base.mark_rule(color="#67e8f9", opacity=0.8).encode(
+        x=alt.X("x:Q", axis=None, scale=x), x2="end_x:Q", y=alt.Y("y:Q", axis=None, scale=y), y2="end_y:Q",
+        strokeWidth=alt.StrokeWidth("support:Q", scale=alt.Scale(domain=[0, max_support], range=[1.5, 5]), legend=None),
+    )
+    endpoints = base.mark_circle(color="#b3e2f5", size=130, opacity=1).encode(
+        x="end_x:Q", y="end_y:Q", tooltip=[alt.Tooltip("name:N", title="研究主题"), alt.Tooltip("support:Q", title="共标篇数")],
+    )
+    labels = base.mark_text(align="left", dx=12, fontSize=14, color="#e8eefb").encode(
+        x="end_x:Q", y="end_y:Q", text="label:N",
+    )
+    center = alt.Chart(pd.DataFrame([{"x": 0, "y": center_y, "name": name}]))
+    main_node = center.mark_circle(color="#fbbf24", size=225, opacity=1).encode(x="x:Q", y="y:Q")
+    main_label = center.mark_text(align="left", dx=-13, dy=-23, fontSize=14, fontWeight="bold", color="#e8eefb").encode(
+        x="x:Q", y="y:Q", text="name:N",
+    )
+    description = f"{name} 的连线。" + "，".join(edges["label"])
+    chart = (lines + endpoints + labels + main_node + main_label).properties(height=156, description=description)
+    st.altair_chart(chart.configure(background="transparent").configure_view(strokeOpacity=0), width="stretch", theme=None)
+
+
 def guide_research_map(concept_id: str, name: str) -> None:
-    st.title(f"谁常和 {name} 一起出现？")
-    st.write("研究版图把概念画成点。如果两个概念常被标在同一篇论文上，就用一条线把它们连起来。")
-    neighbors = map_neighbors(load_map_nodes(), load_map_edges(), concept_id)
-    examples = neighbors[neighbors["name"].isin(("Encoder", "Language model", "Machine translation"))]
-    if name != "Transformer" or examples.empty:
-        examples = neighbors.head(3)
+    st.title(f"{name} 和谁一起出现？")
+    if name == "Transformer":
+        st.caption("Transformer 是一种常用于处理文字和图像的 AI 模型结构。")
+    st.write("每个点是一个研究主题。如果足够多篇论文同时标了两个主题，我们就用一条线把它们连起来。")
+    topics = {"Machine translation": "机器翻译", "Encoder": "编码器", "Language model": "语言模型"}
+    if name == "Transformer":
+        snapshots, min_support = guide_map_snapshots(concept_id, topics)
+        if len(snapshots) > 1:
+            first, last = next(iter(snapshots)), next(reversed(snapshots))
+            max_support = max(max(counts.values()) for counts in snapshots.values())
+            with st.container(key="guide_map_panel", border=True):
+                year = st.segmented_control(
+                    "切换年份", [first, last], default=first, required=True,
+                    format_func=lambda year: f"{year} 年", key="guide_map_year",
+                )
+                counts = snapshots[year]
+                render_guide_map(name, [(topic, counts.get(topic)) for topic in topics.values()], max_support)
+                if year == first:
+                    st.write(f"试试点「{last} 年」，看看哪些连线发生了变化。")
+                else:
+                    added = [
+                        f"**{topic}**（{count:,} 篇）"
+                        for topic, count in counts.items()
+                        if topic not in snapshots[first]
+                    ]
+                    if added:
+                        st.write(f"到 **{last} 年**，{name} 又和{'、'.join(added)}连在一起。")
+                    else:
+                        st.write(f"看看截至 **{last} 年**，每条线上的篇数有什么变化。")
+                st.caption("这里只看三个与文字处理相关的主题。篇数是截至所选年份的累计值，篇数越多，线越粗。")
+                with st.expander("这些线是怎么算出来的？"):
+                    st.write(f"我们数的是同时带有两个主题标签的论文。累计至少有 **{min_support} 篇**，版图才画这条线。")
+                    st.caption("论文标签来自 Acemap 学术索引。连线表示两个主题在这批论文中一起出现。")
+            return
+
+    examples = map_neighbors(load_map_nodes(), load_map_edges(), concept_id).head(3)
     if examples.empty:
         st.info("这份研究版图暂无此概念的局部连线。")
         return
-    st.caption("下图挑了几个邻居做示例。线越粗，共标的论文越多。")
-    edges = examples.reset_index(drop=True).assign(
-        x=0, end_x=1, y=(len(examples) - 1) / 2, end_y=range(len(examples))
-    )
-    display_names = {"Encoder": "编码器", "Language model": "语言模型", "Machine translation": "机器翻译"}
-    edges["label"] = [f"{display_names.get(row.name, row.name)} · {row.support:,} 篇" for row in edges.itertuples()]
-    base = alt.Chart(edges)
-    x = alt.Scale(domain=[-0.27, 2.53])
-    y = alt.Scale(domain=[-0.6, len(edges) - 0.4])
-    lines = base.mark_rule(color="#67e8f9", opacity=0.65).encode(
-        x=alt.X("x:Q", axis=None, scale=x), x2="end_x:Q", y=alt.Y("y:Q", axis=None, scale=y), y2="end_y:Q",
-        strokeWidth=alt.StrokeWidth("support:Q", scale=alt.Scale(range=[1.5, 4]), legend=None),
-    )
-    endpoints = base.mark_circle(color="#b3e2f5", size=86).encode(
-        x="end_x:Q", y="end_y:Q", tooltip=[alt.Tooltip("name:N", title="概念"), alt.Tooltip("support:Q", title="共标篇数")],
-    )
-    labels = base.mark_text(align="left", dx=10, color="#e8eefb").encode(x="end_x:Q", y="end_y:Q", text="label:N")
-    center = alt.Chart(pd.DataFrame([{"x": 0, "y": (len(edges) - 1) / 2, "name": name}]))
-    main_node = center.mark_circle(color="#fbbf24", size=195).encode(x="x:Q", y="y:Q")
-    main_label = center.mark_text(align="left", dx=-18, dy=-17, color="#e8eefb").encode(x="x:Q", y="y:Q", text="name:N")
-    chart = (lines + endpoints + labels + main_node + main_label).properties(height=168)
-    st.altair_chart(chart.configure(background="transparent").configure_view(strokeOpacity=0), width="stretch", theme=None)
-    st.caption("一起出现是按论文标签统计的。可以展开论文示例，核对标签实际指的是什么。")
+    labels = [(topics.get(row.name, row.name), row.support) for row in examples.itertuples()]
+    render_guide_map(name, labels, int(examples["support"].max()))
+    st.caption("图中挑了几个邻居做示例。线越粗，同时标了这两个主题的论文越多。")
     if (DATA_DIR / "papers.jsonl").exists():
         with st.expander("共现篇数是怎么来的？"):
             first = examples.iloc[0]
@@ -431,9 +490,13 @@ def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict,
         return
 
     options = concept_options(series, limit=300)
+    direct_map = step == 2 and st.session_state.get("guide_map_direct", False)
     with st.container(key=f"first_visit_step_{step}"):
-        ui.guide_progress(step)
-        st.button("返回首页" if step == 1 else "上一步", on_click=set_guide_step, args=(step - 1,))
+        if direct_map:
+            st.button("返回首页", on_click=set_guide_step, args=(0,))
+        else:
+            ui.guide_progress(step)
+            st.button("返回首页" if step == 1 else "上一步", on_click=set_guide_step, args=(step - 1,))
         if not options:
             st.info("当前数据还没有可展示的概念。")
             return
@@ -444,7 +507,10 @@ def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict,
             return
         if step == 2:
             guide_research_map(concept_id, name)
-            st.button("下一步 · 看预测怎么验证", type="primary", on_click=set_guide_step, args=(3,))
+            if direct_map:
+                st.button("打开完整时间地图", on_click=open_time_map)
+            else:
+                st.button("下一步 · 看预测怎么验证", type="primary", on_click=set_guide_step, args=(3,))
             return
         guide_link_prediction(concept_id, name)
         change, explore = st.columns(2)
