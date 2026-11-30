@@ -62,8 +62,10 @@ concept_life/
 │   ├── m11.json              # M11 配置：年代窗口、demo 查询、PMI 参数
 │   ├── m12.json              # M12 配置：时间地图快照年、边阈值、Louvain 参数
 │   ├── m1_scale.json         # M13 扩量配置：独立缓存和输出目录
+│   ├── m2_scale.json         # M13 扩量事件配置：birth_min_count=3
 │   ├── queries_scale.json    # M13 356 个查询：基础 170 + 扩展 186
-│   ├── golden_cases.json     # 9 个黄金案例的期望年份范围
+│   ├── golden_cases.json     # 42k 的 9 个黄金案例
+│   ├── golden_cases_scale.json # 338k 专用的 9 个黄金案例
 │   └── queries.json          # 170 个抓取查询，分 seeds/classic/recent
 ├── docs/
 │   ├── PLAN.md               # M0 到 M12 的阶段、任务、验收标准
@@ -196,7 +198,9 @@ concept_life/
 | `m12_time_map.py` | 在 M8 top 300 节点上生成 2010-2020 逐年累计快照 | 不重排布局，不改变 M8 的图 |
 | `m12.json` | M12 快照年、边阈值、Louvain 参数 | 不改变 M10 的快照 |
 | `m1_scale.json` | M13 扩量缓存、输出和领域过滤 | 不改变主 `data/processed` |
+| `m2_scale.json` | M13 扩量事件配置，birth_min_count=3 | 不改变 42k 的 M2 配置 |
 | `queries_scale.json` | 356 个基础 + 扩展查询 | 不保证每个查询都有足量结果 |
+| `golden_cases_scale.json` | 338k 专用黄金案例范围 | 不替代 42k 的 `golden_cases.json` |
 | `build_scale_queries.py` | 合并查询并做大小写去重 | 不调用 API |
 | `research_map.py` | 研究地图和时间地图的 HTML 渲染、D3 内联 | 不计算图，不读原始响应 |
 | `time_map_template.html` | 时间地图的滑块、播放、聚焦和标签层 | 不写数据，不调用 API |
@@ -591,7 +595,7 @@ uv run python scripts/data_report.py --papers data/processed_scale/papers.jsonl 
 
 本次结果：7,025 个响应文件，702,275 条原始记录，约 6.15GB；解析出 338,432 篇论文、22,452 个概念。2010 年 2,514 篇，2015 年 7,538 篇，2020 年 40,590 篇，2024 年 21,417 篇，2025 年 9,656 篇，2026 年 0 篇。2014–2024 共 300,237 篇。
 
-扩量语料不能直接替换主结果：现有 M2 阈值下黄金案例通过 15/30，而 42k 主数据是 30/30；社区数、链路预测、社区演化都发生了结构性变化。完整重跑结果见 `docs/SCALE_RUN_20261130.md`。见 `D-030`、`P-069`、`P-070`、`P-071`。
+扩量语料不能直接替换主结果：旧 42k 黄金案例在 338k 上只通过 15/30；新增 `configs/m2_scale.json`（birth_min_count=3）和 `configs/golden_cases_scale.json` 后，338k 专用检查 26/26，42k 的 30/30 保留不变。社区数、链路预测、社区演化仍发生了结构性变化。完整重跑结果见 `docs/SCALE_RUN_20261130.md`。见 `D-030`、`P-069`、`P-070`、`P-071`。
 
 ## 产物格式
 
@@ -720,7 +724,7 @@ uv run python -m unittest discover -s tests -v
 - 社区演化的节点宇宙固定为 top 500，出生事件被低估；社区编号每个快照独立；modularity 下降受图变密影响，不能直接说社区质量下降。见 `D-027`、`P-060`、`P-062`。
 - 时间感知检索只支持 level ≥2 的具体概念，泛概念不在图谱里；10 年窗口是折中，空列表表示当年没有邻居；它只做查询扩展，不替代 Acemap 的论文排序。见 `D-028`、`P-063`、`P-064`。
 - 时间地图沿用 M8 的 top 300 节点，2010 只有 158 个有边的节点，少于 M10 的 top 500 快照；两套社区数不能直接比较。颜色固定为 2020 社区，不是当年 Louvain 编号；动态社区换色和链式追踪还没做。见 `D-029`、`P-066`、`P-067`。
-- 扩量语料 338,432 篇只放在 `feature/scale-corpus` 分支，没有替换主数据。现有 M2 阈值下黄金案例只通过 15/30；扩大语料不等于结论更好，见 `D-030`、`P-070`、`docs/SCALE_RUN_20261130.md`。
+- 扩量语料 338,432 篇只放在 `feature/scale-corpus` 分支，没有替换主数据。旧 42k 黄金案例在 338k 上只通过 15/30；338k 有专用的 `m2_scale.json` 和 `golden_cases_scale.json`，专用检查 26/26，但这不是同一套金标。见 `D-030`、`P-070`、`docs/SCALE_RUN_20261130.md`。
 - Acemap 扩量后 2024 有 21,417 篇、2025 有 9,656 篇，2026 为 0；2025 仍是索引滞后，2026 必须另接数据源，见 `P-071`、`docs/DATA_SOURCES.md`。
 - demo 已实现，见 M4 到 M13；海报和两分钟讲稿还没做。
 
