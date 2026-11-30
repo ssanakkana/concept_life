@@ -219,6 +219,10 @@ def first_visit_theme() -> None:
           [data-testid="stSidebarOpenButton"] { display: none !important; }
           [data-testid="stMainBlockContainer"], .block-container { max-width: 880px; }
           .st-key-first_visit_welcome { padding-top: clamp(1rem, 8vh, 5rem); }
+          .st-key-home_map_preview {
+            background: rgba(23, 39, 59, 0.72);
+            border-color: #536b8a;
+          }
           [class*="st-key-first_visit_step_"] { animation: cl-guide-enter 180ms ease-out both; }
           @keyframes cl-guide-enter {
             from { opacity: 0.65; transform: translateY(5px); }
@@ -257,6 +261,17 @@ def first_visit_theme() -> None:
             :is(p, [data-testid="stMarkdownContainer"]),
           [class*="st-key-first_visit_step_"] .stExpander summary :is(p, [data-testid="stMarkdownContainer"]) {
             color: inherit;
+          }
+          .st-key-guide_timeline_actions .stExpander details { border: 0; }
+          .st-key-guide_timeline_actions .stExpander:has(details:not([open])) {
+            width: fit-content;
+            max-width: 100%;
+          }
+          .st-key-guide_timeline_actions .stExpander summary,
+          .st-key-guide_timeline_actions .stButton button {
+            border-radius: 10px;
+            min-height: 42px;
+            padding: 0.5rem 0.8rem;
           }
         </style>
         """,

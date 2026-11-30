@@ -309,6 +309,28 @@ def open_workbench(concept: tuple[str, str] | None, topic: str | None = None) ->
         st.session_state["workbench_pending_topic"] = topic
 
 
+def open_time_map() -> None:
+    st.session_state["workspace"] = "研究版图"
+    set_guide_step(0)
+    st.session_state["landscape_time_map_visit"] = 1 + st.session_state.get("landscape_time_map_visit", 0)
+
+
+def welcome_map_preview() -> None:
+    payload = load_time_map()
+    first, last = payload["years"][0], payload["years"][-1]
+    first_count = payload["snapshots"][str(first)]["stats"]["nodes"]
+    last_count = payload["snapshots"][str(last)]["stats"]["nodes"]
+    with st.container(key="home_map_preview", border=True):
+        introduction, action = st.columns([3, 2], vertical_alignment="center")
+        with introduction:
+            st.subheader("研究版图")
+            st.write("把常在同一篇论文里出现的研究主题连起来，看看它们的联系如何随时间变化。")
+            st.caption(f"{first} 年 → {last} 年 · 有连线的概念从 {first_count:,} 个增至 {last_count:,} 个")
+        with action:
+            with st.container(horizontal=True, horizontal_alignment="right"):
+                st.button("查看版图演化", on_click=open_time_map)
+
+
 def map_neighbors(nodes: pd.DataFrame, edges: pd.DataFrame, concept_id: str) -> pd.DataFrame:
     rows = []
     left = edges[edges["source"] == concept_id]
@@ -405,6 +427,7 @@ def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict,
             st.write("我们用论文追踪研究主题怎么变化、彼此有什么联系，以及哪些主题以后可能一起出现。")
             st.button("带我看一个例子", type="primary", on_click=set_guide_step, args=(1,))
             st.caption(f"Concept Life · 基于 {paper_count:,} 篇论文")
+            welcome_map_preview()
         return
 
     options = concept_options(series, limit=300)
@@ -418,7 +441,6 @@ def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict,
         concept_id, name = selected
         if step == 1:
             guide_timeline(series, events, event_config, selected)
-            st.button("下一步 · 看研究版图", type="primary", on_click=set_guide_step, args=(2,))
             return
         if step == 2:
             guide_research_map(concept_id, name)
@@ -455,9 +477,15 @@ def guide_timeline(series: pd.DataFrame, events: pd.DataFrame, config: dict, sel
             )
     render_concept_timeline(frame, event_rows, highlight, show_title=False)
     st.caption("首次出现是我们在数据里最早检测到这个概念的年份。爆发是占比突然升高。达峰是占比达到最高点。")
-    if not event_rows.empty:
-        title = "为什么判成爆发？" if highlight else "怎么看关键年份？"
-        explain_workbench_event(frame, event_rows, config, None, title=title)
+    with st.container(key="guide_timeline_actions"):
+        explanation, next_step = st.columns([3, 2], vertical_alignment="top")
+        with explanation:
+            if not event_rows.empty:
+                title = "为什么判成爆发？" if highlight else "怎么看关键年份？"
+                explain_workbench_event(frame, event_rows, config, None, title=title)
+        with next_step:
+            with st.container(horizontal=True, horizontal_alignment="right"):
+                st.button("下一步 · 看研究版图", type="primary", on_click=set_guide_step, args=(2,))
 
 
 def queue_workbench_topic() -> None:
@@ -1005,6 +1033,7 @@ def page_time_map(*, show_header: bool = True) -> None:
     years = payload["years"]
     snapshots = payload["snapshots"]
     anchor_years = [years[0], years[len(years) // 2], years[-1]]
+    st.caption("拖动地图上的年份滑块，看研究概念和连线怎样逐年增加。")
     columns = st.columns(len(anchor_years))
     for column, year in zip(columns, anchor_years):
         stats = snapshots[str(year)]["stats"]
@@ -1609,7 +1638,12 @@ def page_landscape() -> None:
         "先看整张地图，再沿时间看社区怎么长出来；单页保留地图、时间地图、生命周期类型和社区演化四个视角。",
         ["Louvain 社区", "2010–2020 快照", "逐年时间地图", "桥接概念"],
     )
-    tabs = st.tabs(["研究地图", "时间地图", "生命周期类型", "社区演化", "时间感知检索"])
+    time_map_visit = st.session_state.get("landscape_time_map_visit", 0)
+    tabs = st.tabs(
+        ["研究地图", "时间地图", "生命周期类型", "社区演化", "时间感知检索"],
+        default="时间地图" if time_map_visit else "研究地图",
+        key=f"landscape_views_{time_map_visit}",
+    )
     with tabs[0]:
         page_map(show_header=False)
     with tabs[1]:
