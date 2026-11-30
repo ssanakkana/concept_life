@@ -27,17 +27,13 @@ def main() -> int:
     app = AppTest.from_file(str(APP), default_timeout=60)
     app.run()
     assert app.sidebar.radio[0].value == "首页"
-    next(button for button in app.button if button.label == "看研究版图示例").click().run()
+    next(button for button in app.button if button.label == "带我看研究版图").click().run()
     assert not app.exception
     assert app.sidebar.radio[0].value == "首页"
-    year = app.button_group(key="guide_map_year")
-    assert year.value == 2018
-    year.set_value(2020).run()
-    assert not app.exception
-    assert any("语言模型**（42 篇）" in item.value for item in app.markdown)
+    assert any('data-mode="preview"' in item.proto.srcdoc for item in app.get("iframe"))
+    assert any(item.value == "研究主题怎么连成一张图？" for item in app.title)
     next(button for button in app.button if button.label == "返回首页").click().run()
-    next(button for button in app.button if button.label == "看研究版图示例").click().run()
-    assert app.button_group(key="guide_map_year").value == 2018
+    next(button for button in app.button if button.label == "带我看研究版图").click().run()
     next(button for button in app.button if button.label == "打开完整时间地图").click().run()
     assert not app.exception
     assert app.sidebar.radio[0].value == "研究版图"

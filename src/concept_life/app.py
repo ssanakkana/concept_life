@@ -294,9 +294,9 @@ def explain_workbench_event(
         st.caption("依据为 Acemap 学术索引的年度论文统计，以及项目的事件判断规则。")
 
 
-def set_guide_step(step: int, *, direct_map: bool = False) -> None:
+def set_guide_step(step: int) -> None:
     st.session_state["guide_step"] = step
-    st.session_state["guide_map_direct"] = direct_map
+    st.session_state["guide_global_map_open"] = False
 
 
 def open_workbench(concept: tuple[str, str] | None, topic: str | None = None) -> None:
@@ -316,15 +316,31 @@ def open_time_map() -> None:
     st.session_state["landscape_time_map_visit"] = 1 + st.session_state.get("landscape_time_map_visit", 0)
 
 
+def open_global_map_example() -> None:
+    st.session_state["guide_global_map_open"] = True
+
+
 def welcome_map_preview() -> None:
     with st.container(key="home_map_preview", border=True):
         introduction, action = st.columns([3, 2], vertical_alignment="center")
         with introduction:
             st.subheader("研究版图")
-            st.write("Transformer 和哪些研究主题一起出现？切换年份，看看它们的联系怎么变。")
+            st.write("哪些研究主题常在论文里一起出现？换个年份，看看整张研究地图怎么变。")
         with action:
             with st.container(horizontal=True, horizontal_alignment="right"):
-                st.button("看研究版图示例", on_click=set_guide_step, args=(2,), kwargs={"direct_map": True})
+                st.button("带我看研究版图", on_click=open_global_map_example)
+
+
+def guide_global_map() -> None:
+    with st.container(key="first_visit_step_global_map"):
+        st.button("返回首页", on_click=set_guide_step, args=(0,))
+        st.title("研究主题怎么连成一张图？")
+        st.write("点代表研究主题，线表示两个主题常出现在同一篇论文里，颜色用来区分研究群组。")
+        st.write("**切换年份**，看看图上多了多少主题和连线。")
+        map_html = render_time_map_html(DATA_DIR / "time_map_snapshots.json", inline_d3=True, preview=True)
+        st.iframe(map_html, height=386, tab_index=0, alt="全局研究版图的两个年份对照")
+        st.caption("图展示截至所选年份的累计结果。颜色沿用最后一年的分组，方便对照。")
+        st.button("打开完整时间地图", on_click=open_time_map)
 
 
 def map_neighbors(nodes: pd.DataFrame, edges: pd.DataFrame, concept_id: str) -> pd.DataFrame:
@@ -479,6 +495,9 @@ def guide_link_prediction(concept_id: str, name: str) -> None:
 
 def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict, paper_count: int) -> None:
     ui.first_visit_theme()
+    if st.session_state.get("guide_global_map_open", False):
+        guide_global_map()
+        return
     step = st.session_state.get("guide_step", 0)
     if step == 0:
         with st.container(key="first_visit_welcome"):
@@ -490,13 +509,9 @@ def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict,
         return
 
     options = concept_options(series, limit=300)
-    direct_map = step == 2 and st.session_state.get("guide_map_direct", False)
     with st.container(key=f"first_visit_step_{step}"):
-        if direct_map:
-            st.button("返回首页", on_click=set_guide_step, args=(0,))
-        else:
-            ui.guide_progress(step)
-            st.button("返回首页" if step == 1 else "上一步", on_click=set_guide_step, args=(step - 1,))
+        ui.guide_progress(step)
+        st.button("返回首页" if step == 1 else "上一步", on_click=set_guide_step, args=(step - 1,))
         if not options:
             st.info("当前数据还没有可展示的概念。")
             return
@@ -507,10 +522,7 @@ def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict,
             return
         if step == 2:
             guide_research_map(concept_id, name)
-            if direct_map:
-                st.button("打开完整时间地图", on_click=open_time_map)
-            else:
-                st.button("下一步 · 看预测怎么验证", type="primary", on_click=set_guide_step, args=(3,))
+            st.button("下一步 · 看预测怎么验证", type="primary", on_click=set_guide_step, args=(3,))
             return
         guide_link_prediction(concept_id, name)
         change, explore = st.columns(2)
