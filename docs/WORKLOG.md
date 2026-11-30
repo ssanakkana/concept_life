@@ -1446,3 +1446,42 @@ uv run python scripts/smoke_demo.py
 **AI 交互**：人类指出 v2/v3 海报“中间空白大”“太琐碎”，要求先学习海报怎么做、顶部放 logo/大标题、每个框只放最核心内容。AI 先查了海报设计原则（标题块、hero figure、字数、层级、留白），再重写为 v4：一个主图、三个支撑块、一个底部条；同时把设计原则和减法清单写入 `poster/DESIGN_NOTES.md`。
 
 **Commit**：7950448
+
+## W-20261201-19 · 2026-12-01 · 把 B 线性叙事接入首页
+
+**目标**：把 B 的线性叙事从静态原型接进 `page_welcome`，让首页按“动机 → 社区地图 → 放大到概念 → 概念一生 → 替代与预测 → 自由探索”走，而不是原来的概念优先 4 步。
+
+**做了什么**：
+
+- 首页 hero 改成两个问题并列：研究社区怎么发展、一个概念怎么发展；首屏明确“同一个研究对象 · 宏观与微观”。
+- 新增 `guide_macro_map`：第二拍独立展示全局时间地图 preview，补充 M8 的 500 个概念、17,661 条边、8 个社区、modularity 0.328。
+- 第三拍复用 `guide_research_map`，从整张地图放大到 Transformer 的局部邻居。
+- 第四拍复用 `guide_timeline`，看 Transformer 的生命周期曲线；下一步改到“替代与预测”。
+- 新增 `guide_connect`：先列候选替代（优先匹配当前概念，不足两条时补全局示例），再复用 `guide_link_prediction` 做链路预测回测，保留“候选不是因果”的措辞。
+- 第六拍提供两个同等入口：研究版图、概念工作台。
+- `ui.guide_progress` 支持自定义 labels；首页使用 6 拍进度。
+- 删除旧的 `welcome_map_preview`、`open_global_map_example`、`guide_global_map` 和 `guide_global_map_open` 分支。
+- 更新 `scripts/smoke_demo.py`，覆盖 6 拍完整路径和五个工作区。
+- 更新 `README.md`、`docs/PLAN.md`、`docs/DEMO_NARRATIVE.md`、`docs/IDEAS.md`、`docs/DECISIONS.md`。
+
+**验证**：
+
+- `uv run python scripts/smoke_demo.py`：首页 B 线性叙事 0 exception，首页、总览、概念工作台、研究版图、预测与验证、数据与方法均为 0 exception。
+- `uv run python -m unittest discover -s tests -v`：`Ran 52 tests`，`OK`。
+- 浏览器打开 `http://localhost:8501`，首页 hero 显示两个问题和两个入口；截图 `experiments/homepage_b_live.png`。
+- `python -m py_compile src/concept_life/app.py src/concept_life/ui.py scripts/smoke_demo.py` 通过。
+
+**踩坑**：
+
+- `page_welcome` 已经用 `first_visit_step_{step}` 包了一层容器，`guide_macro_map` 内部再用 `first_visit_step_1` 会触发 `StreamlitDuplicateElementKey`；去掉内层容器。
+- 删掉内层 `with` 后整块缩进错误，需要整体 dedent。
+- 旧 smoke 测试仍在点“带我看研究版图”“带我看一个例子”，必须同步改成新按钮名，否则测试会找不到按钮。
+
+**下一步**：
+
+- 部署/演示前再走一遍浏览器 6 拍，重点看第二拍 iframe 高度和第四拍“下一步”按钮位置。
+- 如果现场讲解需要更细的节奏，再按 B2 把 6 拍拆成 12 拍，不改 `guide_step` 语义。
+
+**AI 交互**：人类要求把 B 合并进主 demo，并 push、merge 到 main。AI 先把 B 的六幕映射到现有组件，新增 `guide_macro_map` 和 `guide_connect`，重排首页步骤，更新 smoke 测试和文档，跑通 52 个测试和全页冒烟。
+
+**Commit**：待提交

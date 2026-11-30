@@ -27,30 +27,26 @@ def main() -> int:
     app = AppTest.from_file(str(APP), default_timeout=60)
     app.run()
     assert app.sidebar.radio[0].value == "首页"
-    next(button for button in app.button if button.label == "带我看研究版图").click().run()
+    next(button for button in app.button if button.label == "从整张地图开始").click().run()
     assert not app.exception
     assert app.sidebar.radio[0].value == "首页"
     assert any('data-mode="preview"' in item.proto.srcdoc for item in app.get("iframe"))
-    assert any(item.value == "研究主题怎么连成一张图？" for item in app.title)
-    next(button for button in app.button if button.label == "返回首页").click().run()
-    next(button for button in app.button if button.label == "带我看研究版图").click().run()
-    next(button for button in app.button if button.label == "打开完整时间地图").click().run()
+    assert any(item.value == "先看整张地图：研究是怎么聚成社区的" for item in app.title)
+    next(button for button in app.button if button.label == "下一步 · 放大到一个概念").click().run()
     assert not app.exception
-    assert app.sidebar.radio[0].value == "研究版图"
-    assert any("拖动地图上的年份滑块" in item.value for item in app.caption)
-    print("首页研究版图示例: 0 exception(s)")
-    app.sidebar.radio[0].set_value("首页").run()
-    next(button for button in app.button if button.label == "带我看一个例子").click().run()
+    assert any(item.value == "Transformer 和谁一起出现？" for item in app.title)
+    next(button for button in app.button if button.label == "下一步 · 看它的一生").click().run()
     assert not app.exception
-    next(button for button in app.button if button.label == "下一步 · 看研究版图").click().run()
+    assert any(item.value == "Transformer 是什么时候受到关注的？" for item in app.title)
+    next(button for button in app.button if button.label == "下一步 · 看替代与预测").click().run()
     assert not app.exception
-    assert app.button_group(key="guide_map_year").value == 2018
-    next(button for button in app.button if button.label == "下一步 · 看预测怎么验证").click().run()
+    assert any(item.value == "宏观结构，能不能解释微观命运？" for item in app.title)
+    assert any(item.value == "候选替代" for item in app.subheader)
+    next(button for button in app.button if button.label == "下一步 · 自由探索").click().run()
     assert not app.exception
-    assert any(button.label == "换个概念" for button in app.button)
-    assert any(expander.label == "揭晓后来发生了什么" for expander in app.expander)
-    print("三步引导: 0 exception(s)")
-    next(button for button in app.button if button.label == "打开概念工作台").click().run()
+    assert any(item.value == "现在，换你来看。" for item in app.title)
+    print("首页 B 线性叙事: 0 exception(s)")
+    next(button for button in app.button if button.label == "进入概念工作台").click().run()
     assert not app.exception
     assert app.sidebar.radio[0].value == "概念工作台"
     assert any("共现邻居" in item.value for item in app.caption)

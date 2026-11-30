@@ -296,8 +296,8 @@ def first_visit_theme() -> None:
     )
 
 
-def guide_progress(step: int) -> None:
-    labels = ("看变化", "看研究版图", "看预测怎么验证")
+def guide_progress(step: int, labels: tuple[str, ...] | None = None) -> None:
+    labels = labels or ("看变化", "看研究版图", "看预测怎么验证")
     entries = []
     for index, label in enumerate(labels, start=1):
         current = ' aria-current="step"' if index == step else ""

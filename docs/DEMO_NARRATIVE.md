@@ -1,6 +1,6 @@
 # 首页叙事：宏观社区地图与微观概念生命周期
 
-状态：B 已被选为首页方向；B2 静态原型见 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。尚未接入 `page_welcome`。日期：2026-12-01。
+状态：B 已接入 `page_welcome`，当前是 6 拍线性叙事；B2 静态原型见 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`，作为更细粒度的设计参考。日期：2026-12-01。
 
 ## 背景
 
@@ -105,9 +105,13 @@ B2 相对 B 的具体改动：
 
 B2 不是 A1 海报：宽高比约 1:6.7，适合屏幕长页或长图分享；A1 继续用 `poster/poster.pdf`。如果要把 B 的叙事放进海报，需要三栏重排，不是缩印。
 
+## 接入实现（2026-12-01）
+
+`page_welcome` 现在按 6 拍实现：两个问题 → 社区地图 → 放大到概念 → 概念的一生 → 替代与预测 → 自由探索。每一步是一屏，使用 Streamlit 原生容器和按钮；全局地图复用时间地图 preview，局部邻居复用 `guide_research_map`，时间线复用 `guide_timeline`，替代与预测新增 `guide_connect`。B2 的 12 拍保留为设计参考，不在本次接入中展开。
+
 ## 待定
 
-- 正式接入用“一拍一屏”还是“整页滚动 + 锚点”？课程演示优先一拍一屏，见 `experiments/homepage_b2.md`。
+- 是否把 6 拍再拆成 B2 的 12 拍？当前先保证现场演示稳定和 AppTest 可测。
 - 首页是否只对第一次访问显示线性叙事，之后直接进入 Map + Inspector？
 - 地图点击联动用 D3 postMessage，还是先用 Altair 轻量地图做选择器？
 - 默认概念是否固定 Transformer，还是允许在首页换概念？

@@ -359,3 +359,13 @@ Streamlit 读取当前本地 M8 节点、边和社区汇总，渲染 `experiment
 备选：Mike Morrison 的 #betterposter 中央大结论版式；经典三栏多卡片版式。v4 取两者之间：保留大标题和 hero 图，但用三个支撑块补上下文，不把海报做成 mini-manuscript。
 
 后果：v4 文件为 `poster/poster_v4.pptx`、`poster_v4.pdf`、`poster_v4_preview.png`；设计原则和减法清单见 `poster/DESIGN_NOTES.md`。v2/v3 的源文件从工作区移除，历史留在 git。海报不再承载 AI 协作、复现命令、路线图和完整评测表。
+
+## D-042 首页按 B 六拍接入，不直接铺 12 拍
+
+背景：B2 静态原型有 5 幕 12 拍，更适合连续滚动；Streamlit 每次交互 rerun，直接铺 12 拍会让状态、滚动位置和 AppTest 都变复杂。
+
+决定：`page_welcome` 先接入 6 拍：两个问题 → 社区地图 → 放大到概念 → 概念的一生 → 替代与预测 → 自由探索。每一拍是一屏，复用现有 `guide_research_map`、`guide_timeline`、`guide_link_prediction`，新增 `guide_macro_map` 和 `guide_connect`。B2 的 12 拍保留为设计参考。
+
+备选：一次铺满 12 拍；用独立 HTML iframe 承载 B2 并回传路由。前者状态复杂，后者会和 Streamlit 路由耦合，先不采用。
+
+后果：首页在保持 B 叙事顺序的同时可被 AppTest 覆盖。后续如果现场演示需要更细的节奏，再把 6 拍拆成 12 拍，不改变 `guide_step` 的语义。

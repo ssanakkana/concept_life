@@ -294,9 +294,11 @@ def explain_workbench_event(
         st.caption("依据为 Acemap 学术索引的年度论文统计，以及项目的事件判断规则。")
 
 
+GUIDE_LABELS = ("两个问题", "社区地图", "放大到概念", "概念的一生", "替代与预测", "自由探索")
+
+
 def set_guide_step(step: int) -> None:
     st.session_state["guide_step"] = step
-    st.session_state["guide_global_map_open"] = False
 
 
 def open_workbench(concept: tuple[str, str] | None, topic: str | None = None) -> None:
@@ -316,32 +318,26 @@ def open_time_map() -> None:
     st.session_state["landscape_time_map_visit"] = 1 + st.session_state.get("landscape_time_map_visit", 0)
 
 
-def open_global_map_example() -> None:
-    st.session_state["guide_global_map_open"] = True
-
-
-def welcome_map_preview() -> None:
-    with st.container(key="home_map_preview", border=True):
-        introduction, action = st.columns([3, 2], vertical_alignment="center")
-        with introduction:
-            st.subheader("研究版图")
-            st.write("哪些研究主题常在论文里一起出现？换个年份，看看整张研究地图怎么变。")
-        with action:
-            with st.container(horizontal=True, horizontal_alignment="right"):
-                st.button("带我看研究版图", on_click=open_global_map_example)
-
-
-def guide_global_map() -> None:
-    with st.container(key="first_visit_step_global_map"):
-        st.button("返回首页", on_click=set_guide_step, args=(0,))
-        st.title("研究主题怎么连成一张图？")
-        st.write("点代表研究主题，线表示两个主题常出现在同一篇论文里，颜色用来区分研究群组。")
-        st.write("**切换年份**，看看图上多了多少主题和连线。")
-        map_html = render_time_map_html(DATA_DIR / "time_map_snapshots.json", inline_d3=True, preview=True)
-        st.iframe(map_html, height=386, tab_index=0, alt="全局研究版图的两个年份对照")
-        st.caption("图展示截至所选年份的累计结果。颜色沿用最后一年的分组，方便对照。")
+def guide_macro_map() -> None:
+    st.title("先看整张地图：研究是怎么聚成社区的")
+    st.write("点代表研究主题，线表示两个主题常出现在同一篇论文里，颜色用来区分研究群组。")
+    st.write("**切换年份**，看看图上多了多少主题和连线。")
+    map_html = render_time_map_html(DATA_DIR / "time_map_snapshots.json", inline_d3=True, preview=True)
+    st.iframe(map_html, height=386, tab_index=0, alt="全局研究版图的两个年份对照")
+    st.caption(
+        "时间地图展示 2010–2020 的累计快照，颜色固定为最后一年的分组，方便对照。"
+        "完整 M8 地图的节点宇宙是 500 个高频概念。"
+    )
+    summary = load_community_summary()
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("高频概念", f"{summary['n_nodes_full']:,}")
+    c2.metric("共现边", f"{summary['n_edges_full']:,}")
+    c3.metric("社区", summary["n_communities"])
+    c4.metric("modularity", f"{summary['modularity']:.3f}")
+    st.caption("社区是共现图上的群，不是正式学科划分。社区数下降常是图变密、社区合并。")
+    with st.container(horizontal=True):
         st.button("打开完整时间地图", on_click=open_time_map)
-
+        st.button("下一步 · 放大到一个概念", type="primary", on_click=set_guide_step, args=(2,))
 
 def map_neighbors(nodes: pd.DataFrame, edges: pd.DataFrame, concept_id: str) -> pd.DataFrame:
     rows = []
@@ -495,44 +491,94 @@ def guide_link_prediction(concept_id: str, name: str) -> None:
 
 def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict, paper_count: int) -> None:
     ui.first_visit_theme()
-    if st.session_state.get("guide_global_map_open", False):
-        guide_global_map()
-        return
     step = st.session_state.get("guide_step", 0)
     if step == 0:
         with st.container(key="first_visit_welcome"):
-            st.title("一个学术概念，是怎么火起来的？")
-            st.write("我们用论文追踪研究主题怎么变化、彼此有什么联系，以及哪些主题以后可能一起出现。")
-            st.button("带我看一个例子", type="primary", on_click=set_guide_step, args=(1,))
-            st.caption(f"Concept Life · 基于 {paper_count:,} 篇论文")
-            welcome_map_preview()
+            st.markdown('<div class="cl-eyebrow">WHY WE BUILT THIS</div>', unsafe_allow_html=True)
+            st.markdown(
+                "<h1>我们不只想看一个概念。<br>我们想看它所在的世界。</h1>",
+                unsafe_allow_html=True,
+            )
+            st.write("做这个项目时，我们一开始就有两个问题。它们不是主问题和副问题，而是同一张学术地图上的两个尺度。")
+            st.caption("同一个研究对象 · 宏观与微观")
+            macro, micro = st.columns(2)
+            with macro:
+                st.markdown("**01 / MACRO**")
+                st.subheader("研究社区怎么发展？")
+                st.write("概念不是孤岛。它们结成社区，社区会合并、分裂，也会随时间改变边界。")
+                st.caption("500 nodes · 8 communities · 2010→2020")
+            with micro:
+                st.markdown("**02 / MICRO**")
+                st.subheader("一个概念怎么发展？")
+                st.write("一个概念会出生、爆发、达峰、衰退、复活，也可能被另一个概念替代。")
+                st.caption("birth · burst · peak · decline · replacement")
+            st.divider()
+            st.button("从整张地图开始", type="primary", on_click=set_guide_step, args=(1,))
+            st.button("直接进入概念工作台", on_click=open_workbench, args=(None,))
+            st.caption(f"6 拍导览 · 基于 {paper_count:,} 篇论文")
         return
 
     options = concept_options(series, limit=300)
     with st.container(key=f"first_visit_step_{step}"):
-        ui.guide_progress(step)
+        ui.guide_progress(step + 1, GUIDE_LABELS)
         st.button("返回首页" if step == 1 else "上一步", on_click=set_guide_step, args=(step - 1,))
-        if not options:
+        if step >= 2 and not options:
             st.info("当前数据还没有可展示的概念。")
             return
-        selected = next((option for option in options if option[1] == "Transformer"), options[0])
-        concept_id, name = selected
+        selected = next((option for option in options if option[1] == "Transformer"), options[0]) if options else None
         if step == 1:
+            guide_macro_map()
+            return
+        if selected is None:
+            st.info("当前数据还没有可展示的概念。")
+            return
+        concept_id, name = selected
+        if step == 2:
+            st.caption("地图很大，但故事可以从一个点开始。Transformer 落在 AI/ML 社区里。")
+            guide_research_map(concept_id, name)
+            st.button("下一步 · 看它的一生", type="primary", on_click=set_guide_step, args=(3,))
+            return
+        if step == 3:
             guide_timeline(series, events, event_config, selected)
             return
-        if step == 2:
-            guide_research_map(concept_id, name)
-            st.button("下一步 · 看预测怎么验证", type="primary", on_click=set_guide_step, args=(3,))
+        if step == 4:
+            guide_connect(concept_id, name)
             return
-        guide_link_prediction(concept_id, name)
-        change, explore = st.columns(2)
-        with change:
-            st.button("换个概念", width="stretch", on_click=open_workbench, args=(None,))
-        with explore:
+
+        st.title("现在，换你来看。")
+        st.write("从整张地图开始，或者直接跟一个概念走。两个尺度都保留在完整 demo 里，不是二选一。")
+        map_col, concept_col = st.columns(2)
+        with map_col:
+            st.button("打开研究版图", width="stretch", on_click=open_time_map)
+        with concept_col:
             st.button(
-                "打开概念工作台", type="primary", width="stretch", on_click=open_workbench, args=(selected, "community"),
+                "进入概念工作台", type="primary", width="stretch", on_click=open_workbench, args=(selected, "community"),
                 help="从刚才的概念继续探索，还能自由提问。",
             )
+        st.caption("5 个工作区 · 100% 离线 · 42,460 篇论文")
+
+
+def guide_connect(concept_id: str, name: str) -> None:
+    st.title("宏观结构，能不能解释微观命运？")
+    st.write("社区告诉你它和谁在一起，时间线告诉你它什么时候热。把两者放在一起，才能提出替代和预测的问题。")
+    replacements = load_replacements()
+    matches = replacements[(replacements["old_name"] == name) | (replacements["new_name"] == name)]
+    examples = matches.head(1)
+    if len(examples) < 2:
+        extra = replacements[~replacements["rank"].isin(examples["rank"])].head(2 - len(examples))
+        examples = pd.concat([examples, extra])
+    st.subheader("候选替代")
+    for row in examples.itertuples():
+        peak = int(row.old_peak_year) if pd.notna(row.old_peak_year) else "—"
+        st.markdown(f"**{row.old_name} → {row.new_name}**")
+        st.caption(
+            f"{peak} 峰值 → {int(row.new_year)} 新概念 · 共现相关 {row.correlation:.2f} · "
+            f"支持边 {int(row.support)} 篇 · 焦点转移候选"
+        )
+    st.caption("候选替代不是因果。相关为负只说明“此消彼长”，真正的替代需要引用或文本信号。")
+    st.divider()
+    guide_link_prediction(concept_id, name)
+    st.button("下一步 · 自由探索", type="primary", on_click=set_guide_step, args=(5,))
 
 
 def guide_timeline(series: pd.DataFrame, events: pd.DataFrame, config: dict, selected: tuple[str, str]) -> None:
@@ -563,7 +609,7 @@ def guide_timeline(series: pd.DataFrame, events: pd.DataFrame, config: dict, sel
                 explain_workbench_event(frame, event_rows, config, None, title=title)
         with next_step:
             with st.container(horizontal=True, horizontal_alignment="right"):
-                st.button("下一步 · 看研究版图", type="primary", on_click=set_guide_step, args=(2,))
+                st.button("下一步 · 看替代与预测", type="primary", on_click=set_guide_step, args=(4,))
 
 
 def queue_workbench_topic() -> None:
