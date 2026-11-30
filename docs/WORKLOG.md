@@ -1297,3 +1297,48 @@ uv run python scripts/smoke_demo.py
 **下一步**：人类选一版后，再改 `page_welcome`。
 
 **Commit**：33e2415
+
+## W-20261201-16 · 2026-12-01 · 首页 B2 十二拍导览原型
+
+**目标**：在人类选定 B 线性叙事之后，把“粒度细一点”和“左右切换还是上下切换”落成可比较、可讲解的静态原型，不接现有 app。
+
+**做了什么**：
+
+- 新增 `experiments/homepage_b2.html`：1440 宽纵向长页，5 幕 12 拍；每一拍统一为“问题 → 看这里 → 证据 → 一句话”，可选的“为什么”收进折叠面板。
+- 新增底部拍级控制条：`← / →` 切上一拍/下一拍，显示“第 n / 12 拍”，12 个进度点可直接跳转；键盘左右键同样切拍。上下滚动保持浏览器原生行为。
+- 新增右侧幕级导航、顶部阅读进度条，并用 IntersectionObserver 把当前拍同步到控制条和导航。
+- 新增 `experiments/map_community1.png`：从 `poster/assets/map.png` 裁出的社区 1 局部，替换 B 的示意选区。
+- 新增 `experiments/transformer_timeline_zoom.svg`：2013–2023 的 Transformer 份额曲线，让 birth 2015 / burst 2019 / peak 2022 三个点可读。
+- 新增同社区对照：Transformer（新兴型）vs CNN（爆发后衰退），用两条 sparkline 说明“社区解释和谁在一起，不解释为什么涨”。
+- 新增 `experiments/homepage_b2.md`：记录 12 拍大纲、上下/左右分工、海报判断、接入 Streamlit 的两种方案和边界。
+- 更新 `docs/DEMO_NARRATIVE.md` 和 `docs/IDEAS.md`：记录人类选 B、B2 的交互原则和下一步。
+
+**结论**：
+
+- 正式首页推荐“上下滚动阅读、左右按钮控制节奏”，不把整页做成横向轮播。
+- B2 的 1440 × 9653 长页不是 A1 海报：宽高比约 1:6.7，A1 约 1:1.41。A1 继续用 `poster/poster.pdf`；B2 适合屏幕长页或长图分享。
+- 接入 Streamlit 优先“一拍一屏”（`guide_step` 扩到 0–11），稳定、可被 AppTest 覆盖；整页滚动 + 锚点作为时间允许后的增强。
+
+**验证**：
+
+- Playwright 全页截图：`experiments/homepage_b2.png`，输出尺寸 `(1440, 9653)`。
+- 移动端首屏截图：`experiments/homepage_b2_mobile.png`，390 × 844；首屏标题不再拆字，问题卡和底部控制条不重叠。
+- 本地资源检查：`../poster/assets/map.png`、`map_community1.png`、`transformer_timeline_zoom.svg`、`../poster/assets/workbench.png` 全部 `OK`。
+- 浏览器检查了 hero、地图拍、放大拍、概念拍、验证拍和移动端首屏；控制条显示 `05 / 12`、`07 / 12`、`10 / 12` 等当前拍。
+- 未修改 `app.py`，因此没有重跑 unittest 和 smoke；该原型不影响现有 demo。
+
+**踩坑**：
+
+- `npx playwright screenshot` 直接打开带 `#beat-*` 的 URL 时，CSS `scroll-behavior: smooth` 还没滚完就截图，第一张仍是首屏。加 `--wait-for-timeout 1200` 后再截。
+- 移动端 390 宽下，36px 的 hero 标题会把“概念”拆成两行；降到 28px，并在 hero 底部留出控制条高度。
+- 手写的 2013–2023 SVG 比直接缩放 1995–2023 的 poster SVG 更可读；后者左侧 60% 是空白。
+- 幕标题 `04 / CONNECT` 在 92px 栏里会折行，扩到 112px 并降到 11px。
+
+**下一步**：
+
+- 人类确认 B2 的节奏后，把 `page_welcome` 扩成 12 拍；先做“一拍一屏”，保留“直接看地图 / 直接看概念”的跳过入口。
+- 统一首页地图口径：B2 的宏观地图用 M8 全图（500/17,661/8），社区演化用 M10 固定 top 500（33/16/9）；正式接入时在页面里写清两者不是同一张图。
+
+**AI 交互**：人类选择 B，提出“这个版本甚至能做成海报”“左右切换还是上下切换”“粒度可以细一点引导”。AI 判断 B2 是长页不是 A1，推荐上下滚动为主、左右按钮控制节奏，并把六幕拆成 12 拍；随后生成静态原型、两张新图、截图和设计说明。
+
+**Commit**：待提交
