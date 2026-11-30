@@ -1277,3 +1277,23 @@ uv run python scripts/smoke_demo.py
 - 如果选 C，需要决定地图点击用 D3 postMessage 还是 Altair 轻量地图做选择器。
 
 **Commit**：879e7f6（合并前的本地提交信息沿用 W-13；本条目按合并后的编号记为 W-14）
+
+## W-20261130-15 · 2026-11-30 · 首页三版视觉原型
+
+**目标**：把三个 subagent 独立设计的首页方案落成可对比的静态原型，供人类选择，不接现有 app。
+
+**产出**：
+
+- `experiments/homepage_a.html/png/md`：Map + Concept Inspector 同屏联动；300 个真实节点、2010/2015/2020 快照、Transformer inspector。
+- `experiments/homepage_b.html/png/md`：从项目动机出发的六幕线性叙事；宏观社区地图 → 社区转场 → Transformer → 预测。
+- `experiments/homepage_c.html/png/md`：线性外壳 + 最后 Map & Inspector；前四幕叙事，最后落到同屏互动。
+
+**边界**：
+
+- 三版都是静态视觉稿，没有修改 `app.py`、现有页面或数据产物。
+- A 的点击切换、B/C 的按钮只是原型行为，接 Streamlit 仍需真实路由或 Altair/D3 选择联动。
+- 三版地图口径不完全一致：A 用时间地图 2020 快照（300 节点/7,294 边），B 用 M8 全图（500 节点/17,661 边）；正式版要先统一。
+
+**下一步**：人类选一版后，再改 `page_welcome`。
+
+**Commit**：待提交
