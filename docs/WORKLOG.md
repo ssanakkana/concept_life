@@ -1558,3 +1558,41 @@ uv run python scripts/smoke_demo.py
 **AI 交互**：人类认为 B2 的配色和图案更好，问能不能完全适配。AI 选择把 B2 内嵌为 iframe，而不是继续用 Streamlit 组件近似；内联图片、加 query param 路由和快捷按钮，并重写 smoke 与文档。
 
 **Commit**：3d59c2a
+
+## W-20261201-22 · 2026-12-01 · 撤掉 iframe，首页改为原生 B2 风格
+
+**目标**：人类明确要求“不要内嵌”，首页要是一个引导式 Streamlit 页面，教大家项目在做什么；B2 的视觉可以借用，但不能用 iframe 套壳。
+
+**实现**：
+
+- 删除 `src/concept_life/homepage.py`、`ui.home_embed_theme`、`apply_workspace_param` 和 `st.iframe` 首页。
+- `page_welcome` 回到 12 拍原生状态，`guide_step` 0–11。
+- 新增 `src/concept_life/home_ui.py`：B2 风格的 hero、品牌 mark、卡片、提示条、结论条、统计块、图片框、条形图、事件卡、候选对和幕级进度。
+- 新增 `src/concept_life/home_guides.py`：12 拍的具体内容，地图用 `map_dark.png`、邻居用 `ego_network.svg`、时间线用 `transformer_timeline_zoom.svg`，其余从数据生成。
+- 首页 hero 增加 CL 品牌 mark、两个问题卡和并排入口按钮。
+- 每拍用 `st.container(key="home_beat_*")` 包成深色卡片，加入进入动画、指标卡淡入和进度条过渡。
+- 10 个 worktree 截图验证：hero、地图、社区 bars、ego network、时间线、命运对照、预测验证。
+
+**验证**：
+
+- `uv run python scripts/smoke_demo.py`：首页 B 十二拍、首页、总览、概念工作台、研究版图、预测与验证、数据与方法全部 `0 exception(s)`。
+- `uv run python -m unittest discover -s tests`：`Ran 52 tests`，`OK`。
+- 浏览器实际点击 12 拍全部通过；hero 截图 `experiments/homepage_native_final.png`。
+- `python -m py_compile src/concept_life/app.py src/concept_life/home_ui.py src/concept_life/home_guides.py scripts/smoke_demo.py` 通过。
+
+**踩坑**：
+
+- iframe 虽然最像 B2，但用户明确拒绝；不要再用“内嵌静态页”解决视觉问题。
+- `ui.guide_progress` 用 `<ol>` 同时加显式数字，浏览器会显示“1. 1.动机”；原生首页改用 `home_ui.act_progress` 的 flex span，避免列表样式和 CSS 被覆盖。
+- B2 的 `history.replaceState` 在 `srcdoc` 里可能失败；已删除 iframe 路径，不再需要。
+- 旧 Streamlit 进程会缓存 `ui` 模块；改完必须杀掉 8501 监听进程再截图，否则会看到旧代码的 AttributeError。
+- 图片直接内联成 data URI 可以避免 iframe/静态路径问题；原生页面里也可以用 `home_ui.figure` 复用 B2 的真实图。
+
+**下一步**：
+
+- 人类先看 `experiments/homepage_native_final.png` 和 12 拍实际页面，再决定哪些拍的空白需要补内容。
+- 如果还有不喜欢的局部，可以继续在 `home_ui.py` / `home_guides.py` 里改，不动数据管线。
+
+**AI 交互**：人类指出内嵌是完全错误的方向，强调只要一个好看的引导式主页。AI 删除 iframe 和 query param 路由，恢复原生 12 拍，新写 `home_ui.py` + `home_guides.py`，用 B2 的配色、卡片和真实图片重做，完整跑通 12 拍和测试。
+
+**Commit**：待提交

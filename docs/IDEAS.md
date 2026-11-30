@@ -301,7 +301,7 @@ P0 是核心，先做；P1 是强加分；P2 是锦上添花；P3 只有时间�
 
 什么时候做：首页重构前先定叙事，再决定 A/B/C。
 
-完成（2026-12-01）：人类选择 B，并要求视觉与 B2 对齐。`page_welcome` 现在直接内嵌 B2 的 12 拍交互页（图片内联），底部提供研究版图和概念工作台入口。B2 静态原型在 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。
+完成（2026-12-01）：人类选择 B，并要求视觉与 B2 对齐。`page_welcome` 用 Streamlit 原生组件实现 B2 风格的 12 拍导览，`home_ui.py` 负责视觉、`home_guides.py` 负责内容；不内嵌 iframe。
 
 ## 备选项目方向
 

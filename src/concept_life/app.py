@@ -51,8 +51,7 @@ from concept_life.dashboard import (  # noqa: E402
     timeline,
 )
 
-from concept_life import ui  # noqa: E402
-from concept_life.homepage import render_homepage_embed  # noqa: E402
+from concept_life import home_guides, home_ui, ui  # noqa: E402
 from concept_life.research_map import render_map_html, render_time_map_html  # noqa: E402
 from concept_life.workbench import EVENT_NAMES, TOPIC_HELP, TOPIC_LABELS, Question, neighbor_papers, resolve_question  # noqa: E402
 
@@ -339,14 +338,6 @@ def open_time_map() -> None:
     st.session_state["landscape_time_map_visit"] = 1 + st.session_state.get("landscape_time_map_visit", 0)
 
 
-def apply_workspace_param() -> None:
-    target = st.query_params.get("workspace")
-    if target in ("研究版图", "概念工作台"):
-        st.session_state["workspace"] = target
-        st.query_params.clear()
-        st.rerun()
-
-
 def guide_macro_map() -> None:
     st.title("先看整张地图：研究是怎么聚成社区的")
     st.write("点代表研究主题，线表示两个主题常出现在同一篇论文里，颜色用来区分研究群组。")
@@ -503,8 +494,12 @@ def guide_backtest(concept_id: str, name: str) -> None:
 
 
 def guide_explore(selected: tuple[str, str]) -> None:
-    st.title("现在，换你来看。")
-    st.write("从整张地图开始，或者直接跟一个概念走。两个尺度都保留在完整 demo 里，不是二选一。")
+    home_ui.beat_header(
+        "BEAT 12 · 自由探索",
+        "现在，换你来看。",
+        "从整张地图开始，或者直接跟一个概念走。两个尺度都保留在完整 demo 里，不是二选一。",
+    )
+    st.write("完整的 demo 保留了研究版图和概念工作台两个入口。导览不是全部功能，只是把两个尺度先讲清楚。")
     map_col, concept_col = st.columns(2)
     with map_col:
         st.button("打开研究版图", width="stretch", on_click=open_time_map)
@@ -513,7 +508,7 @@ def guide_explore(selected: tuple[str, str]) -> None:
             "进入概念工作台", type="primary", width="stretch", on_click=open_workbench, args=(selected, "community"),
             help="从刚才的概念继续探索，还能自由提问。",
         )
-    st.caption("5 个工作区 · 100% 离线 · 42,460 篇论文")
+    home_ui.takeaway("这一页是<strong>导览</strong>，不是全部功能。真正的探索在工作台：换概念、换年份、换问题，都可以。")
 
 
 def map_neighbors(nodes: pd.DataFrame, edges: pd.DataFrame, concept_id: str) -> pd.DataFrame:
@@ -667,20 +662,62 @@ def guide_link_prediction(concept_id: str, name: str) -> None:
 
 
 def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict, paper_count: int) -> None:
-    ui.home_embed_theme()
-    with st.container(key="home_embed"):
-        st.iframe(render_homepage_embed(), height=900, tab_index=0, alt="Concept Life 首页导览")
-    st.caption("12 拍导览 · 页面内的 ← →、底部进度条和「跳到探索」都可以切拍。")
-    left, right = st.columns(2)
-    with left:
-        st.button("打开研究版图", width="stretch", on_click=open_time_map)
-    with right:
-        st.button(
-            "进入概念工作台", type="primary", width="stretch",
-            on_click=open_workbench, args=(None, "community"),
-            help="从 Transformer 继续探索，还能自由提问。",
-        )
-    st.caption(f"5 个工作区 · 100% 离线 · {paper_count:,} 篇论文")
+    home_ui.home_theme()
+    step = st.session_state.get("guide_step", 0)
+    if step == 0:
+        with st.container(key="first_visit_welcome"):
+            home_ui.home_hero(paper_count)
+            with st.container(horizontal=True):
+                st.button("从整张地图开始", type="primary", on_click=set_guide_step, args=(1,))
+                st.button("直接进入概念工作台", on_click=open_workbench, args=(None,))
+            st.caption(f"12 拍导览 · 基于 {paper_count:,} 篇论文")
+        return
+
+    options = concept_options(series, limit=300)
+    with st.container(key=f"home_beat_{step}"):
+        act = 1 if step <= 3 else 2 if step <= 5 else 3 if step <= 8 else 4 if step <= 10 else 5
+        home_ui.act_progress(act + 1, GUIDE_LABELS)
+        st.progress((step + 1) / 12, text=f"第 {step + 1} / 12 拍 · {BEAT_LABELS[step]}")
+        st.button("返回首页" if step == 1 else "上一步", on_click=set_guide_step, args=(step - 1,))
+        if step >= 5 and not options:
+            st.info("当前数据还没有可展示的概念。")
+            return
+        selected = next((option for option in options if option[1] == "Transformer"), options[0]) if options else None
+        if step == 1:
+            home_guides.guide_map()
+            return
+        if step == 2:
+            home_guides.guide_change()
+            return
+        if step == 3:
+            home_guides.guide_limits()
+            return
+        if step == 4:
+            home_guides.guide_community()
+            return
+        if selected is None:
+            st.info("当前数据还没有可展示的概念。")
+            return
+        concept_id, name = selected
+        if step == 5:
+            home_guides.guide_neighbors()
+            return
+        if step == 6:
+            home_guides.guide_timeline(events)
+            return
+        if step == 7:
+            home_guides.guide_rules(event_config)
+            return
+        if step == 8:
+            home_guides.guide_fates()
+            return
+        if step == 9:
+            home_guides.guide_replacements(concept_id, name)
+            return
+        if step == 10:
+            home_guides.guide_backtest(concept_id, name)
+            return
+        guide_explore(selected)
 
 
 def guide_timeline(series: pd.DataFrame, events: pd.DataFrame, config: dict, selected: tuple[str, str]) -> None:
@@ -1904,7 +1941,6 @@ def page_forecast(series: pd.DataFrame, summaries: dict) -> None:
 
 def main() -> None:
     ui.inject_theme()
-    apply_workspace_param()
     require_artifacts()
     summaries = load_summaries()
     series = cached_series()

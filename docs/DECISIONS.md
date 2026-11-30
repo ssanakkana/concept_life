@@ -389,3 +389,13 @@ Streamlit 读取当前本地 M8 节点、边和社区汇总，渲染 `experiment
 备选：继续用 Streamlit 原生组件逐拍复刻 B2。原生组件无法稳定复刻固定顶栏、底部 dock、卡片网格和 D3 图，逐拍复刻会变成大量脆弱的 CSS；内嵌 B2 更接近设计源。
 
 后果：首页视觉与静态原型一致，但首页主体不再由 Streamlit 元素组成，AppTest 只能检查 iframe 和快捷入口；原生 12 拍函数保留在 `app.py` 作为备用。B2 的图片必须和 `experiments/homepage_b2.html` 一起维护。
+
+## D-045 放弃 iframe，首页回到 Streamlit 原生 B2 风格
+
+背景：D-044 把 B2 静态页整体内嵌成 iframe，视觉最接近原型，但人类明确要求“不要内嵌”。首页需要是引导式的 Streamlit 页面，教大家项目在做什么，而不是套一个网页壳。
+
+决定：删除 `homepage.py` 和 `home_embed_theme`，首页回到 `page_welcome` 的原生 12 拍。新增 `home_ui.py` 提供 B2 风格的 hero、卡片、提示条、结论条、统计块和进度条；新增 `home_guides.py` 负责每一拍的图片和数据。全局地图、局部邻居、时间线直接使用仓库里的真实图片，其余拍使用原生列、指标、按钮和展开项。
+
+备选：继续内嵌 iframe。它视觉最像 B2，但违背“引导式主页”和“不要内嵌”的要求，AppTest 也无法验证内部交互。
+
+后果：首页仍是 Streamlit 原生，状态、按钮、AppTest 和以后的修改都可控；视觉与 B2 接近但不保证像素级一致。旧的原生 guide 函数保留在 `app.py`，但主路径使用 `home_guides.py`。

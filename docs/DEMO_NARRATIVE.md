@@ -1,6 +1,6 @@
 # 首页叙事：宏观社区地图与微观概念生命周期
 
-状态：`page_welcome` 直接内嵌 B2 的 12 拍交互页；B2 静态原型见 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。日期：2026-12-01。
+状态：`page_welcome` 用 Streamlit 原生组件实现 B2 风格的 12 拍导览；B2 静态原型仍作为视觉参考：`experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。日期：2026-12-01。
 
 ## 背景
 
@@ -107,7 +107,7 @@ B2 不是 A1 海报：宽高比约 1:6.7，适合屏幕长页或长图分享；A
 
 ## 接入实现（2026-12-01）
 
-`page_welcome` 现在直接把 B2 静态页内嵌为 iframe：读取 `experiments/homepage_b2.html`，把地图、邻居图、时间线、工作台截图内联成 data URI，保留 B2 自己的 12 拍导航、底部拍级控制条和进入动画。页面底部提供“打开研究版图 / 进入概念工作台”两个 Streamlit 按钮；也支持 `?workspace=概念工作台` 这类 query param 直接路由。原生 12 拍函数保留在 `app.py` 作为备用实现。
+`page_welcome` 现在用原生 Streamlit 组件实现 12 拍：`home_ui.py` 提供 B2 的深色 hero、卡片、提示条、结论条和进度条；`home_guides.py` 负责每一拍的图片、数据和按钮。首页不内嵌 iframe，保留完整的 Streamlit 状态和 AppTest 可测性。
 
 ## 待定
 
