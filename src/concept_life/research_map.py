@@ -24,13 +24,20 @@ def render_time_map_html(
     snapshots_path: Path,
     *,
     inline_d3: bool = False,
+    preview: bool = False,
 ) -> str:
     payload = json.loads(snapshots_path.read_text(encoding="utf-8"))
     missing = {"years", "layout", "communities", "snapshots"} - payload.keys()
     if missing:
         raise ValueError(f"time map data missing keys: {sorted(missing)}")
+    if preview:
+        years = payload["years"]
+        payload["years"] = list(dict.fromkeys((years[0], years[-1])))
+        payload["snapshots"] = {str(year): payload["snapshots"][str(year)] for year in payload["years"]}
     data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-    template = (EXPERIMENTS / "time_map_template.html").read_text(encoding="utf-8")
+    template = (EXPERIMENTS / "time_map_template.html").read_text(encoding="utf-8").replace(
+        "__MAP_MODE__", "preview" if preview else "full", 1,
+    )
     if inline_d3:
         template = inline_map_d3(template)
     return template.replace("__DATA_JSON__", data_json, 1)

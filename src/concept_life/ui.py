@@ -223,6 +223,10 @@ def first_visit_theme() -> None:
             background: rgba(23, 39, 59, 0.72);
             border-color: #536b8a;
           }
+          .st-key-first_visit_step_global_map iframe {
+            border: 1px solid #384a61;
+            border-radius: 16px;
+          }
           [class*="st-key-first_visit_step_"] { animation: cl-guide-enter 180ms ease-out both; }
           @keyframes cl-guide-enter {
             from { opacity: 0.65; transform: translateY(5px); }
