@@ -35,6 +35,7 @@
 | I-013 | 黄金案例集 | 回归测试 + 海报素材 | 无 | 0.5 天 | P0 | done |
 | I-014 | 领域过滤与歧义概念停用词 | 数据清洗 | 无 | 0.5 天 | P0 | done |
 | I-015 | 数据质量仪表盘 | 描述统计 | 无 | 0.5 天 | P1 | done |
+| I-016 | 双尺度首页叙事：宏观社区地图 + 微观概念生命周期 | 展示层 / 叙事 | 无 | 1 天 | P1 | done |
 
 P0 是核心，先做；P1 是强加分；P2 是锦上添花；P3 只有时间富余才做。
 
@@ -283,6 +284,24 @@ P0 是核心，先做；P1 是强加分；P2 是锦上添花；P3 只有时间�
 入口：`scripts/data_report.py`。
 
 什么时候做：M1 抓完立刻做，半天。
+
+## I-016 双尺度首页叙事
+
+一句话：首页同时讲清“宏观社区地图”和“微观概念生命周期”，而不是让 Transformer 单线故事独占首页。
+
+方法：两种候选形态。A 是 Map + Concept Inspector 同屏联动，左边全局地图、右边选中概念的时间线；B 是从项目动机出发的线性叙事，先看社区、再进入 Transformer、最后讲预测，最后交给互动工作台。更推荐 C：线性外壳讲动机和两个尺度，最后一幕切到 Map + Inspector 自由探索。详细比较和验收标准见 `docs/DEMO_NARRATIVE.md`。
+
+评估：首屏能否让第一次看的人说出“这个项目既看社区，也看概念”；线性版本里宏观和微观是否各有一幕；地图和概念能否双向跳转。
+
+数据：不需要新数据，复用 `research_map_nodes.csv`、`research_map_edges.csv`、`concept_series.csv`、`events.jsonl`。
+
+风险：同屏联动需要把 D3 iframe 的点击回传 Streamlit，或先用 Altair 轻量地图做选择器；线性叙事如果过渡不好会变成 PPT 翻页。
+
+入口：`src/concept_life/app.py` 的 `page_welcome`、`page_landscape`、`page_workbench`。
+
+什么时候做：首页重构前先定叙事，再决定 A/B/C。
+
+完成（2026-12-01）：人类选择 B。`page_welcome` 已接入 6 拍线性叙事：两个问题 → 社区地图 → 放大到概念 → 概念的一生 → 替代与预测 → 自由探索。B2 的 5 幕 12 拍保留为静态设计参考：`experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。
 
 ## 备选项目方向
 

@@ -238,9 +238,39 @@
   .legend-row { border-top-color: rgba(148, 163, 184, 0.14); }
   #year::-webkit-slider-thumb { border-color: #080d19; }
   #year::-moz-range-thumb { border-color: #080d19; }
+
+  .preview-timebar:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    background: #101b2e;
+  }
+  .preview-years { display: flex; gap: 6px; }
+  .preview-years button {
+    min-height: 38px;
+    border-radius: 9px;
+    border-color: #849bb8;
+    background: #354963;
+    color: #f7fbff;
+    font-size: 13px;
+  }
+  .preview-years button[aria-pressed="true"] {
+    border-color: #92ddf8;
+    background: #276b89;
+    font-weight: 700;
+  }
+  .preview-years button:hover { border-color: #e2f5ff; }
+  .preview-years button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #preview-summary { margin: 0; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+  body[data-mode="preview"] > :is(header, .timebar),
+  body[data-mode="preview"] :is(#legend, #hint) { display: none; }
+  body[data-mode="preview"] :is(svg, .node) { cursor: default; }
 </style>
 </head>
-<body>
+<body data-mode="__MAP_MODE__">
 <header>
   <div>
     <h1 style="color:#e8eefb">研究地图 · 时间</h1>
@@ -257,6 +287,10 @@
     <input id="year" type="range" min="0" max="10" step="1" value="0" aria-label="选择年份">
     <div class="ticks" id="ticks"></div>
   </div>
+</div>
+<div class="preview-timebar" id="preview-timebar" hidden>
+  <div class="preview-years" id="preview-years" role="group" aria-label="对比年份"></div>
+  <p id="preview-summary" role="status"></p>
 </div>
 <main>
   <div id="canvas">
@@ -279,6 +313,13 @@ const years = DATA.years;
 const snapshots = DATA.snapshots;
 const communities = DATA.communities;
 const layout = DATA.layout;
+const isPreview = document.body.dataset.mode === "preview";
+document.getElementById("preview-timebar").hidden = !isPreview;
+const previewButtons = d3.select("#preview-years").selectAll("button")
+  .data(isPreview ? years : [])
+  .join("button")
+  .text(year => `${year} 年`)
+  .on("click", (event, year) => setYear(years.indexOf(year), false));
 const yearSlider = document.getElementById("year");
 yearSlider.max = String(Math.max(0, years.length - 1));
 
@@ -291,12 +332,13 @@ const color = d3.scaleOrdinal()
   .domain(communities.map(d => d.community))
   .range(palette);
 const allSizes = years.flatMap(year => snapshots[year].nodes.map(d => d.size));
-const radius = d3.scaleSqrt().domain(d3.extent(allSizes)).range([4, 17]);
+const radius = d3.scaleSqrt().domain(d3.extent(allSizes)).range(isPreview ? [2.7, 9] : [4, 17]);
 const labelMeasure = document.createElement("canvas").getContext("2d");
 labelMeasure.font = '10.5px "Segoe UI", "Microsoft YaHei", sans-serif';
 
 const canvas = document.getElementById("canvas");
 const svg = d3.select("#graph");
+if (isPreview) svg.attr("role", "img");
 const viewport = svg.append("g");
 const linkLayer = viewport.append("g").attr("class", "links");
 const nodeLayer = viewport.append("g").attr("class", "nodes");
@@ -332,7 +374,7 @@ const zoom = d3.zoom()
     zoomK = event.transform.k;
     refreshLabels();
   });
-svg.call(zoom);
+if (!isPreview) svg.call(zoom);
 
 function project(point) {
   return [
@@ -348,7 +390,7 @@ function resize() {
   width = nextWidth;
   height = nextHeight;
   svg.attr("viewBox", [0, 0, width, height]);
-  svg.call(zoom.transform, d3.zoomIdentity);
+  if (!isPreview) svg.call(zoom.transform, d3.zoomIdentity);
   render(yearIndex, false);
 }
 
@@ -461,7 +503,7 @@ function refreshStyles() {
   nodeSel
     .style("pointer-events", d => focusedId && !inFocus(d) ? "none" : null)
     .attr("aria-hidden", d => focusedId && !inFocus(d) ? "true" : null)
-    .attr("tabindex", d => focusedId && !inFocus(d) ? -1 : 0);
+    .attr("tabindex", d => isPreview ? null : (focusedId && !inFocus(d) ? -1 : 0));
   refreshLabels();
   if (focusedId && focusState) {
     nodeSel.filter(d => inFocus(d)).raise();
@@ -483,6 +525,12 @@ function placeNodes() {
 function updateStats() {
   const snapshot = snapshots[yearOf(yearIndex)];
   const stats = snapshot.stats;
+  if (isPreview) {
+    document.getElementById("preview-summary").textContent =
+      `${stats.nodes.toLocaleString("zh-CN")} 个主题 · ${stats.edges.toLocaleString("zh-CN")} 条连线`;
+    previewButtons.attr("aria-pressed", year => String(year === stats.year));
+    return;
+  }
   document.getElementById("year-label").textContent = stats.year;
   document.getElementById("stats").textContent =
     `${stats.year} · 累计 ${stats.nodes} 个概念 · ${stats.edges} 条共现 · ` +
@@ -539,7 +587,7 @@ function render(index, animate = true) {
     labelCandidates.push(...group.slice(0, 2));
   }
   labelCandidates.sort((a, b) => b.size - a.size);
-  labelIds = buildLabelIds(labelCandidates);
+  labelIds = buildLabelIds(isPreview ? labelCandidates.slice(0, 7) : labelCandidates);
 
   linkSel = linkLayer.selectAll("line")
     .data(links, d => `${d.source}|${d.target}`)
@@ -553,8 +601,10 @@ function render(index, animate = true) {
     .data(nodes, d => d.id)
     .join(
       enter => {
-        const group = enter.append("g")
-          .attr("class", "node")
+        const group = enter.append("g").attr("class", "node");
+        group.append("circle").attr("stroke-width", 0.9);
+        if (isPreview) return group;
+        return group
           .attr("role", "button")
           .attr("tabindex", 0)
           .attr("aria-label", d => d.name)
@@ -572,8 +622,6 @@ function render(index, animate = true) {
           .on("mouseenter", (event, d) => showTooltip(event, d))
           .on("mousemove", moveTooltip)
           .on("mouseleave", clearHover);
-        group.append("circle").attr("stroke-width", 0.9);
-        return group;
       },
       update => update,
       exit => exit.remove()
@@ -589,7 +637,7 @@ function render(index, animate = true) {
   positionLinks();
   refreshStyles();
   updateStats();
-  updateLegend();
+  if (!isPreview) updateLegend();
   if (animate) {
     nodeSel.select("circle")
       .style("opacity", 0)
@@ -748,8 +796,10 @@ document.getElementById("reset-view").addEventListener("click", () => {
   resetFocus();
 });
 
-buildTicks();
-buildLegend();
+if (!isPreview) {
+  buildTicks();
+  buildLegend();
+}
 resize();
 render(yearIndex, false);
 </script>

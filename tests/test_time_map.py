@@ -105,6 +105,20 @@ class TimeMapRenderTest(unittest.TestCase):
         self.assertNotIn('<script src="d3.v7.min.js"></script>', html)
         self.assertIn("https://d3js.org v7.9.0", html)
 
+    def test_preview_embeds_complete_endpoint_snapshots(self):
+        payload = sample_payload()
+        payload["years"].insert(1, 2015)
+        payload["snapshots"]["2015"] = payload["snapshots"]["2010"]
+        path = self.write_payload(payload)
+        html = render_time_map_html(path, preview=True)
+        embedded = html.split('<script id="graph-data" type="application/json">')[1].split("</script>", 1)[0]
+        preview = json.loads(embedded)
+        self.assertIn('data-mode="preview"', html)
+        self.assertEqual(preview["years"], [2010, 2020])
+        self.assertEqual(preview["layout"], payload["layout"])
+        self.assertEqual(preview["snapshots"], {year: payload["snapshots"][year] for year in ("2010", "2020")})
+        self.assertIn('"years": [2010, 2015, 2020]', render_time_map_html(path))
+
     def test_missing_keys_raise(self):
         path = self.write_payload({"years": [2010]})
         with self.assertRaises(ValueError):

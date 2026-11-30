@@ -210,6 +210,104 @@ def inject_theme() -> None:
     st.markdown(THEME_CSS, unsafe_allow_html=True)
 
 
+def first_visit_theme() -> None:
+    """Give the welcome and example screens a focused reading width."""
+    st.markdown(
+        """
+        <style>
+          [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+          [data-testid="stSidebarOpenButton"] { display: none !important; }
+          [data-testid="stMainBlockContainer"], .block-container { max-width: 880px; }
+          .st-key-first_visit_welcome { padding-top: clamp(1rem, 8vh, 5rem); }
+          .st-key-home_map_preview {
+            background: rgba(23, 39, 59, 0.72);
+            border-color: #536b8a;
+          }
+          .st-key-first_visit_step_global_map iframe {
+            border: 1px solid #384a61;
+            border-radius: 16px;
+          }
+          [class*="st-key-first_visit_step_"] { animation: cl-guide-enter 180ms ease-out both; }
+          @keyframes cl-guide-enter {
+            from { opacity: 0.65; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            [class*="st-key-first_visit_step_"] { animation: none; }
+          }
+          .cl-guide-progress {
+            margin: 0 0 0.1rem;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.25rem;
+            list-style: none;
+            color: var(--cl-muted);
+            font-size: 0.84rem;
+          }
+          .cl-guide-progress [aria-current="step"] { color: var(--cl-cyan); font-weight: 700; }
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"]) .stButton button,
+          [class*="st-key-first_visit_step_"] .stExpander summary {
+            color: #f7fbff;
+            background: #3d536d;
+            border: 1px solid #9cb2cf;
+          }
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"])
+            .stButton button:is([kind="primary"], [data-testid="stBaseButton-primary"]) {
+            background: #276b89;
+            border-color: #92ddf8;
+          }
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"]) .stButton button:hover,
+          [class*="st-key-first_visit_step_"] .stExpander summary:hover {
+            border-color: #e2f5ff;
+          }
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"]) .stButton button
+            :is(p, [data-testid="stMarkdownContainer"]),
+          [class*="st-key-first_visit_step_"] .stExpander summary :is(p, [data-testid="stMarkdownContainer"]) {
+            color: inherit;
+          }
+          :is(.st-key-guide_timeline_actions, .st-key-guide_map_panel) .stExpander details { border: 0; }
+          :is(.st-key-guide_timeline_actions, .st-key-guide_map_panel) .stExpander:has(details:not([open])) {
+            width: fit-content;
+            max-width: 100%;
+          }
+          .st-key-guide_timeline_actions .stExpander summary,
+          .st-key-guide_timeline_actions .stButton button,
+          .st-key-guide_map_panel .stExpander summary {
+            border-radius: 10px;
+            min-height: 42px;
+            padding: 0.5rem 0.8rem;
+          }
+          .st-key-guide_map_panel button[data-variant="segmented_control"] {
+            min-height: 42px;
+            color: #f7fbff;
+            background: #3d536d;
+            border-color: #9cb2cf;
+          }
+          .st-key-guide_map_panel .stButtonGroup button[data-variant="segmented_control"][aria-checked="true"] {
+            background: #276b89;
+            border-color: #92ddf8;
+            font-weight: 700;
+          }
+          .st-key-guide_map_panel button[data-variant="segmented_control"] p { color: inherit; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def guide_progress(step: int, labels: tuple[str, ...] | None = None) -> None:
+    labels = labels or ("看变化", "看研究版图", "看预测怎么验证")
+    entries = []
+    for index, label in enumerate(labels, start=1):
+        current = ' aria-current="step"' if index == step else ""
+        entries.append(f"<li{current}>{index}. {label}</li>")
+    st.markdown(
+        '<ol class="cl-guide-progress" aria-label="新手引导进度">' + "".join(entries) + "</ol>",
+        unsafe_allow_html=True,
+    )
+
+
 def sidebar_brand() -> None:
     st.sidebar.markdown(
         """
