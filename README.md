@@ -716,6 +716,7 @@ uv run python -m unittest discover -s tests -v
 | `docs/DATA_SOURCES.md` | 想接 OpenAlex、Semantic Scholar、DBLP、arXiv 时 |
 | `docs/AI_USAGE.md` | 写课程 AI 使用说明时 |
 | `poster/README.md` | 想改 A1 poster、重新渲染或送印时 |
+| `docs/DEMO_NARRATIVE.md` | 想改首页叙事、比较宏观地图和微观概念入口时 |
 
 ## 提交规范
 
