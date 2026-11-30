@@ -53,7 +53,7 @@ from concept_life.dashboard import (  # noqa: E402
 
 from concept_life import ui  # noqa: E402
 from concept_life.research_map import render_map_html, render_time_map_html  # noqa: E402
-from concept_life.workbench import EVENT_NAMES, Question, neighbor_papers, resolve_question  # noqa: E402
+from concept_life.workbench import EVENT_NAMES, TOPIC_LABELS, Question, neighbor_papers, resolve_question  # noqa: E402
 
 st.set_page_config(
     page_title="Concept Life",
@@ -209,6 +209,14 @@ def explain_workbench_event(frame: pd.DataFrame, events: pd.DataFrame, config: d
         st.caption("依据为 Acemap 年度论文统计和生命周期事件检测。")
 
 
+def queue_workbench_topic() -> None:
+    topic = st.session_state["workbench_quick_topic"]
+    if topic:
+        st.session_state["workbench_pending_topic"] = topic
+        st.session_state["workbench_query_text"] = ""
+        st.session_state["workbench_quick_topic"] = None
+
+
 def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dict) -> None:
     """One concept, all lenses: timeline, type, community, replacement, forecast."""
     st.title("概念工作台")
@@ -219,39 +227,65 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dic
         return
     names = [name for _, name in options]
     default_index = names.index("Transformer") if "Transformer" in names else 0
+    current = st.session_state.get("workbench_concept") or options[default_index]
+    concept_field = st.container()
+    quick_field = st.container()
     with st.form("workbench_question_form", border=False):
         query_field, submit_field = st.columns([4, 1], vertical_alignment="bottom")
         with query_field:
-            query = st.text_input("概念问答", placeholder="Transformer 为什么在 2019 年爆发？", max_chars=200)
+            query = st.text_input(
+                "也可以输入问题",
+                placeholder="例如 Transformer 什么时候达峰？",
+                key="workbench_query_text",
+                max_chars=200,
+            )
         with submit_field:
             submitted = st.form_submit_button("查看证据", type="primary", width="stretch")
-    if submitted:
-        st.session_state.pop("workbench_question", None)
-        st.session_state.pop("workbench_event_rule", None)
+    st.caption("一次查一个概念。可以写「概念名 + 想看的内容 + 年份」，也可以直接点击上方的选项。")
+    topic = st.session_state.pop("workbench_pending_topic", None)
+    new_question = Question(current, topic) if topic else None
+    if submitted and new_question is None:
         try:
-            current = st.session_state.get("workbench_concept", options[default_index])
-            request = resolve_question(query, options, current)
+            if not query.strip():
+                raise ValueError("请输入一个问题，或点上方的「时间线」「关键事件」等选项。")
+            new_question = resolve_question(query, options, current)
         except ValueError as exc:
             st.warning(str(exc))
-        else:
-            st.session_state["workbench_concept"] = request.concept
-            st.session_state["workbench_question"] = request
-            st.session_state["workbench_query_version"] = 1 + st.session_state.get("workbench_query_version", 0)
+            st.caption(f"可以点「关键事件」，或试问「{current[1]} 什么时候达峰？」。")
+    if new_question:
+        st.session_state.pop("workbench_event_rule", None)
+        st.session_state["workbench_concept"] = new_question.concept
+        st.session_state["workbench_question"] = new_question
+        st.session_state["workbench_query_version"] = 1 + st.session_state.get("workbench_query_version", 0)
     if "workbench_concept" not in st.session_state:
         st.session_state["workbench_concept"] = options[default_index]
-    selected = st.selectbox(
-        "搜索或选择一个概念",
-        options,
-        index=None,
-        format_func=lambda item: item[1],
-        key="workbench_concept",
-    )
+    with concept_field:
+        selected = st.selectbox(
+            "先选一个概念",
+            options,
+            index=None,
+            format_func=lambda item: item[1],
+            key="workbench_concept",
+        )
+    if selected is None:
+        st.info("选一个概念就可以查看时间线和相关证据。")
+        return
     concept_id, name = selected
+    with quick_field:
+        st.pills(
+            f"关于 {name}，你想看什么？",
+            list(TOPIC_LABELS),
+            format_func=TOPIC_LABELS.__getitem__,
+            key="workbench_quick_topic",
+            on_change=queue_workbench_topic,
+        )
     request = st.session_state.get("workbench_question")
     if request and request.concept != selected:
         st.session_state.pop("workbench_question", None)
         st.session_state.pop("workbench_event_rule", None)
         request = None
+    if request:
+        st.caption(f"当前结果 · {name} · {TOPIC_LABELS[request.topic]}")
     frame = timeline(series, concept_id)
     event_rows = concept_events(events, concept_id)
 

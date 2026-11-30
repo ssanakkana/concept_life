@@ -19,7 +19,7 @@ EVENT_NAMES = {
 
 EVENT_TERMS = {
     "birth": ("首次出现", "什么时候出现", "何时出现", "起点", "first appeared", "birth"),
-    "burst": ("爆发", "暴涨", "burst"),
+    "burst": ("爆发", "暴涨", "火起来", "burst"),
     "peak": ("高峰", "峰值", "顶峰", "达峰", "peak"),
     "decline": ("下降", "衰退", "decline"),
     "dormancy": ("休眠", "dormancy"),
@@ -32,7 +32,17 @@ TOPICS = {
     "replacement": ("替代", "取代", "replacement", "replace"),
     "link": ("链路预测", "共现预测", "未来共现", "可能共现", "未来一起", "link prediction"),
     "community": ("邻居", "社区", "一起出现", "一起研究", "常共现", "相关概念", "neighbor", "community"),
+    "event": ("关键事件", "事件解释"),
     "timeline": ("时间线", "时间轨迹", "生命周期", "趋势", "怎么变化", "timeline"),
+}
+
+TOPIC_LABELS = {
+    "timeline": "时间线",
+    "event": "关键事件",
+    "community": "共现邻居",
+    "replacement": "替代候选",
+    "time": "年代检索词",
+    "link": "共现预测",
 }
 
 Concept = tuple[str, str]
@@ -80,7 +90,8 @@ def resolve_question(text: str, options: list[Concept], current: Concept) -> Que
         targeted = re.sub(r"\b(?:19|20)\d{2}\b", "", reference)
         targeted = re.sub(r"[\s\d？?。,.，！!、]", "", targeted)
         for term in ("当前概念", "这个概念", "它", "请问", "为什么", "为何", "哪一年", "什么时候",
-                     "何时", "有哪些", "怎么看", "有没有", "一下", "怎么", "什么", "年", "了", "被判为", "被", "用"):
+                     "何时", "有哪些", "怎么看", "有没有", "一下", "怎么", "什么", "突然", "哪年", "是", "年", "了",
+                     "被判为", "被", "用", "的"):
             targeted = targeted.replace(term, "")
         for terms in (*EVENT_TERMS.values(), *TOPICS.values()):
             for term in terms:

@@ -18,6 +18,12 @@ class WorkbenchQuestionTests(unittest.TestCase):
         self.assertEqual(resolve_question("Transformer 为什么在 2019 年爆发？", self.options, self.translation), expected)
         self.assertEqual(resolve_question("为什么 2019 年爆发？", self.options, self.transformer), expected)
 
+    def test_plain_language_for_burst_uses_current_concept(self):
+        self.assertEqual(
+            resolve_question("它是哪年突然火起来的？", self.options, self.transformer),
+            Question(self.transformer, "event", "burst"),
+        )
+
     def test_longer_name_wins_and_requested_years_keep_order(self):
         self.assertEqual(
             resolve_question("Machine translation 在 2020 和 2015 的扩展词", self.options, self.transformer),
