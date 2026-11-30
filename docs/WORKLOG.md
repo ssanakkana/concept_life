@@ -1251,3 +1251,5 @@ uv run python scripts/smoke_demo.py
 **下一步**：本地试用全局图的引导。
 
 **AI 交互**：用户澄清同伴希望介绍全局图，并确认制作独立入口。Codex 复用真实时间地图，用首末两个快照解释怎样读图。
+
+**Commit**：5c5c0eb
