@@ -238,9 +238,7 @@ def first_visit_theme() -> None:
             font-size: 0.84rem;
           }
           .cl-guide-progress [aria-current="step"] { color: var(--cl-cyan); font-weight: 700; }
-          .st-key-first_visit_welcome .stButton button[kind="primary"],
           [class*="st-key-first_visit_step_"] .stButton button[kind="primary"],
-          .st-key-first_visit_welcome button[data-testid="stBaseButton-primary"],
           [class*="st-key-first_visit_step_"] button[data-testid="stBaseButton-primary"] {
             color: #07131d;
             background: #7dd3fc;
