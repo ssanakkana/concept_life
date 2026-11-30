@@ -328,6 +328,38 @@ def first_visit_theme() -> None:
     )
 
 
+def home_embed_theme() -> None:
+    """Full-width shell for the embedded B2 homepage."""
+    st.markdown(
+        """
+        <style>
+          [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+          [data-testid="stSidebarOpenButton"] { display: none !important; }
+          [data-testid="stMainBlockContainer"], .block-container {
+            max-width: 1240px;
+            padding-top: 0.35rem;
+            padding-bottom: 0.6rem;
+          }
+          [data-testid="stAppViewContainer"] > .main { background: #080d19; }
+          .st-key-home_embed iframe {
+            border: 0;
+            border-radius: 18px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+          }
+          .st-key-home_embed { animation: cl-home-embed-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+          @keyframes cl-home-embed-in {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .st-key-home_embed { animation: none; }
+          }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def guide_progress(step: int, labels: tuple[str, ...] | None = None) -> None:
     labels = labels or ("看变化", "看研究版图", "看预测怎么验证")
     entries = []

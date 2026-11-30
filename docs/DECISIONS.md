@@ -379,3 +379,13 @@ Streamlit 读取当前本地 M8 节点、边和社区汇总，渲染 `experiment
 备选：保持 6 拍；或把 12 拍做成独立 HTML iframe。6 拍节奏偏快，独立 iframe 会和 Streamlit 路由耦合，因此不采用。
 
 后果：`guide_step` 的取值从 0–5 扩到 0–11；smoke 测试覆盖完整 12 拍；B2 静态原型和 Streamlit 版现在一一对应。动画只做进入和进度条过渡，不做复杂滚动。
+
+## D-044 首页直接内嵌 B2，而不是继续用 Streamlit 原生样式
+
+背景：原生 12 拍已经接进 `page_welcome`，但人类认为 B2 静态原型的配色、卡片、地图和节奏明显更好，希望首页视觉与 B2 一致。
+
+决定：`page_welcome` 读取 `experiments/homepage_b2.html`，把四张本地图内联成 data URI，作为 iframe 嵌入。B2 自己处理 12 拍导航、底部拍级控制条和进入动画；Streamlit 在 iframe 下方保留“打开研究版图 / 进入概念工作台”两个快捷入口，并支持 `?workspace=研究版图|概念工作台` 路由。
+
+备选：继续用 Streamlit 原生组件逐拍复刻 B2。原生组件无法稳定复刻固定顶栏、底部 dock、卡片网格和 D3 图，逐拍复刻会变成大量脆弱的 CSS；内嵌 B2 更接近设计源。
+
+后果：首页视觉与静态原型一致，但首页主体不再由 Streamlit 元素组成，AppTest 只能检查 iframe 和快捷入口；原生 12 拍函数保留在 `app.py` 作为备用。B2 的图片必须和 `experiments/homepage_b2.html` 一起维护。

@@ -1,6 +1,6 @@
 # 首页叙事：宏观社区地图与微观概念生命周期
 
-状态：B 已接入 `page_welcome`，当前是 12 拍线性叙事；B2 静态原型见 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。日期：2026-12-01。
+状态：`page_welcome` 直接内嵌 B2 的 12 拍交互页；B2 静态原型见 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。日期：2026-12-01。
 
 ## 背景
 
@@ -107,7 +107,7 @@ B2 不是 A1 海报：宽高比约 1:6.7，适合屏幕长页或长图分享；A
 
 ## 接入实现（2026-12-01）
 
-`page_welcome` 现在按 12 拍实现：两个问题 → 地图怎么读 → 十年里怎么变 → 地图边界 → 先挑一个社区 → 和谁相连 → 一条曲线 → 三个关键年份 → 同一个社区两种命运 → 谁可能替代谁 → 预测怎么验证 → 自由探索。每一步是一屏，使用 Streamlit 原生容器、按钮、进度条和进入动画；全局地图复用时间地图 preview，局部邻居复用 `guide_research_map`，时间线复用 `guide_timeline`，其余拍拆成独立函数。
+`page_welcome` 现在直接把 B2 静态页内嵌为 iframe：读取 `experiments/homepage_b2.html`，把地图、邻居图、时间线、工作台截图内联成 data URI，保留 B2 自己的 12 拍导航、底部拍级控制条和进入动画。页面底部提供“打开研究版图 / 进入概念工作台”两个 Streamlit 按钮；也支持 `?workspace=概念工作台` 这类 query param 直接路由。原生 12 拍函数保留在 `app.py` 作为备用实现。
 
 ## 待定
 

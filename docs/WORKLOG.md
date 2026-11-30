@@ -1518,3 +1518,43 @@ uv run python scripts/smoke_demo.py
 **AI 交互**：人类认为原 12 拍节奏更好，并建议加动画。AI 把 6 拍扩成 12 拍，新增七个引导函数，加入容器淡入、指标卡进入、进度条过渡和 reduced-motion 分支，更新 smoke 和文档。
 
 **Commit**：c297446
+
+## W-20261201-21 · 2026-12-01 · 首页改用 B2 内嵌版
+
+**目标**：人类认为 B2 静态版的配色、卡片和图案更好，要求首页样式尽可能完全换成 B2；不再继续用 Streamlit 原生组件近似。
+
+**实现**：
+
+- 新增 `src/concept_life/homepage.py`：读取 `experiments/homepage_b2.html`，把 `map_dark.png`、`ego_network.svg`、`transformer_timeline_zoom.svg`、`workbench_demo.png` 内联成 data URI，生成可独立嵌入的 HTML。
+- `page_welcome` 用 `st.iframe(..., height=900)` 直接渲染 B2；保留 B2 自带的 12 拍导航、底部控制条、右侧幕导航和进入动画。
+- 新 `ui.home_embed_theme`：隐藏侧栏、放宽到 1240px、去掉 iframe 边框并加圆角和阴影。
+- iframe 下方保留“打开研究版图 / 进入概念工作台”两个 Streamlit 快捷入口。
+- 新增 `apply_workspace_param`：支持 B2 的 `?workspace=研究版图` / `?workspace=概念工作台` 顶层跳转，然后清空 query param 并 rerun。
+- B2 的最终 CTA 改成 `target="_top"` 的 query param 链接；即使被 iframe 沙箱拦住，下面的 Streamlit 按钮仍可用。
+- 更新 smoke：检查 iframe、两个快捷入口和进入工作台；不再逐拍点击 Streamlit 原生按钮。
+- 原生 12 拍函数保留在 `app.py` 作为备用，但 `page_welcome` 不再调用。
+
+**验证**：
+
+- `uv run python scripts/smoke_demo.py`：首页 B2 内嵌导览 0 exception，五个工作区均为 0 exception。
+- `uv run python -m unittest discover -s tests`：`Ran 52 tests`，`OK`。
+- 浏览器打开 `http://localhost:8501`：首页显示 B2 的深色 hero、两个问题卡、固定顶栏和底部 `01 / 12` 控制条；截图 `experiments/homepage_b2_embed_live.png`。
+- 直接访问 `http://localhost:8501/?workspace=概念工作台`：正确进入概念工作台；截图 `experiments/workspace_param_live.png`。
+- `python -m py_compile src/concept_life/app.py src/concept_life/ui.py src/concept_life/homepage.py scripts/smoke_demo.py` 通过。
+
+**踩坑**：
+
+- Streamlit 1.67 对 `st.components.v1.html` 给出弃用警告；改用 `st.iframe(html, height=900)`，和现有地图 iframe 一致。
+- 第一次截图报 `module 'concept_life.ui' has no attribute 'home_embed_theme'`，原因是 8501 端口还挂着旧的 Streamlit 进程；杀掉监听进程后重启才加载新代码。
+- `st.iframe` 的 HTML 里图片路径无法访问，必须内联成 data URI，否则 iframe 里地图、时间线都是裂图。
+- B2 的最终 CTA 原来是页内锚点，嵌入后不会路由到工作区；改成 query param 并加 Streamlit 快捷按钮双保险。
+- `srcdoc` iframe 的 origin 可能是不透明的，`history.replaceState` 可能抛错；B2 里已加 try/catch，hash 更新失败也不影响切拍。
+
+**下一步**：
+
+- 在浏览器里点一遍 B2 内部 12 拍，确认 iframe 内的固定顶栏和底部 dock 不会遮住内容。
+- 若现场需要更稳定的“点击即进入工作台”，优先用 iframe 下方的 Streamlit 按钮，不依赖 iframe 顶层跳转。
+
+**AI 交互**：人类认为 B2 的配色和图案更好，问能不能完全适配。AI 选择把 B2 内嵌为 iframe，而不是继续用 Streamlit 组件近似；内联图片、加 query param 路由和快捷按钮，并重写 smoke 与文档。
+
+**Commit**：待提交

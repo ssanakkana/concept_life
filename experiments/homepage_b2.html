@@ -745,7 +745,11 @@
     prev.disabled = index === 0;
     next.disabled = index === beats.length - 1;
     if (updateHash) {
-      history.replaceState(null, '', '#' + beats[index].id);
+      try {
+        history.replaceState(null, '', '#' + beats[index].id);
+      } catch (error) {
+        // srcdoc iframes can have an opaque origin; hash updates are optional.
+      }
     }
   }
 
