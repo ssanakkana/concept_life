@@ -219,8 +219,47 @@ def first_visit_theme() -> None:
           [data-testid="stSidebarOpenButton"] { display: none !important; }
           [data-testid="stMainBlockContainer"], .block-container { max-width: 880px; }
           .st-key-first_visit_welcome { padding-top: clamp(1rem, 8vh, 5rem); }
+          [class*="st-key-first_visit_step_"] { animation: cl-guide-enter 180ms ease-out both; }
+          @keyframes cl-guide-enter {
+            from { opacity: 0.65; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            [class*="st-key-first_visit_step_"] { animation: none; }
+          }
+          .cl-guide-progress {
+            margin: 0 0 0.1rem;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.25rem;
+            list-style: none;
+            color: var(--cl-muted);
+            font-size: 0.84rem;
+          }
+          .cl-guide-progress [aria-current="step"] { color: var(--cl-cyan); font-weight: 700; }
+          .st-key-first_visit_welcome .stButton button[kind="primary"],
+          [class*="st-key-first_visit_step_"] .stButton button[kind="primary"],
+          .st-key-first_visit_welcome button[data-testid="stBaseButton-primary"],
+          [class*="st-key-first_visit_step_"] button[data-testid="stBaseButton-primary"] {
+            color: #07131d;
+            background: #7dd3fc;
+            border-color: #7dd3fc;
+          }
         </style>
         """,
+        unsafe_allow_html=True,
+    )
+
+
+def guide_progress(step: int) -> None:
+    labels = ("看变化", "看研究版图", "看预测怎么验证")
+    entries = []
+    for index, label in enumerate(labels, start=1):
+        current = ' aria-current="step"' if index == step else ""
+        entries.append(f"<li{current}>{index}. {label}</li>")
+    st.markdown(
+        '<ol class="cl-guide-progress" aria-label="新手引导进度">' + "".join(entries) + "</ol>",
         unsafe_allow_html=True,
     )
 

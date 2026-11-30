@@ -29,9 +29,14 @@ def main() -> int:
     assert app.sidebar.radio[0].value == "首页"
     next(button for button in app.button if button.label == "带我看一个例子").click().run()
     assert not app.exception
+    next(button for button in app.button if button.label == "下一步 · 看研究版图").click().run()
+    assert not app.exception
+    next(button for button in app.button if button.label == "下一步 · 看预测怎么验证").click().run()
+    assert not app.exception
     assert any(button.label == "换个概念" for button in app.button)
-    print("引导示例: 0 exception(s)")
-    next(button for button in app.button if button.label == "继续探索").click().run()
+    assert any(expander.label == "揭晓后来发生了什么" for expander in app.expander)
+    print("三步引导: 0 exception(s)")
+    next(button for button in app.button if button.label == "打开概念工作台").click().run()
     assert not app.exception
     assert app.sidebar.radio[0].value == "概念工作台"
     assert any("共现邻居" in item.value for item in app.caption)

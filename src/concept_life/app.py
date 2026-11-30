@@ -294,13 +294,13 @@ def explain_workbench_event(
         st.caption("依据为 Acemap 学术索引的年度论文统计，以及项目的事件判断规则。")
 
 
-def set_example_visible(visible: bool) -> None:
-    st.session_state["welcome_example"] = visible
+def set_guide_step(step: int) -> None:
+    st.session_state["guide_step"] = step
 
 
 def open_workbench(concept: tuple[str, str] | None, topic: str | None = None) -> None:
     st.session_state["workspace"] = "概念工作台"
-    st.session_state["welcome_example"] = False
+    set_guide_step(0)
     st.session_state["workbench_concept"] = concept
     for key in ("workbench_question", "workbench_event_rule", "workbench_pending_topic", "workbench_quick_topic"):
         st.session_state.pop(key, None)
@@ -309,53 +309,155 @@ def open_workbench(concept: tuple[str, str] | None, topic: str | None = None) ->
         st.session_state["workbench_pending_topic"] = topic
 
 
+def map_neighbors(nodes: pd.DataFrame, edges: pd.DataFrame, concept_id: str) -> pd.DataFrame:
+    rows = []
+    left = edges[edges["source"] == concept_id]
+    right = edges[edges["target"] == concept_id]
+    by_id = nodes.set_index("concept_id")
+    for edge in pd.concat([left, right]).itertuples():
+        other = edge.target if edge.source == concept_id else edge.source
+        if other in by_id.index:
+            node = by_id.loc[other]
+            rows.append((other, node["name"], int(edge.support), int(node["community"])))
+    result = pd.DataFrame(rows, columns=["concept_id", "name", "support", "community"])
+    return result.sort_values("support", ascending=False).drop_duplicates("name")
+
+
+def guide_research_map(concept_id: str, name: str) -> None:
+    st.title(f"谁常和 {name} 一起出现？")
+    st.write("研究版图把概念画成点。如果两个概念常被标在同一篇论文上，就用一条线把它们连起来。")
+    neighbors = map_neighbors(load_map_nodes(), load_map_edges(), concept_id)
+    examples = neighbors[neighbors["name"].isin(("Encoder", "Language model", "Machine translation"))]
+    if name != "Transformer" or examples.empty:
+        examples = neighbors.head(3)
+    if examples.empty:
+        st.info("这份研究版图暂无此概念的局部连线。")
+        return
+    st.caption("下图挑了几个邻居做示例。线越粗，共标的论文越多。")
+    edges = examples.reset_index(drop=True).assign(
+        x=0, end_x=1, y=(len(examples) - 1) / 2, end_y=range(len(examples))
+    )
+    display_names = {"Encoder": "编码器", "Language model": "语言模型", "Machine translation": "机器翻译"}
+    edges["label"] = [f"{display_names.get(row.name, row.name)} · {row.support:,} 篇" for row in edges.itertuples()]
+    base = alt.Chart(edges)
+    x = alt.Scale(domain=[-0.27, 2.53])
+    y = alt.Scale(domain=[-0.6, len(edges) - 0.4])
+    lines = base.mark_rule(color="#67e8f9", opacity=0.65).encode(
+        x=alt.X("x:Q", axis=None, scale=x), x2="end_x:Q", y=alt.Y("y:Q", axis=None, scale=y), y2="end_y:Q",
+        strokeWidth=alt.StrokeWidth("support:Q", scale=alt.Scale(range=[1.5, 4]), legend=None),
+    )
+    endpoints = base.mark_circle(color="#b3e2f5", size=86).encode(
+        x="end_x:Q", y="end_y:Q", tooltip=[alt.Tooltip("name:N", title="概念"), alt.Tooltip("support:Q", title="共标篇数")],
+    )
+    labels = base.mark_text(align="left", dx=10, color="#e8eefb").encode(x="end_x:Q", y="end_y:Q", text="label:N")
+    center = alt.Chart(pd.DataFrame([{"x": 0, "y": (len(edges) - 1) / 2, "name": name}]))
+    main_node = center.mark_circle(color="#fbbf24", size=195).encode(x="x:Q", y="y:Q")
+    main_label = center.mark_text(align="left", dx=-18, dy=-17, color="#e8eefb").encode(x="x:Q", y="y:Q", text="name:N")
+    chart = (lines + endpoints + labels + main_node + main_label).properties(height=168)
+    st.altair_chart(chart.configure(background="transparent").configure_view(strokeOpacity=0), width="stretch", theme=None)
+    st.caption("一起出现是按论文标签统计的。可以展开论文示例，核对标签实际指的是什么。")
+    if (DATA_DIR / "papers.jsonl").exists():
+        with st.expander("共现篇数是怎么来的？"):
+            first = examples.iloc[0]
+            st.write(f"研究版图记录了 {int(first['support']):,} 篇同时带有 {name} 和 {first['name']} 标签的论文。")
+            titles = cached_neighbor_papers(concept_id, ((first["concept_id"], first["name"]),))
+            for year, title in titles[first["concept_id"]]:
+                st.text(f"{year} · {title}")
+
+
+def guide_link_prediction(concept_id: str, name: str) -> None:
+    st.title("能预测哪些概念会一起出现？")
+    metrics = load_link_metrics(core=True)
+    predictions = load_link_predictions(core=True).sort_values("rank")
+    cutoff = int(metrics["latest_window"])
+    config = metrics["config"]
+    first, last = cutoff + 1, cutoff + int(config["horizon_years"])
+    st.write(f"把时间拨回 {cutoff} 年底。模型根据当时的论文共现图，给 {first}–{last} 年可能新增的概念组合排个序。")
+    if predictions.empty:
+        st.info("当前数据暂无可展示的预测候选。")
+        return
+    matches = predictions[(predictions["source_id"] == concept_id) | (predictions["target_id"] == concept_id)]
+    if matches.empty:
+        st.caption(f"{name} 暂无入榜记录。这里换一对有预测记录的概念看看。")
+    example = predictions.iloc[0] if matches.empty else matches.iloc[0]
+    pair = (str(example["source_name"]), str(example["target_name"]))
+    st.subheader(" × ".join("知识图谱" if item == "Knowledge graph" else item for item in pair))
+    if "Knowledge graph" in pair:
+        st.caption("知识图谱把事物和它们之间的关系组织成网络。")
+    st.caption(f"在一组计算机科学核心概念中，这一对排第 {int(example['rank'])}。")
+    st.caption("回测就是只用过去的数据做预测，再用后来已经发生的记录检验。")
+    with st.expander("揭晓后来发生了什么", key="guide_link_reveal"):
+        support = int(example["future_support"])
+        threshold = int(config["min_support_future"])
+        flags = predictions["is_new_edge"].astype(str).str.lower().eq("true")
+        passed = str(example["is_new_edge"]).lower() == "true"
+        st.write(f"到了 {first}–{last} 年，样本里有 **{support} 篇**论文同时带有这两个标签。")
+        st.caption(f"回测要求形成一条达到 {threshold} 篇门槛的新连接。这一对{'命中' if passed else '未命中'}。")
+        st.caption(f"同一窗口中，排名靠前的 {len(predictions)} 对里有 {int(flags.sum())} 对命中。")
+
+
 def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict, paper_count: int) -> None:
     ui.first_visit_theme()
-    if not st.session_state.get("welcome_example"):
+    step = st.session_state.get("guide_step", 0)
+    if step == 0:
         with st.container(key="first_visit_welcome"):
             st.title("一个学术概念，是怎么火起来的？")
-            st.write("我们用论文数据追踪研究主题什么时候出现、什么时候受到更多关注。")
-            st.button("带我看一个例子", type="primary", on_click=set_example_visible, args=(True,))
+            st.write("我们用论文追踪研究主题怎么变化、彼此有什么联系，以及哪些主题以后可能一起出现。")
+            st.button("带我看一个例子", type="primary", on_click=set_guide_step, args=(1,))
             st.caption(f"Concept Life · 基于 {paper_count:,} 篇论文")
         return
 
     options = concept_options(series, limit=300)
-    with st.container(key="first_visit_example"):
-        st.button("返回首页", on_click=set_example_visible, args=(False,))
+    with st.container(key=f"first_visit_step_{step}"):
+        ui.guide_progress(step)
+        st.button("返回首页" if step == 1 else "上一步", on_click=set_guide_step, args=(step - 1,))
         if not options:
             st.info("当前数据还没有可展示的概念。")
             return
         selected = next((option for option in options if option[1] == "Transformer"), options[0])
         concept_id, name = selected
-        frame = timeline(series, concept_id)
-        event_rows = concept_events(events, concept_id)
-        burst = event_rows[event_rows["type"] == "burst"]
-        highlight = Question(selected, "event", "burst") if not burst.empty else None
-        st.title(f"{name} 是什么时候受到关注的？")
-        if name == "Transformer":
-            st.caption("Transformer 是一种常用于处理文字和图像的 AI 模型结构。图里的数据按论文标签统计。")
-        if not burst.empty:
-            year = int(burst.iloc[0]["year"])
-            counts = frame.set_index("year")["count"]
-            if year - 1 in counts.index:
-                st.write(
-                    f"在这批数据中，归到 {name} 的论文从 {year - 1} 年的 "
-                    f"**{int(counts.loc[year - 1]):,} 篇**增至 {year} 年的 **{int(counts.loc[year]):,} 篇**。"
-                    f"{year} 年的论文占比也明显上升，所以图上标了「爆发」。"
-                )
-        render_concept_timeline(frame, event_rows, highlight, show_title=False)
-        st.caption("首次出现是我们在数据里最早检测到这个概念的年份。爆发是占比突然升高。达峰是占比达到最高点。")
-        if not event_rows.empty:
-            explanation_title = "为什么判成爆发？" if highlight else "怎么看关键年份？"
-            explain_workbench_event(frame, event_rows, event_config, None, title=explanation_title)
+        if step == 1:
+            guide_timeline(series, events, event_config, selected)
+            st.button("下一步 · 看研究版图", type="primary", on_click=set_guide_step, args=(2,))
+            return
+        if step == 2:
+            guide_research_map(concept_id, name)
+            st.button("下一步 · 看预测怎么验证", type="primary", on_click=set_guide_step, args=(3,))
+            return
+        guide_link_prediction(concept_id, name)
         change, explore = st.columns(2)
         with change:
             st.button("换个概念", width="stretch", on_click=open_workbench, args=(None,))
         with explore:
             st.button(
-                "继续探索", type="primary", width="stretch", on_click=open_workbench, args=(selected, "community"),
-                help="看看哪些概念经常和它出现在同一篇论文里。",
+                "打开概念工作台", type="primary", width="stretch", on_click=open_workbench, args=(selected, "community"),
+                help="从刚才的概念继续探索，还能自由提问。",
             )
+
+
+def guide_timeline(series: pd.DataFrame, events: pd.DataFrame, config: dict, selected: tuple[str, str]) -> None:
+    concept_id, name = selected
+    frame = timeline(series, concept_id)
+    event_rows = concept_events(events, concept_id)
+    burst = event_rows[event_rows["type"] == "burst"]
+    highlight = Question(selected, "event", "burst") if not burst.empty else None
+    st.title(f"{name} 是什么时候受到关注的？")
+    if name == "Transformer":
+        st.caption("Transformer 是一种常用于处理文字和图像的 AI 模型结构。图里的数据按论文标签统计。")
+    if not burst.empty:
+        year = int(burst.iloc[0]["year"])
+        counts = frame.set_index("year")["count"]
+        if year - 1 in counts.index:
+            st.write(
+                f"在这批数据中，归到 {name} 的论文从 {year - 1} 年的 "
+                f"**{int(counts.loc[year - 1]):,} 篇**增至 {year} 年的 **{int(counts.loc[year]):,} 篇**。"
+                f"{year} 年的论文占比也明显上升，所以图上标了「爆发」。"
+            )
+    render_concept_timeline(frame, event_rows, highlight, show_title=False)
+    st.caption("首次出现是我们在数据里最早检测到这个概念的年份。爆发是占比突然升高。达峰是占比达到最高点。")
+    if not event_rows.empty:
+        title = "为什么判成爆发？" if highlight else "怎么看关键年份？"
+        explain_workbench_event(frame, event_rows, config, None, title=title)
 
 
 def queue_workbench_topic() -> None:
@@ -469,25 +571,7 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dic
     map_row = map_rows.iloc[0] if not map_rows.empty else None
 
     map_edges = load_map_edges()
-    neighbor_rows = []
-    if not map_edges.empty:
-        left = map_edges[map_edges["source"] == concept_id]
-        right = map_edges[map_edges["target"] == concept_id]
-        for _, edge in pd.concat([left, right]).iterrows():
-            other_id = edge["target"] if edge["source"] == concept_id else edge["source"]
-            other = map_nodes[map_nodes["concept_id"] == other_id]
-            if not other.empty:
-                neighbor_rows.append(
-                    {
-                        "concept_id": other_id,
-                        "name": other.iloc[0]["name"],
-                        "support": int(edge["support"]),
-                        "community": int(other.iloc[0]["community"]),
-                    }
-                )
-    neighbors = pd.DataFrame(neighbor_rows)
-    if not neighbors.empty:
-        neighbors = neighbors.sort_values("support", ascending=False).drop_duplicates("name")
+    neighbors = map_neighbors(map_nodes, map_edges, concept_id)
 
     community_summary = load_community_summary()
     community_info = None
