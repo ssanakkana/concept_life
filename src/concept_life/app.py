@@ -53,7 +53,7 @@ from concept_life.dashboard import (  # noqa: E402
 
 from concept_life import ui  # noqa: E402
 from concept_life.research_map import render_map_html, render_time_map_html  # noqa: E402
-from concept_life.workbench import EVENT_NAMES, TOPIC_LABELS, Question, neighbor_papers, resolve_question  # noqa: E402
+from concept_life.workbench import EVENT_NAMES, TOPIC_HELP, TOPIC_LABELS, Question, neighbor_papers, resolve_question  # noqa: E402
 
 st.set_page_config(
     page_title="Concept Life",
@@ -156,7 +156,91 @@ def page_overview(summaries: dict, events: pd.DataFrame) -> None:
     )
 
 
-def explain_workbench_event(frame: pd.DataFrame, events: pd.DataFrame, config: dict, question: Question | None) -> None:
+def render_concept_timeline(
+    frame: pd.DataFrame,
+    event_rows: pd.DataFrame,
+    event_question: Question | None = None,
+    *,
+    show_title: bool = True,
+) -> None:
+    if show_title:
+        st.subheader("时间轨迹")
+    milestones = event_rows[event_rows["type"].isin(("birth", "burst", "peak"))]
+    if not milestones.empty:
+        st.markdown("  ·  ".join(f"**{row.year}** {EVENT_NAMES[row.type]}" for row in milestones.itertuples()))
+    first_years = frame.loc[frame["count"] > 0, "year"]
+    birth_year = int(first_years.min()) if not first_years.empty else None
+    view = frame.loc[frame["year"] >= birth_year - 2] if birth_year else frame
+    base = alt.Chart(view).encode(
+        x=alt.X(
+            "year:Q",
+            title="年份",
+            axis=alt.Axis(format="d", tickCount=8, labelAngle=0),
+        )
+    )
+    area = base.mark_area(color="#8b5cf6", opacity=0.13).encode(
+        y=alt.Y(
+            "share:Q",
+            title="占当年论文比例",
+            axis=alt.Axis(format="%"),
+        )
+    )
+    line = base.mark_line(point=True, color="#67e8f9", strokeWidth=2.4).encode(
+        y=alt.Y("share:Q"),
+        tooltip=[
+            alt.Tooltip("year:Q", title="年份"),
+            alt.Tooltip("share:Q", title="占比", format=".4%"),
+            alt.Tooltip("count:Q", title="论文数"),
+        ],
+    )
+    chart = area + line
+    if not event_rows.empty:
+        chart_events = event_rows[event_rows["year"].isin(view["year"])].copy()
+        chart_events["事件"] = chart_events["type"].map(EVENT_NAMES)
+        rules = alt.Chart(chart_events).mark_rule(
+            strokeDash=[4, 4], color="#fbbf24", opacity=0.7
+        ).encode(
+            x=alt.X("year:Q"),
+            tooltip=[
+                alt.Tooltip("事件:N"),
+                alt.Tooltip("year:Q", title="年份"),
+                alt.Tooltip("score:Q", title="分数"),
+            ],
+        )
+        chart = chart + rules
+        if event_question:
+            focus = chart_events
+            if event_question.event:
+                focus = focus[focus["type"] == event_question.event]
+            if event_question.year is not None:
+                focus = focus[focus["year"] == event_question.year]
+            points = view.merge(focus[["year"]], on="year").drop_duplicates("year")
+            if not points.empty:
+                chart = chart + alt.Chart(points).mark_point(
+                    color="#fbbf24", size=145, filled=True, stroke="#0b1220", strokeWidth=2,
+                ).encode(x="year:Q", y="share:Q")
+    chart = (
+        chart.properties(height=265).configure(background="transparent")
+        .configure_axis(
+            labelColor="#9aa9c2",
+            titleColor="#c7d2e5",
+            gridColor="rgba(148,163,184,0.14)",
+            domainColor="rgba(148,163,184,0.25)",
+        )
+        .configure_view(strokeOpacity=0)
+    )
+    st.altair_chart(chart, width="stretch", theme=None)
+    st.caption("占比表示每 100 篇当年论文中，有多少篇标注了这个概念。虚线标记关键年份。")
+
+
+def explain_workbench_event(
+    frame: pd.DataFrame,
+    events: pd.DataFrame,
+    config: dict,
+    question: Question | None,
+    *,
+    title: str = "解释这张图",
+) -> None:
     if events.empty:
         st.info("这份语料暂无该概念的生命周期事件。")
         return
@@ -178,13 +262,13 @@ def explain_workbench_event(frame: pd.DataFrame, events: pd.DataFrame, config: d
     annual = frame.set_index("year")
     current = annual.loc[year]
     query_version = st.session_state.get("workbench_query_version", 0)
-    with st.expander("解释这张图", expanded=bool(question), key=f"workbench_explanation_{query_version}"):
+    with st.expander(title, expanded=bool(question), key=f"workbench_explanation_{query_version}"):
         st.markdown(f"**{year} 年{event_name}**")
         if event_type == "burst" and year - 1 in annual.index:
             previous = annual.loc[year - 1]
             st.write(
                 f"{year - 1} 年有 {int(previous['count']):,} 篇论文归到这个概念，"
-                f"{year} 年涨到 {int(current['count']):,} 篇。"
+                f"{year} 年有 {int(current['count']):,} 篇。"
                 f"它在当年论文里的占比也从 {previous['share']:.2%} 升到 {current['share']:.2%}，"
                 "研究热度明显上升。"
             )
@@ -199,6 +283,7 @@ def explain_workbench_event(frame: pd.DataFrame, events: pd.DataFrame, config: d
                         f"规则要求至少 {config['burst_z']:g} 个标准差、{config['burst_min_count']} 篇论文，"
                         f"占比较上一年增加至少 {config['burst_min_delta'] * 100:g} 个百分点且相对增长至少 {config['burst_min_rel']:.0%}。"
                     )
+                    st.caption("标准差表示过去几年的占比平常波动有多大。")
                 else:
                     st.write("事件记录没有保存标准差分数。")
             elif event_type == "birth":
@@ -206,7 +291,71 @@ def explain_workbench_event(frame: pd.DataFrame, events: pd.DataFrame, config: d
             elif event_type == "peak":
                 st.write("达峰年份根据分析区间内的论文占比确定。")
             st.json(event["evidence"], expanded=False)
-        st.caption("依据为 Acemap 年度论文统计和生命周期事件检测。")
+        st.caption("依据为 Acemap 学术索引的年度论文统计，以及项目的事件判断规则。")
+
+
+def set_example_visible(visible: bool) -> None:
+    st.session_state["welcome_example"] = visible
+
+
+def open_workbench(concept: tuple[str, str] | None, topic: str | None = None) -> None:
+    st.session_state["workspace"] = "概念工作台"
+    st.session_state["welcome_example"] = False
+    st.session_state["workbench_concept"] = concept
+    for key in ("workbench_question", "workbench_event_rule", "workbench_pending_topic", "workbench_quick_topic"):
+        st.session_state.pop(key, None)
+    st.session_state["workbench_query_text"] = ""
+    if topic:
+        st.session_state["workbench_pending_topic"] = topic
+
+
+def page_welcome(series: pd.DataFrame, events: pd.DataFrame, event_config: dict, paper_count: int) -> None:
+    ui.first_visit_theme()
+    if not st.session_state.get("welcome_example"):
+        with st.container(key="first_visit_welcome"):
+            st.title("一个学术概念，是怎么火起来的？")
+            st.write("我们用论文数据追踪研究主题什么时候出现、什么时候受到更多关注。")
+            st.button("带我看一个例子", type="primary", on_click=set_example_visible, args=(True,))
+            st.caption(f"Concept Life · 基于 {paper_count:,} 篇论文")
+        return
+
+    options = concept_options(series, limit=300)
+    with st.container(key="first_visit_example"):
+        st.button("返回首页", on_click=set_example_visible, args=(False,))
+        if not options:
+            st.info("当前数据还没有可展示的概念。")
+            return
+        selected = next((option for option in options if option[1] == "Transformer"), options[0])
+        concept_id, name = selected
+        frame = timeline(series, concept_id)
+        event_rows = concept_events(events, concept_id)
+        burst = event_rows[event_rows["type"] == "burst"]
+        highlight = Question(selected, "event", "burst") if not burst.empty else None
+        st.title(f"{name} 是什么时候受到关注的？")
+        if name == "Transformer":
+            st.caption("Transformer 是一种常用于处理文字和图像的 AI 模型结构。图里的数据按论文标签统计。")
+        if not burst.empty:
+            year = int(burst.iloc[0]["year"])
+            counts = frame.set_index("year")["count"]
+            if year - 1 in counts.index:
+                st.write(
+                    f"在这批数据中，归到 {name} 的论文从 {year - 1} 年的 "
+                    f"**{int(counts.loc[year - 1]):,} 篇**增至 {year} 年的 **{int(counts.loc[year]):,} 篇**。"
+                    f"{year} 年的论文占比也明显上升，所以图上标了「爆发」。"
+                )
+        render_concept_timeline(frame, event_rows, highlight, show_title=False)
+        st.caption("首次出现是我们在数据里最早检测到这个概念的年份。爆发是占比突然升高。达峰是占比达到最高点。")
+        if not event_rows.empty:
+            explanation_title = "为什么判成爆发？" if highlight else "怎么看关键年份？"
+            explain_workbench_event(frame, event_rows, event_config, None, title=explanation_title)
+        change, explore = st.columns(2)
+        with change:
+            st.button("换个概念", width="stretch", on_click=open_workbench, args=(None,))
+        with explore:
+            st.button(
+                "继续探索", type="primary", width="stretch", on_click=open_workbench, args=(selected, "community"),
+                help="看看哪些概念经常和它出现在同一篇论文里。",
+            )
 
 
 def queue_workbench_topic() -> None:
@@ -279,6 +428,9 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dic
             key="workbench_quick_topic",
             on_change=queue_workbench_topic,
         )
+        with st.expander("术语说明"):
+            for topic, description in TOPIC_HELP.items():
+                st.markdown(f"**{TOPIC_LABELS[topic]}** · {description}")
     request = st.session_state.get("workbench_question")
     if request and request.concept != selected:
         st.session_state.pop("workbench_question", None)
@@ -286,6 +438,7 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dic
         request = None
     if request:
         st.caption(f"当前结果 · {name} · {TOPIC_LABELS[request.topic]}")
+        st.caption(TOPIC_HELP[request.topic])
     frame = timeline(series, concept_id)
     event_rows = concept_events(events, concept_id)
 
@@ -363,7 +516,6 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dic
     label = str(cluster["label"]) if cluster is not None else "未聚类"
     community_id = int(community_row["community"]) if community_row is not None else None
 
-    birth_year = int(frame.loc[frame["count"] > 0, "year"].min()) if total else None
     peak_year = int(peak["year"])
     peak_share = float(peak["share"])
 
@@ -377,71 +529,7 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dic
 
     left, right = st.columns([2.25, 1])
     with left:
-        st.subheader("时间轨迹")
-        milestones = event_rows[event_rows["type"].isin(("birth", "burst", "peak"))]
-        if not milestones.empty:
-            st.markdown("  ·  ".join(f"**{row.year}** {EVENT_NAMES[row.type]}" for row in milestones.itertuples()))
-        view = frame.loc[frame["year"] >= birth_year - 2] if birth_year else frame
-        base = alt.Chart(view).encode(
-            x=alt.X(
-                "year:Q",
-                title="年份",
-                axis=alt.Axis(format="d", tickCount=8, labelAngle=0),
-            )
-        )
-        area = base.mark_area(color="#8b5cf6", opacity=0.13).encode(
-            y=alt.Y(
-                "share:Q",
-                title="占当年论文比例",
-                axis=alt.Axis(format="%"),
-            )
-        )
-        line = base.mark_line(point=True, color="#67e8f9", strokeWidth=2.4).encode(
-            y=alt.Y("share:Q"),
-            tooltip=[
-                alt.Tooltip("year:Q", title="年份"),
-                alt.Tooltip("share:Q", title="占比", format=".4%"),
-                alt.Tooltip("count:Q", title="论文数"),
-            ],
-        )
-        chart = area + line
-        if not event_rows.empty:
-            chart_events = event_rows[event_rows["year"].isin(view["year"])].copy()
-            chart_events["事件"] = chart_events["type"].map(EVENT_NAMES)
-            rules = alt.Chart(chart_events).mark_rule(
-                strokeDash=[4, 4], color="#fbbf24", opacity=0.7
-            ).encode(
-                x=alt.X("year:Q"),
-                tooltip=[
-                    alt.Tooltip("事件:N"),
-                    alt.Tooltip("year:Q", title="年份"),
-                    alt.Tooltip("score:Q", title="分数"),
-                ],
-            )
-            chart = chart + rules
-            if event_question:
-                focus = chart_events
-                if event_question.event:
-                    focus = focus[focus["type"] == event_question.event]
-                if event_question.year is not None:
-                    focus = focus[focus["year"] == event_question.year]
-                points = view.merge(focus[["year"]], on="year").drop_duplicates("year")
-                if not points.empty:
-                    chart = chart + alt.Chart(points).mark_point(
-                        color="#fbbf24", size=145, filled=True, stroke="#0b1220", strokeWidth=2,
-                    ).encode(x="year:Q", y="share:Q")
-        chart = (
-            chart.properties(height=265).configure(background="transparent")
-            .configure_axis(
-                labelColor="#9aa9c2",
-                titleColor="#c7d2e5",
-                gridColor="rgba(148,163,184,0.14)",
-                domainColor="rgba(148,163,184,0.25)",
-            )
-            .configure_view(strokeOpacity=0)
-        )
-        st.altair_chart(chart, width="stretch", theme=None)
-        st.caption("折线表示占当年论文的比例。虚线标记语料内检测到的事件。")
+        render_concept_timeline(frame, event_rows, event_question)
 
     with right:
         st.subheader(name)
@@ -1481,13 +1569,14 @@ def main() -> None:
     page = st.sidebar.radio(
         "工作区",
         [
+            "首页",
             "总览",
             "概念工作台",
             "研究版图",
             "预测与验证",
             "数据与方法",
         ],
-        index=1,
+        key="workspace",
     )
     st.sidebar.divider()
     st.sidebar.caption(f"论文 {summaries['m1']['papers']:,} 篇")
@@ -1495,7 +1584,9 @@ def main() -> None:
     st.sidebar.caption("分析区间 1995-2023")
     st.sidebar.caption("数据只读，不调用 API")
 
-    if page == "总览":
+    if page == "首页":
+        page_welcome(series, events, summaries["m2"]["config"], summaries["m1"]["papers"])
+    elif page == "总览":
         page_overview(summaries, events)
     elif page == "概念工作台":
         page_workbench(series, events, summaries["m2"]["config"])

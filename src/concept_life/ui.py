@@ -210,6 +210,21 @@ def inject_theme() -> None:
     st.markdown(THEME_CSS, unsafe_allow_html=True)
 
 
+def first_visit_theme() -> None:
+    """Give the welcome and example screens a focused reading width."""
+    st.markdown(
+        """
+        <style>
+          [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
+          [data-testid="stSidebarOpenButton"] { display: none !important; }
+          [data-testid="stMainBlockContainer"], .block-container { max-width: 880px; }
+          .st-key-first_visit_welcome { padding-top: clamp(1rem, 8vh, 5rem); }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def sidebar_brand() -> None:
     st.sidebar.markdown(
         """
