@@ -1388,4 +1388,4 @@ uv run python scripts/smoke_demo.py
 
 **AI 交互**：人类指出 B2 里的图片“不太好看”，希望换成实例；并上传 ScholarRAG 的 A1 海报，要求参考要素重做，大小和工具由 AI 决定。AI 把 B2 的浅色地图、裁图和示意图换成深色地图、真实条形图、真实邻居网络和当前工作台截图；选择 A1 HTML/Playwright 方案，做出深色三栏加底部通栏的 v2 海报，并保留旧版。
 
-**Commit**：待提交
+**Commit**：83a26d0
