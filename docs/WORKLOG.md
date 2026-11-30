@@ -1517,4 +1517,4 @@ uv run python scripts/smoke_demo.py
 
 **AI 交互**：人类认为原 12 拍节奏更好，并建议加动画。AI 把 6 拍扩成 12 拍，新增七个引导函数，加入容器淡入、指标卡进入、进度条过渡和 reduced-motion 分支，更新 smoke 和文档。
 
-**Commit**：待提交
+**Commit**：c297446
