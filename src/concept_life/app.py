@@ -177,7 +177,8 @@ def explain_workbench_event(frame: pd.DataFrame, events: pd.DataFrame, config: d
     event_name = EVENT_NAMES[event_type]
     annual = frame.set_index("year")
     current = annual.loc[year]
-    with st.expander("解释这张图", expanded=bool(question), key="workbench_explanation"):
+    query_version = st.session_state.get("workbench_query_version", 0)
+    with st.expander("解释这张图", expanded=bool(question), key=f"workbench_explanation_{query_version}"):
         st.markdown(f"**{year} 年{event_name}**")
         if event_type == "burst" and year - 1 in annual.index:
             previous = annual.loc[year - 1]
