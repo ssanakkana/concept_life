@@ -349,3 +349,13 @@ Streamlit 读取当前本地 M8 节点、边和社区汇总，渲染 `experiment
 备选：LaTeX 海报对复杂深色版式和图片混排的迭代成本高；PPT 不利于版本管理和复现。A0 或横版没有课程依据，参考海报本身也是 A1。
 
 后果：产出 `poster/poster_v2.html`、`poster/poster_v2.pdf` 和预览图；旧版 `poster/poster.html` 保留。打印按 100% A1 portrait，不选“适合纸张”。
+
+## D-041 海报做减法：一个主图、三个支撑块
+
+背景：v2 HTML 海报和 v3 PPT 海报都被指出“中间空白大”“太琐碎”。人类要求先学习海报设计，再做减法，并在顶部放 logo 或大标题。
+
+决定：v4 采用 A1 竖版 PPT，结构固定为一个标题块、一个 hero 生命周期图、三个支撑块（问题 / 地图 / 证据）和一个底部方法 + demo + 二维码条。正文控制在约 200 词；只保留一个核心问题、一个核心证据、一个宏观地图和一个 demo 落点。
+
+备选：Mike Morrison 的 #betterposter 中央大结论版式；经典三栏多卡片版式。v4 取两者之间：保留大标题和 hero 图，但用三个支撑块补上下文，不把海报做成 mini-manuscript。
+
+后果：v4 文件为 `poster/poster_v4.pptx`、`poster_v4.pdf`、`poster_v4_preview.png`；设计原则和减法清单见 `poster/DESIGN_NOTES.md`。v2/v3 的源文件从工作区移除，历史留在 git。海报不再承载 AI 协作、复现命令、路线图和完整评测表。

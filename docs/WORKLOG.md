@@ -1389,3 +1389,60 @@ uv run python scripts/smoke_demo.py
 **AI 交互**：人类指出 B2 里的图片“不太好看”，希望换成实例；并上传 ScholarRAG 的 A1 海报，要求参考要素重做，大小和工具由 AI 决定。AI 把 B2 的浅色地图、裁图和示意图换成深色地图、真实条形图、真实邻居网络和当前工作台截图；选择 A1 HTML/Playwright 方案，做出深色三栏加底部通栏的 v2 海报，并保留旧版。
 
 **Commit**：83a26d0
+
+## W-20261201-18 · 2026-12-01 · 海报 v4：先学版式，再做减法
+
+**目标**：回应“海报中间空白大、太琐碎”的反馈，先补海报设计原则，再做一版一主图、三支撑块的 A1 海报。
+
+**先学的规则**（写入 `poster/DESIGN_NOTES.md`）：
+
+- 标题块占顶部 10–15%，标题 2 米外可读，logo 不抢标题。
+- 一张 hero figure 占 40–60% 视觉面积；其余内容围绕它。
+- 正文 150–300 词，最多 2–3 张图；海报不是论文缩印。
+- 视觉层级只有标题、section 标题、支撑文字三层。
+- 目标比例约 20% 文字 / 40% 图 / 40% 留白；留白放在大块之间，不放在每张卡片内部。
+
+**v4 结构**：
+
+- 标题块：新 logo `assets/logo_cl.png` + 大标题 Concept Life + 一句话副标题 + 四个总数字。
+- Hero：Transformer 2013–2023 份额曲线，占 370 mm 高；BIRTH 2015 / BURST 2019 / PEAK 2022 三张事件卡。
+- 三个支撑块：THE QUESTION（三个问题 + “10 links vs 1 story”）、THE MAP（500 概念、8 社区）、THE EVIDENCE（30/30、0.60、0.200 vs 0.033）。
+- 底部条：四步方法 + 当前 demo 截图 + 二维码。
+- 页脚：一句 takeaway + 课程/作者。
+
+**减法**：删掉 AI 协作、Reproduce、Next、Limits、五类生命周期柱状图、替代候选细节、社区演化细节、局部邻居图、数据公式、重复指标和 15 个小卡片。正文约 200 词。
+
+**产出**：
+
+- `poster/poster_v4.pptx`：可编辑 PPT 源文件，111 个形状。
+- `poster/poster_v4.pdf`：A1 单页。
+- `poster/poster_v4_preview.png`：2245 × 3179。
+- `poster/build_poster_v4_pptx.py`：生成 PPTX 后用本机 PowerPoint 导出 PDF/PNG。
+- `poster/DESIGN_NOTES.md`：原则、结构、减法清单、自检清单和参考链接。
+- 删除 v2/v3 工作区文件，历史留在 git。
+
+**验证**：
+
+- `pdfinfo poster/poster_v4.pdf`：`Pages: 1`，`Page size: 1683.72 x 2383.92 pts (A1)`。
+- `python-pptx` 读回：`slides 1`，`size 594.0 841.0 mm`，`shapes 111`。
+- 预览图 2245 × 3179；PDF 文件 0.46 MB，PPTX 0.71 MB。
+- 资源引用：`logo_cl.png`、`ppt_bg.png`、`timeline_zoom.png`、`map_dark_focus.png`、`workbench_demo.png`、`repo_qr.png` 全部存在。
+
+**踩坑**：
+
+- 标题块一开始设 120 mm，内容只占 80 mm，底部空一大条；降到 100 mm 后比例正常。
+- 三个支撑块固定 200 mm 时，问题块和地图块底部空；问题块加“10 links vs 1 story”对照，地图块去掉重复的三块小统计、改用无图例裁图和两行说明。
+- v3 的 15 个 bento 卡片虽然填满网格，但每个框都太碎；v4 只保留一个 hero 和三个支撑块。
+- 地图原图右侧有社区图例，放进 190 mm 宽的面板会变成小字；裁成 `map_dark_focus.png`，图例信息用标题“500 / 8”和一行说明承担。
+- python-pptx 不支持自动缩排，所有文字位置和字号都要手写；多行字符串里的 `\n` 必须写成转义形式，否则脚本会出现 `SyntaxError`。
+- PPTX 转 PDF 用本机 PowerPoint COM（`SaveAs(..., 32)`），比装 LibreOffice 更稳；导出 PNG 用 `Slide.Export(..., 2245, 3179)`。
+
+**下一步**：
+
+- 人类先看 `poster_v4_preview.png`，确认“一个主图 + 三个支撑块”的方向。
+- 若方向通过，再检查打印店对深色背景和 A1 出血的要求；必要时把页边距从 14 mm 调到 15 mm。
+- B2 首页接入 `page_welcome` 仍未开始。
+
+**AI 交互**：人类指出 v2/v3 海报“中间空白大”“太琐碎”，要求先学习海报怎么做、顶部放 logo/大标题、每个框只放最核心内容。AI 先查了海报设计原则（标题块、hero figure、字数、层级、留白），再重写为 v4：一个主图、三个支撑块、一个底部条；同时把设计原则和减法清单写入 `poster/DESIGN_NOTES.md`。
+
+**Commit**：待提交
