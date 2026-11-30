@@ -1262,4 +1262,4 @@ uv run python scripts/smoke_demo.py
 - 先定 A/B/C，再改 `page_welcome`；不先写 UI。
 - 如果选 C，需要决定地图点击用 D3 postMessage 还是 Altair 轻量地图做选择器。
 
-**Commit**：待提交
+**Commit**：879e7f6
