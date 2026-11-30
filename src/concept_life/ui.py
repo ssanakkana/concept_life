@@ -238,11 +238,25 @@ def first_visit_theme() -> None:
             font-size: 0.84rem;
           }
           .cl-guide-progress [aria-current="step"] { color: var(--cl-cyan); font-weight: 700; }
-          [class*="st-key-first_visit_step_"] .stButton button[kind="primary"],
-          [class*="st-key-first_visit_step_"] button[data-testid="stBaseButton-primary"] {
-            color: #07131d;
-            background: #7dd3fc;
-            border-color: #7dd3fc;
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"]) .stButton button,
+          [class*="st-key-first_visit_step_"] .stExpander summary {
+            color: #f7fbff;
+            background: #3d536d;
+            border: 1px solid #9cb2cf;
+          }
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"])
+            .stButton button:is([kind="primary"], [data-testid="stBaseButton-primary"]) {
+            background: #276b89;
+            border-color: #92ddf8;
+          }
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"]) .stButton button:hover,
+          [class*="st-key-first_visit_step_"] .stExpander summary:hover {
+            border-color: #e2f5ff;
+          }
+          :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"]) .stButton button
+            :is(p, [data-testid="stMarkdownContainer"]),
+          [class*="st-key-first_visit_step_"] .stExpander summary :is(p, [data-testid="stMarkdownContainer"]) {
+            color: inherit;
           }
         </style>
         """,
