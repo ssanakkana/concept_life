@@ -258,7 +258,7 @@ M10 结果：2010 年 248 节点、447 边、33 社区，modularity 0.792；2015
 
 M11 结果：16 个具体 CS 概念在 2010/2015/2020 的扩展词已生成。RNN 从 ANN 扩到 LSTM，SVM 从 kernel method 扩到 structured SVM，cryptography 从公钥扩到后量子，machine translation 从评估扩到 BLEU，random forest 从 ensemble 扩到 gradient boosting。Knowledge graph、CNN、GAN、federated learning、object detection 在 2010 没有邻居，是年代信息。见 `D-028`、`P-063`、`P-064`。
 
-Streamlit 研究地图页和单文件分享版共用同一个模板。默认显示全部地图节点，悬停查看主要连线，点击可缩放到邻域，并可切换精简图。浏览器通过交互验证；加上 M12 后，十三个 Streamlit 页面冒烟通过。
+Streamlit 研究地图页和单文件分享版共用同一个模板。默认显示全部地图节点，悬停查看主要连线，点击可缩放到邻域，并可切换精简图。浏览器通过交互验证；加上 M12 后，当时十三个 Streamlit 页面冒烟通过。后来在 D-032 中收成五个工作区，旧功能保留在 tab 里。
 
 ## M12 时间滑块地图（扩展，分支 `feature/map-time-slider`）
 

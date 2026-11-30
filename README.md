@@ -12,7 +12,7 @@
 | M1 | Acemap 全量抓取、领域过滤、数据质量报告 | 已实现，42,460 篇论文，10,957 个概念 |
 | M2 | 生命周期事件：出生、爆发、峰值、衰退、复活、死亡 | 已实现，3,003 个事件，黄金案例 30/30 |
 | M3 | 候选替代检测、趋势预测 | 已实现，趋势 precision@10 0.20，替代候选 30 对 |
-| M4 | Streamlit demo、海报、讲稿 | demo 已实现，13 页 smoke test 通过；海报和讲稿未做 |
+| M4 | Streamlit demo、海报、讲稿 | demo 已实现，5 个工作区 smoke test 通过；海报和讲稿未做 |
 | M5 | 生命周期聚类（扩展） | 已实现，5 类，silhouette 0.285 |
 | M6 | 替代复核页（扩展） | 已实现，20/20 标注，precision@10 0.60，precision@20 0.45 |
 | M7 | 生命周期早期预测（扩展） | 已实现，5 折 accuracy 0.656，macro-F1 0.482 |
@@ -48,6 +48,7 @@ concept_life/
 ├── uv.lock                   # uv 锁定版本
 ├── requirements.txt          # pip 兼容清单
 ├── .gitignore                # 忽略数据、运行产物、缓存、.venv
+├── .streamlit/config.toml    # demo 的深色主题和基础配置
 ├── configs/
 │   ├── default.json          # M0 配置：缓存路径、年份、窗口、阈值
 │   ├── m1.json               # M1 配置：全量缓存、CS 领域过滤、停用词
@@ -98,7 +99,7 @@ concept_life/
 │   ├── build_map_artifact.py # Artifact 版生成器，D3 走 CDN
 │   ├── build_time_map.py     # M12 时间地图 HTML 生成器
 │   ├── evaluate_replacements.py # M6 从人工标签算 precision@k
-│   ├── smoke_demo.py         # M4 十三个 Streamlit 页面的冒烟测试
+│   ├── smoke_demo.py         # M4 五个工作区的冒烟测试
 │   └── check_golden_cases.py # M2 黄金案例回归检查
 ├── src/
 │   └── concept_life/
@@ -118,8 +119,9 @@ concept_life/
 │       ├── evolution.py      # 社区 Jaccard 匹配、合并/分裂/出生/死亡
 │       ├── time_search.py    # 年代图、PMI、精确概念匹配
 │       ├── research_map.py   # 研究地图和时间地图的 HTML 渲染
+│       ├── ui.py             # demo 的视觉系统、品牌、hero 和 CSS
 │       ├── dashboard.py      # demo 的只读数据加载
-│       └── app.py            # Streamlit 十三页界面
+│       └── app.py            # Streamlit 五工作区界面
 ├── tests/
 │   ├── test_schema.py        # 解析、层级过滤、top-k、领域过滤
 │   ├── test_ingest.py        # 停用词、空概念论文丢弃
@@ -197,9 +199,10 @@ concept_life/
 | `build_map_artifact.py` | 生成 Artifact 版，D3 走 CDN | 不发布 Artifact |
 | `build_time_map.py` | 生成时间地图的本地版和单文件版 | 不重新计算快照 |
 | `dashboard.py` | demo 的只读数据加载、复核标签合并和 precision 计算 | 不写原始数据，不调 API |
-| `app.py` | Streamlit 十三页界面，含替代复核和保存 | 不做模型训练 |
+| `ui.py` | 深色视觉系统、品牌、hero、CSS | 不加载数据，不做分析 |
+| `app.py` | Streamlit 五工作区界面，含概念工作台和替代复核 | 不做模型训练 |
 | `evaluate_replacements.py` | 从 `replacement_review.csv` 算 precision@10/20 | 不替人做判断 |
-| `smoke_demo.py` | 用 AppTest 执行十三个页面 | 不做视觉回归 |
+| `smoke_demo.py` | 用 AppTest 执行五个工作区 | 不做视觉回归 |
 
 ## 数据流
 
@@ -437,21 +440,15 @@ uv run streamlit run src/concept_life/app.py
 
 demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run python scripts/m5_clusters.py`，否则会提示缺少 `lifecycle_clusters.csv`。
 
-十三个页面：
+五个工作区，旧的详细功能收进对应工作区的 tab：
 
 - 总览：42,460 篇论文、10,957 个概念、3,003 个事件、30 个替代候选；年份直方图和事件分布。
-- 概念时间线：选择概念，看 share 曲线和事件虚线，下面是事件表和证据。
-- 生命周期类型：五类概念的柱状图、peak position × decline speed 散点、按类型看 top 30。
-- 早期预测：只用前三年特征预测五类，同分布 5 折和出生年份切分，混淆矩阵和测试例子。
-- 研究地图：交互式 Louvain 概念图、社区表、桥接概念榜。
-- 时间地图：2010 到 2020 每年一档，共 11 个累计快照，固定 2020 布局和颜色，滑块和播放看节点、边、社区成员怎样长出来。
-- 社区演化：2010/2015/2020 三个快照的社区数量、modularity、合并/分裂/死亡事件。
-- 上升与替代：上升榜、候选替代表、人工复核表。
-- 替代复核：逐对看时间线，标是/否/不确定，保存后算 precision。
-- 趋势回测：模型和三条基线的指标，2020 窗口的预测表。
-- 链路预测：预测 T+1 到 T+2 的新共现边，全部 500 和核心 66 两套结果。
-- 时间感知检索：同一查询在 2010/2015/2020 的 10 年窗口里扩展词怎么变。
+- 概念工作台：选一个概念，在同一页看时间线、事件、生命周期类型、社区位置、替代候选、时间感知扩展和链路预测。这是组合式 demo 的核心入口。
+- 研究版图：研究地图、2010–2020 时间地图、生命周期类型、社区演化、时间感知检索五个 tab。
+- 预测与验证：上升与替代、早期预测、替代复核、趋势回测、链路预测五个 tab。
 - 数据与方法：数据来源、方法、局限。
+
+页面使用统一的深色视觉系统：品牌侧栏、渐变 hero、指标卡、胶囊 tab 和深色地图。主题配置在 `.streamlit/config.toml`，样式和组件在 `src/concept_life/ui.py`。
 
 冒烟测试：
 
@@ -459,7 +456,7 @@ demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run 
 uv run python scripts/smoke_demo.py
 ```
 
-预期十三个页面各 0 异常。`streamlit.testing.v1.AppTest` 会真正执行页面代码，不只是检查服务器端口。
+预期五个工作区各 0 异常。`streamlit.testing.v1.AppTest` 会真正执行页面代码，不只是检查服务器端口。
 
 ## M7 生命周期早期预测（扩展）
 

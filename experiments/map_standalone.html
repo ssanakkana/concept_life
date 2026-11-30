@@ -148,12 +148,32 @@
     #legend { display: none; }
     #hint { display: none; }
   }
+
+  /* Dark surface to match the Streamlit demo. */
+  :root {
+    --ink: #e8eefb;
+    --muted: #9aa9c2;
+    --line: rgba(148, 163, 184, 0.2);
+    --paper: #080d19;
+    --panel: rgba(15, 23, 42, 0.94);
+    --accent: #67e8f9;
+  }
+  body { background: radial-gradient(900px 500px at 20% 0%, rgba(139, 92, 246, 0.14), transparent 60%), var(--paper); }
+  h1, h2 { color: var(--ink) !important; }
+  header, .timebar { background: rgba(10, 18, 34, 0.72); }
+  button { background: rgba(18, 30, 50, 0.9); color: var(--ink); }
+  .link { stroke: #64748b; }
+  .node circle { stroke: #080d19; }
+  .node text { fill: #dbe4f5; stroke: rgba(8, 13, 25, 0.9); }
+  #tooltip { background: rgba(15, 23, 42, 0.98); }
+  #legend { background: var(--panel); }
+  .legend-row { border-top-color: rgba(148, 163, 184, 0.14); }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>研究地图</h1>
+    <h1 style="color:#e8eefb">研究地图</h1>
     <p class="sub" id="stats"></p>
   </div>
   <div class="controls">

@@ -8,6 +8,10 @@ venv/
 data/raw/
 data/processed/
 data/processed_smoke/
+data/processed_pilot/
+data/processed_scale/
+data/processed_openalex/
+data/processed_openalex_smoke/
 runs/
 experiments/map_interactive.html
 experiments/map_artifact.html
@@ -15,6 +19,9 @@ experiments/time_map_interactive.html
 experiments/time_map_standalone.html
 experiments/time_map_preview*.png
 experiments/time_map_streamlit.png
+scholar_rag_demo.mp4
+experiments/scholar_frames/
+experiments/demo_*.png
 experiments/map_preview*.png
 experiments/map_artifact*.png
 experiments/map_standalone*.png

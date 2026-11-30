@@ -8,6 +8,7 @@ calls an API, so it works offline during the poster session.
 """
 from __future__ import annotations
 
+import html
 import sys
 from pathlib import Path
 
@@ -27,6 +28,7 @@ from concept_life.dashboard import (  # noqa: E402
     concept_options,
     event_counts,
     load_clusters,
+    load_communities,
     load_community_summary,
     load_early_metrics,
     load_early_predictions,
@@ -35,6 +37,8 @@ from concept_life.dashboard import (  # noqa: E402
     load_evolution_summary,
     load_link_metrics,
     load_link_predictions,
+    load_map_edges,
+    load_map_nodes,
     load_predictions,
     load_replacements,
     load_review,
@@ -47,9 +51,15 @@ from concept_life.dashboard import (  # noqa: E402
     timeline,
 )
 
+from concept_life import ui  # noqa: E402
 from concept_life.research_map import render_map_html, render_time_map_html  # noqa: E402
 
-st.set_page_config(page_title="Concept Life", page_icon="🌱", layout="wide")
+st.set_page_config(
+    page_title="Concept Life",
+    page_icon="🌱",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 
 
 @st.cache_data(show_spinner=False)
@@ -97,8 +107,17 @@ def page_overview(summaries: dict, events: pd.DataFrame) -> None:
     m2 = summaries["m2"]
     replacement = summaries["replacement"]
 
-    st.title("Concept Life")
-    st.caption("学术概念的生命周期：从兴起到替代，再到下一个焦点。")
+    ui.hero(
+        "AI3602 · CONCEPT LIFECYCLE",
+        "Concept Life",
+        "学术概念的生命周期：从兴起到替代，再到下一个焦点。",
+        [
+            f"<strong>{m1['papers']:,}</strong> 篇论文",
+            f"<strong>{m1['concepts_unique']:,}</strong> 个概念",
+            f"<strong>{m2['events']:,}</strong> 个事件",
+            "Acemap · 离线演示",
+        ],
+    )
 
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("论文", f"{m1['papers']:,}")
@@ -129,6 +148,343 @@ def page_overview(summaries: dict, events: pd.DataFrame) -> None:
         f"前窗口 2015-2017：{sum(m1['papers_by_window']['prev'].values()):,} 篇；"
         f"后窗口 2018-2020：{sum(m1['papers_by_window']['curr'].values()):,} 篇。"
     )
+
+
+def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
+    """One concept, all lenses: timeline, type, community, replacement, forecast."""
+    ui.hero(
+        "CONCEPT WORKBENCH",
+        "概念工作台",
+        "从一个概念出发，把时间线、生命周期、社区位置、替代候选和预测放在同一张桌子上。",
+        ["时间线", "事件", "社区", "替代", "早期预测", "链路预测"],
+    )
+
+    options = concept_options(series, limit=300)
+    if not options:
+        st.warning("没有概念数据。")
+        return
+    names = [name for _, name in options]
+    default_index = names.index("Transformer") if "Transformer" in names else 0
+    selected = st.selectbox(
+        "搜索或选择一个概念",
+        options,
+        index=default_index,
+        format_func=lambda item: item[1],
+        key="workbench_concept",
+    )
+    concept_id, name = selected
+    frame = timeline(series, concept_id)
+    event_rows = concept_events(events, concept_id)
+
+    clusters = load_clusters()
+    cluster_rows = clusters[clusters["concept_id"] == concept_id]
+    cluster = cluster_rows.iloc[0] if not cluster_rows.empty else None
+
+    early = load_early_predictions()
+    early_rows = early[early["concept_id"] == concept_id]
+    early_row = early_rows.iloc[0] if not early_rows.empty else None
+
+    rising = load_rising()
+    rising_rows = rising[rising["concept_id"] == concept_id]
+    rising_row = rising_rows.iloc[0] if not rising_rows.empty else None
+
+    replacements = load_replacements()
+    replacement_rows = replacements[
+        (replacements["old_id"] == concept_id)
+        | (replacements["new_id"] == concept_id)
+    ]
+
+    communities = load_communities()
+    community_rows = communities[communities["concept_id"] == concept_id]
+    community_row = community_rows.iloc[0] if not community_rows.empty else None
+
+    map_nodes = load_map_nodes()
+    map_rows = map_nodes[map_nodes["concept_id"] == concept_id]
+    map_row = map_rows.iloc[0] if not map_rows.empty else None
+
+    map_edges = load_map_edges()
+    neighbor_rows = []
+    if not map_edges.empty:
+        left = map_edges[map_edges["source"] == concept_id]
+        right = map_edges[map_edges["target"] == concept_id]
+        for _, edge in pd.concat([left, right]).iterrows():
+            other_id = edge["target"] if edge["source"] == concept_id else edge["source"]
+            other = map_nodes[map_nodes["concept_id"] == other_id]
+            if not other.empty:
+                neighbor_rows.append(
+                    {
+                        "name": other.iloc[0]["name"],
+                        "support": int(edge["support"]),
+                        "community": int(other.iloc[0]["community"]),
+                    }
+                )
+    neighbors = pd.DataFrame(neighbor_rows)
+    if not neighbors.empty:
+        neighbors = neighbors.sort_values("support", ascending=False).drop_duplicates("name")
+
+    community_summary = load_community_summary()
+    community_info = None
+    if community_row is not None:
+        community_id = int(community_row["community"])
+        community_info = next(
+            (
+                item
+                for item in community_summary["communities"]
+                if int(item["community"]) == community_id
+            ),
+            None,
+        )
+
+    time_aware = load_time_aware()
+    time_entry = time_aware["queries"].get(name.lower())
+
+    link_predictions = load_link_predictions(core=False)
+    link_rows = link_predictions[
+        (link_predictions["source_id"] == concept_id)
+        | (link_predictions["target_id"] == concept_id)
+    ]
+
+    total = int(frame["count"].sum())
+    peak = frame.loc[frame["share"].idxmax()]
+    label = str(cluster["label"]) if cluster is not None else "未聚类"
+    community_id = int(community_row["community"]) if community_row is not None else None
+
+    birth_year = int(frame.loc[frame["count"] > 0, "year"].min()) if total else None
+    peak_year = int(peak["year"])
+    peak_share = float(peak["share"])
+
+    story_parts = [
+        f"<strong>{html.escape(name)}</strong> 在语料中首次出现于 {birth_year} 年，"
+        f"在 {peak_year} 年达到峰值，峰值占当年论文的 {peak_share:.2%}。"
+    ]
+    if cluster is not None:
+        story_parts.append(f"从曲线形状看，它属于<strong>{html.escape(label)}</strong>。")
+    if community_id is not None:
+        story_parts.append(
+            f"在研究地图里，它落在<strong>社区 {community_id}</strong>，"
+            f"地图内有 {len(neighbors)} 个直接邻居。"
+        )
+    if early_row is not None:
+        story_parts.append(
+            f"早期模型只看出生后前三年，预测为<strong>{html.escape(str(early_row['predicted_label']))}</strong>，"
+            f"置信度 {float(early_row['confidence']):.2f}。"
+        )
+    if not replacement_rows.empty:
+        story_parts.append(
+            f"它出现在 <strong>{len(replacement_rows)}</strong> 条候选替代关系里，"
+            "这些是候选，不是自动结论。"
+        )
+    ui.story("".join(story_parts))
+
+    col1, col2, col3, col4, col5 = st.columns(5)
+    col1.metric("累计论文", f"{total:,}")
+    col2.metric("峰值年份", peak_year)
+    col3.metric("峰值占比", f"{peak_share:.2%}")
+    col4.metric("生命周期", label)
+    col5.metric("研究社区", community_id if community_id is not None else "—")
+
+    left, right = st.columns([2.25, 1])
+    with left:
+        st.subheader("时间轨迹")
+        base = alt.Chart(frame).encode(
+            x=alt.X(
+                "year:Q",
+                title="年份",
+                axis=alt.Axis(format="d", tickCount=8, labelAngle=0),
+            )
+        )
+        area = base.mark_area(color="#8b5cf6", opacity=0.13).encode(
+            y=alt.Y(
+                "share:Q",
+                title="占当年论文比例",
+                axis=alt.Axis(format="%"),
+            )
+        )
+        line = base.mark_line(point=True, color="#67e8f9", strokeWidth=2.4).encode(
+            y=alt.Y("share:Q"),
+            tooltip=[
+                alt.Tooltip("year:Q", title="年份"),
+                alt.Tooltip("share:Q", title="占比", format=".4%"),
+                alt.Tooltip("count:Q", title="论文数"),
+            ],
+        )
+        chart = area + line
+        if not event_rows.empty:
+            rules = alt.Chart(event_rows).mark_rule(
+                strokeDash=[4, 4], color="#fbbf24", opacity=0.7
+            ).encode(
+                x=alt.X("year:Q"),
+                tooltip=[
+                    alt.Tooltip("type:N", title="事件"),
+                    alt.Tooltip("year:Q", title="年份"),
+                    alt.Tooltip("score:Q", title="分数"),
+                ],
+            )
+            chart = chart + rules
+        chart = (
+            chart.configure(background="transparent")
+            .configure_axis(
+                labelColor="#9aa9c2",
+                titleColor="#c7d2e5",
+                gridColor="rgba(148,163,184,0.14)",
+                domainColor="rgba(148,163,184,0.25)",
+            )
+            .configure_view(strokeOpacity=0)
+        )
+        st.altair_chart(chart, width="stretch", theme=None)
+        st.caption("折线是概念在当年论文中的占比；虚线是 birth / burst / peak / decline 等事件。")
+
+    with right:
+        st.subheader("关键事件")
+        if event_rows.empty:
+            st.info("没有生命周期事件。")
+        else:
+            st.dataframe(
+                event_rows[["type", "year", "score"]],
+                hide_index=True,
+                width="stretch",
+                column_config={"score": st.column_config.NumberColumn(format="%.2f")},
+            )
+            with st.expander("事件证据"):
+                st.json(event_rows.to_dict(orient="records"))
+
+    st.divider()
+    tab_repl, tab_community, tab_time, tab_link = st.tabs(
+        ["替代与上升", "社区与邻居", "时间感知扩展", "链路预测"]
+    )
+
+    with tab_repl:
+        if replacement_rows.empty:
+            st.info("没有进入 top 20 的候选替代关系。")
+        else:
+            display = replacement_rows[
+                [
+                    "rank",
+                    "old_name",
+                    "new_name",
+                    "old_peak_year",
+                    "new_year",
+                    "jaccard",
+                    "correlation",
+                    "score",
+                ]
+            ].copy()
+            display["角色"] = display.apply(
+                lambda row: "旧概念" if row["old_name"] == name else "新概念", axis=1
+            )
+            st.dataframe(
+                display,
+                hide_index=True,
+                width="stretch",
+                column_config={
+                    "jaccard": st.column_config.NumberColumn(format="%.3f"),
+                    "correlation": st.column_config.NumberColumn(format="%.3f"),
+                    "score": st.column_config.NumberColumn(format="%.3f"),
+                },
+            )
+            st.caption("候选替代对来自共现、相关性和 overtake 规则，需要人工复核。")
+        if rising_row is not None:
+            st.subheader("上升榜位置")
+            a, b, c = st.columns(3)
+            a.metric("上升榜排名", int(rising_row["rank"]))
+            b.metric("share 增量", f"{float(rising_row['delta_share']):+.4f}")
+            growth = rising_row["growth"]
+            growth_text = (
+                "new"
+                if pd.isna(growth) or str(growth).lower() == "new"
+                else f"{float(growth):.2f}"
+            )
+            c.metric("增长率", growth_text)
+        else:
+            st.caption("这个概念不在当前 top 上升榜里。")
+
+    with tab_community:
+        if community_row is None:
+            st.info("这个概念不在 top 500 研究地图里。")
+        else:
+            st.subheader("地图位置")
+            map_points = map_nodes.copy()
+            map_points["selected"] = map_points["concept_id"] == concept_id
+            mini_map = (
+                alt.Chart(map_points)
+                .mark_circle(stroke="#e8eefb", strokeWidth=0.35)
+                .encode(
+                    x=alt.X("x:Q", axis=None),
+                    y=alt.Y("y:Q", axis=None),
+                    color=alt.Color(
+                        "community:N", scale=alt.Scale(scheme="tableau10"), legend=None
+                    ),
+                    size=alt.condition(
+                        alt.datum.selected, alt.value(260), alt.value(20)
+                    ),
+                    opacity=alt.condition(
+                        alt.datum.selected, alt.value(1.0), alt.value(0.35)
+                    ),
+                    tooltip=["name", "community"],
+                )
+                .configure(background="transparent")
+                .configure_view(strokeOpacity=0)
+            )
+            st.altair_chart(mini_map, width="stretch", theme=None)
+            a, b, c = st.columns(3)
+            a.metric("社区", int(community_row["community"]))
+            b.metric("地图度数", int(community_row["degree"]))
+            c.metric("betweenness", f"{float(community_row['betweenness']):.4f}")
+            if community_info:
+                st.subheader("同社区代表概念")
+                st.write("、".join(community_info["top_concepts"]))
+            if not neighbors.empty:
+                st.subheader("地图内直接邻居")
+                st.dataframe(neighbors.head(12), hide_index=True, width="stretch")
+            else:
+                st.info("地图内没有保留它的直接边，可能被 top-6 剪枝掉了。")
+
+    with tab_time:
+        if time_entry is None:
+            st.info("这个概念不在 16 个时间感知检索 demo 查询里。")
+        else:
+            years = [str(year) for year in time_aware["years"]]
+            year_a, year_b = st.columns(2)
+            with year_a:
+                st.subheader(f"{years[0]} 扩展")
+                first = time_entry["years"].get(years[0], {}).get("neighbors", [])
+                if first:
+                    st.dataframe(
+                        pd.DataFrame(first)[["name", "support", "pmi"]],
+                        hide_index=True,
+                        width="stretch",
+                    )
+                else:
+                    st.info("该年没有达到支持度阈值的邻居。")
+            with year_b:
+                st.subheader(f"{years[-1]} 扩展")
+                last = time_entry["years"].get(years[-1], {}).get("neighbors", [])
+                if last:
+                    st.dataframe(
+                        pd.DataFrame(last)[["name", "support", "pmi"]],
+                        hide_index=True,
+                        width="stretch",
+                    )
+                else:
+                    st.info("该年没有达到支持度阈值的邻居。")
+
+    with tab_link:
+        if link_rows.empty:
+            st.info("这个概念不在 2020 窗口的 top 链路预测里。")
+        else:
+            display = link_rows[
+                ["rank", "source_name", "target_name", "score", "future_support"]
+            ].copy()
+            st.dataframe(
+                display,
+                hide_index=True,
+                width="stretch",
+                column_config={
+                    "score": st.column_config.NumberColumn(format="%.3f"),
+                    "future_support": st.column_config.NumberColumn(format="%d"),
+                },
+            )
+            st.caption("链路预测是 T+1 到 T+2 的新共现边候选，分数来自 2020 图。")
 
 
 def page_timeline(series: pd.DataFrame, events: pd.DataFrame) -> None:
@@ -198,11 +554,12 @@ def page_timeline(series: pd.DataFrame, events: pd.DataFrame) -> None:
         st.json(concept_event_rows.to_dict(orient="records"))
 
 
-def page_lifecycle() -> None:
-    st.title("生命周期类型")
-    st.caption(
-        "按曲线形状聚类，不是按论文数或年份。K-means + silhouette，k=5。"
-    )
+def page_lifecycle(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("生命周期类型")
+        st.caption(
+            "按曲线形状聚类，不是按论文数或年份。K-means + silhouette，k=5。"
+        )
     clusters = load_clusters()
 
     counts = (
@@ -272,11 +629,12 @@ def page_lifecycle() -> None:
     )
 
 
-def page_map() -> None:
-    st.title("研究地图")
-    st.caption(
-        "节点是概念，颜色是 Louvain 社区，边是共现。悬停查看主要连线，点击聚焦。"
-    )
+def page_map(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("研究地图")
+        st.caption(
+            "节点是概念，颜色是 Louvain 社区，边是共现。悬停查看主要连线，点击聚焦。"
+        )
     summary = load_community_summary()
 
     col1, col2, col3, col4 = st.columns(4)
@@ -323,12 +681,13 @@ def page_map() -> None:
         st.caption("按 betweenness 排序。泛概念占比较高，见 P-052。")
 
 
-def page_time_map() -> None:
-    st.title("时间地图")
-    st.caption(
-        "把 2010 到 2020 的逐年累计快照放在同一张固定布局的地图上。"
-        "颜色按 2020 社区固定，拖动年份可以看到早期的小社区怎样逐步并进最终社区。"
-    )
+def page_time_map(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("时间地图")
+        st.caption(
+            "把 2010 到 2020 的逐年累计快照放在同一张固定布局的地图上。"
+            "颜色按 2020 社区固定，拖动年份可以看到早期的小社区怎样逐步并进最终社区。"
+        )
     payload = load_time_map()
     years = payload["years"]
     snapshots = payload["snapshots"]
@@ -356,12 +715,13 @@ def page_time_map() -> None:
     )
 
 
-def page_early() -> None:
-    st.title("早期预测")
-    st.caption(
-        "只用出生后前三年的信号，预测 M5 的五类生命周期。"
-        "特征是早期的，标签是全生命周期的；这是一个预测任务，不是聚类描述。"
-    )
+def page_early(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("早期预测")
+        st.caption(
+            "只用出生后前三年的信号，预测 M5 的五类生命周期。"
+            "特征是早期的，标签是全生命周期的；这是一个预测任务，不是聚类描述。"
+        )
     metrics = load_early_metrics()
     labels = metrics["labels"]
     random_cv = metrics["random_cv"]
@@ -453,12 +813,13 @@ def page_early() -> None:
     )
 
 
-def page_review(series: pd.DataFrame) -> None:
-    st.title("替代复核")
-    st.caption(
-        "算法只生成候选，是否真的替代由人判断。标注结果写回 "
-        "data/labels/replacement_review.csv。"
-    )
+def page_review(series: pd.DataFrame, *, show_header: bool = True) -> None:
+    if show_header:
+        st.title("替代复核")
+        st.caption(
+            "算法只生成候选，是否真的替代由人判断。标注结果写回 "
+            "data/labels/replacement_review.csv。"
+        )
     review = load_review()
     if review.empty:
         st.info("没有候选。先跑 scripts/m3_replacements.py。")
@@ -573,8 +934,9 @@ def page_review(series: pd.DataFrame) -> None:
     )
 
 
-def page_rising() -> None:
-    st.title("上升与替代")
+def page_rising(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("上升与替代")
     st.subheader("上升概念")
     st.caption("按前后窗口的 share 差值排序，见 configs/m1.json 的窗口。")
     rising = load_rising().head(30)
@@ -621,12 +983,13 @@ def page_rising() -> None:
         )
 
 
-def page_trend(summaries: dict) -> None:
-    st.title("趋势回测")
-    st.caption(
-        "给定 T 年特征，预测 T+1 到 T+2 的相对份额增长 top-k。"
-        "每个窗口只用 T 年以前的共现图，避免未来泄漏。"
-    )
+def page_trend(summaries: dict, *, show_header: bool = True) -> None:
+    if show_header:
+        st.title("趋势回测")
+        st.caption(
+            "给定 T 年特征，预测 T+1 到 T+2 的相对份额增长 top-k。"
+            "每个窗口只用 T 年以前的共现图，避免未来泄漏。"
+        )
     metrics = summaries["m3"]
     rows = []
     for method in ["model", "frequency", "growth", "random"]:
@@ -652,12 +1015,13 @@ def page_trend(summaries: dict) -> None:
     st.caption("actual_future_growth 为 -1 表示未来份额低于 0.5%，不在标签里。")
 
 
-def page_time_search() -> None:
-    st.title("时间感知检索")
-    st.caption(
-        "同一个查询，在不同年代的 10 年窗口里用共现图做查询扩展。"
-        "空列表表示这个概念当年还没有达到支持度阈值的邻居。"
-    )
+def page_time_search(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("时间感知检索")
+        st.caption(
+            "同一个查询，在不同年代的 10 年窗口里用共现图做查询扩展。"
+            "空列表表示这个概念当年还没有达到支持度阈值的邻居。"
+        )
     data = load_time_aware()
     queries = data["queries"]
     query = st.selectbox("查询概念", list(queries))
@@ -732,12 +1096,13 @@ def page_time_search() -> None:
     )
 
 
-def page_evolution() -> None:
-    st.title("社区演化")
-    st.caption(
-        "2010、2015、2020 三个累计快照，Louvain 社区按成员 Jaccard 匹配。"
-        "节点宇宙固定为全语料 top 500，所以出生会低估；主信号是社区合并。"
-    )
+def page_evolution(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("社区演化")
+        st.caption(
+            "2010、2015、2020 三个累计快照，Louvain 社区按成员 Jaccard 匹配。"
+            "节点宇宙固定为全语料 top 500，所以出生会低估；主信号是社区合并。"
+        )
     summary = load_evolution_summary()
     events = load_evolution_events()
     snapshots = summary["snapshots"]
@@ -823,12 +1188,13 @@ def page_evolution() -> None:
     )
 
 
-def page_link() -> None:
-    st.title("链路预测")
-    st.caption(
-        "用 T 年以前的共现图，预测 T+1 到 T+2 年新出现的概念连接。"
-        "负样本按 1:10 采样，指标是 2016、2018、2020 三个窗口的平均。"
-    )
+def page_link(*, show_header: bool = True) -> None:
+    if show_header:
+        st.title("链路预测")
+        st.caption(
+            "用 T 年以前的共现图，预测 T+1 到 T+2 年新出现的概念连接。"
+            "负样本按 1:10 采样，指标是 2016、2018、2020 三个窗口的平均。"
+        )
     scope = st.radio(
         "候选范围", ["全部 500 概念", "核心 CS 概念"], horizontal=True
     )
@@ -923,27 +1289,61 @@ def page_data() -> None:
     st.caption("详细文档见 README.md、docs/PLAN.md、docs/PITFALLS.md 和 docs/DECISIONS.md。")
 
 
+def page_landscape() -> None:
+    ui.hero(
+        "RESEARCH ATLAS",
+        "研究版图",
+        "先看整张地图，再沿时间看社区怎么长出来；单页保留地图、时间地图、生命周期类型和社区演化四个视角。",
+        ["Louvain 社区", "2010–2020 快照", "逐年时间地图", "桥接概念"],
+    )
+    tabs = st.tabs(["研究地图", "时间地图", "生命周期类型", "社区演化", "时间感知检索"])
+    with tabs[0]:
+        page_map(show_header=False)
+    with tabs[1]:
+        page_time_map(show_header=False)
+    with tabs[2]:
+        page_lifecycle(show_header=False)
+    with tabs[3]:
+        page_evolution(show_header=False)
+    with tabs[4]:
+        page_time_search(show_header=False)
+
+
+def page_forecast(series: pd.DataFrame, summaries: dict) -> None:
+    ui.hero(
+        "FORECAST & VALIDATION",
+        "预测与验证",
+        "把上升榜、替代候选、早期分类、趋势回测和链路预测放在同一条验证链里；先看信号，再看指标，最后回到人工复核。",
+        ["上升概念", "替代候选", "早期预测", "趋势回测", "链路预测"],
+    )
+    tabs = st.tabs(["上升与替代", "早期预测", "替代复核", "趋势回测", "链路预测"])
+    with tabs[0]:
+        page_rising(show_header=False)
+    with tabs[1]:
+        page_early(show_header=False)
+    with tabs[2]:
+        page_review(series, show_header=False)
+    with tabs[3]:
+        page_trend(summaries, show_header=False)
+    with tabs[4]:
+        page_link(show_header=False)
+
+
 def main() -> None:
+    ui.inject_theme()
     require_artifacts()
     summaries = load_summaries()
     series = cached_series()
     events = cached_events()
 
+    ui.sidebar_brand()
     page = st.sidebar.radio(
-        "页面",
+        "工作区",
         [
             "总览",
-            "概念时间线",
-            "生命周期类型",
-            "早期预测",
-            "研究地图",
-            "时间地图",
-            "社区演化",
-            "上升与替代",
-            "替代复核",
-            "趋势回测",
-            "链路预测",
-            "时间感知检索",
+            "概念工作台",
+            "研究版图",
+            "预测与验证",
             "数据与方法",
         ],
     )
@@ -955,28 +1355,12 @@ def main() -> None:
 
     if page == "总览":
         page_overview(summaries, events)
-    elif page == "概念时间线":
-        page_timeline(series, events)
-    elif page == "生命周期类型":
-        page_lifecycle()
-    elif page == "早期预测":
-        page_early()
-    elif page == "研究地图":
-        page_map()
-    elif page == "时间地图":
-        page_time_map()
-    elif page == "社区演化":
-        page_evolution()
-    elif page == "上升与替代":
-        page_rising()
-    elif page == "替代复核":
-        page_review(series)
-    elif page == "趋势回测":
-        page_trend(summaries)
-    elif page == "链路预测":
-        page_link()
-    elif page == "时间感知检索":
-        page_time_search()
+    elif page == "概念工作台":
+        page_workbench(series, events)
+    elif page == "研究版图":
+        page_landscape()
+    elif page == "预测与验证":
+        page_forecast(series, summaries)
     else:
         page_data()
 
