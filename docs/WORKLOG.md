@@ -1191,4 +1191,4 @@ uv run python scripts/check_golden_cases.py --events data/processed_scale/events
 - 关键提示：用户问“黄金案例是什么？”，随后说“帮我修改吧”。
 - 输出采纳/拒绝：没有直接改旧 30/30；新增 338k 专用配置和黄金案例；明确写出 26/26 不是独立金标。
 
-**Commit**：待提交
+**Commit**：eee4c7b
