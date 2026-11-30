@@ -53,6 +53,7 @@ from concept_life.dashboard import (  # noqa: E402
 
 from concept_life import ui  # noqa: E402
 from concept_life.research_map import render_map_html, render_time_map_html  # noqa: E402
+from concept_life.workbench import EVENT_NAMES, Question, neighbor_papers, resolve_question  # noqa: E402
 
 st.set_page_config(
     page_title="Concept Life",
@@ -70,6 +71,11 @@ def cached_series() -> pd.DataFrame:
 @st.cache_data(show_spinner=False)
 def cached_events() -> pd.DataFrame:
     return load_events()
+
+
+@st.cache_data(show_spinner=False)
+def cached_neighbor_papers(concept_id: str, neighbors: tuple[tuple[str, str], ...]):
+    return neighbor_papers(DATA_DIR / "papers.jsonl", concept_id, neighbors)
 
 
 def require_artifacts() -> None:
@@ -150,14 +156,61 @@ def page_overview(summaries: dict, events: pd.DataFrame) -> None:
     )
 
 
-def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
+def explain_workbench_event(frame: pd.DataFrame, events: pd.DataFrame, config: dict, question: Question | None) -> None:
+    if events.empty:
+        st.info("这份语料暂无该概念的生命周期事件。")
+        return
+
+    selected = events
+    if question and question.event:
+        selected = selected[selected["type"] == question.event]
+    if question and question.year is not None:
+        selected = selected[selected["year"] == question.year]
+    if selected.empty:
+        available = "、".join(f"{row.year} 年{EVENT_NAMES[row.type]}" for row in events.itertuples())
+        st.info(f"这份语料未检出你问的事件。已检出的事件有 {available}。")
+        return
+
+    burst = selected[selected["type"] == "burst"]
+    event = (burst.iloc[0] if not burst.empty else selected.iloc[0])
+    year, event_type = int(event["year"]), str(event["type"])
+    event_name = EVENT_NAMES[event_type]
+    annual = frame.set_index("year")
+    current = annual.loc[year]
+    with st.expander("解释这张图", expanded=bool(question), key="workbench_explanation"):
+        st.markdown(f"**{year} 年{event_name}**")
+        if event_type == "burst" and year - 1 in annual.index:
+            previous = annual.loc[year - 1]
+            st.write(
+                f"{year - 1} 年有 {int(previous['count']):,} 篇论文归到这个概念，"
+                f"{year} 年涨到 {int(current['count']):,} 篇。"
+                f"它在当年论文里的占比也从 {previous['share']:.2%} 升到 {current['share']:.2%}，"
+                "研究热度明显上升。"
+            )
+        else:
+            st.write(f"这一年有 {int(current['count']):,} 篇论文归到这个概念，占当年论文的 {current['share']:.2%}。")
+        if st.toggle("查看判断规则", key="workbench_event_rule"):
+            if event_type == "burst":
+                evidence = event["evidence"]
+                if "z" in evidence:
+                    st.write(
+                        f"占比比此前 {config['burst_window']} 年均值高出 {evidence['z']:.2f} 个标准差。"
+                        f"规则要求至少 {config['burst_z']:g} 个标准差、{config['burst_min_count']} 篇论文，"
+                        f"占比较上一年增加至少 {config['burst_min_delta'] * 100:g} 个百分点且相对增长至少 {config['burst_min_rel']:.0%}。"
+                    )
+                else:
+                    st.write("事件记录没有保存标准差分数。")
+            elif event_type == "birth":
+                st.write("首次出现按语料中达到最少标注篇数的最早年份记录。")
+            elif event_type == "peak":
+                st.write("达峰年份根据分析区间内的论文占比确定。")
+            st.json(event["evidence"], expanded=False)
+        st.caption("依据为 Acemap 年度论文统计和生命周期事件检测。")
+
+
+def page_workbench(series: pd.DataFrame, events: pd.DataFrame, event_config: dict) -> None:
     """One concept, all lenses: timeline, type, community, replacement, forecast."""
-    ui.hero(
-        "CONCEPT WORKBENCH",
-        "概念工作台",
-        "从一个概念出发，把时间线、生命周期、社区位置、替代候选和预测放在同一张桌子上。",
-        ["时间线", "事件", "社区", "替代", "早期预测", "链路预测"],
-    )
+    st.title("概念工作台")
 
     options = concept_options(series, limit=300)
     if not options:
@@ -165,14 +218,39 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
         return
     names = [name for _, name in options]
     default_index = names.index("Transformer") if "Transformer" in names else 0
+    with st.form("workbench_question_form", border=False):
+        query_field, submit_field = st.columns([4, 1], vertical_alignment="bottom")
+        with query_field:
+            query = st.text_input("概念问答", placeholder="Transformer 为什么在 2019 年爆发？", max_chars=200)
+        with submit_field:
+            submitted = st.form_submit_button("查看证据", type="primary", width="stretch")
+    if submitted:
+        st.session_state.pop("workbench_question", None)
+        st.session_state.pop("workbench_event_rule", None)
+        try:
+            current = st.session_state.get("workbench_concept", options[default_index])
+            request = resolve_question(query, options, current)
+        except ValueError as exc:
+            st.warning(str(exc))
+        else:
+            st.session_state["workbench_concept"] = request.concept
+            st.session_state["workbench_question"] = request
+            st.session_state["workbench_query_version"] = 1 + st.session_state.get("workbench_query_version", 0)
+    if "workbench_concept" not in st.session_state:
+        st.session_state["workbench_concept"] = options[default_index]
     selected = st.selectbox(
         "搜索或选择一个概念",
         options,
-        index=default_index,
+        index=None,
         format_func=lambda item: item[1],
         key="workbench_concept",
     )
     concept_id, name = selected
+    request = st.session_state.get("workbench_question")
+    if request and request.concept != selected:
+        st.session_state.pop("workbench_question", None)
+        st.session_state.pop("workbench_event_rule", None)
+        request = None
     frame = timeline(series, concept_id)
     event_rows = concept_events(events, concept_id)
 
@@ -213,6 +291,7 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
             if not other.empty:
                 neighbor_rows.append(
                     {
+                        "concept_id": other_id,
                         "name": other.iloc[0]["name"],
                         "support": int(edge["support"]),
                         "community": int(other.iloc[0]["community"]),
@@ -253,40 +332,22 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
     peak_year = int(peak["year"])
     peak_share = float(peak["share"])
 
-    story_parts = [
-        f"<strong>{html.escape(name)}</strong> 在语料中首次出现于 {birth_year} 年，"
-        f"在 {peak_year} 年达到峰值，峰值占当年论文的 {peak_share:.2%}。"
-    ]
-    if cluster is not None:
-        story_parts.append(f"从曲线形状看，它属于<strong>{html.escape(label)}</strong>。")
-    if community_id is not None:
-        story_parts.append(
-            f"在研究地图里，它落在<strong>社区 {community_id}</strong>，"
-            f"地图内有 {len(neighbors)} 个直接邻居。"
-        )
-    if early_row is not None:
-        story_parts.append(
-            f"早期模型只看出生后前三年，预测为<strong>{html.escape(str(early_row['predicted_label']))}</strong>，"
-            f"置信度 {float(early_row['confidence']):.2f}。"
-        )
-    if not replacement_rows.empty:
-        story_parts.append(
-            f"它出现在 <strong>{len(replacement_rows)}</strong> 条候选替代关系里，"
-            "这些是候选，不是自动结论。"
-        )
-    ui.story("".join(story_parts))
-
-    col1, col2, col3, col4, col5 = st.columns(5)
-    col1.metric("累计论文", f"{total:,}")
-    col2.metric("峰值年份", peak_year)
-    col3.metric("峰值占比", f"{peak_share:.2%}")
-    col4.metric("生命周期", label)
-    col5.metric("研究社区", community_id if community_id is not None else "—")
+    event_question = request if request and request.topic == "event" else None
+    requested_tab = {
+        "replacement": "替代与上升",
+        "community": "社区与邻居",
+        "time": "时间感知扩展",
+        "link": "链路预测",
+    }.get(request.topic if request else "")
 
     left, right = st.columns([2.25, 1])
     with left:
         st.subheader("时间轨迹")
-        base = alt.Chart(frame).encode(
+        milestones = event_rows[event_rows["type"].isin(("birth", "burst", "peak"))]
+        if not milestones.empty:
+            st.markdown("  ·  ".join(f"**{row.year}** {EVENT_NAMES[row.type]}" for row in milestones.itertuples()))
+        view = frame.loc[frame["year"] >= birth_year - 2] if birth_year else frame
+        base = alt.Chart(view).encode(
             x=alt.X(
                 "year:Q",
                 title="年份",
@@ -310,19 +371,32 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
         )
         chart = area + line
         if not event_rows.empty:
-            rules = alt.Chart(event_rows).mark_rule(
+            chart_events = event_rows[event_rows["year"].isin(view["year"])].copy()
+            chart_events["事件"] = chart_events["type"].map(EVENT_NAMES)
+            rules = alt.Chart(chart_events).mark_rule(
                 strokeDash=[4, 4], color="#fbbf24", opacity=0.7
             ).encode(
                 x=alt.X("year:Q"),
                 tooltip=[
-                    alt.Tooltip("type:N", title="事件"),
+                    alt.Tooltip("事件:N"),
                     alt.Tooltip("year:Q", title="年份"),
                     alt.Tooltip("score:Q", title="分数"),
                 ],
             )
             chart = chart + rules
+            if event_question:
+                focus = chart_events
+                if event_question.event:
+                    focus = focus[focus["type"] == event_question.event]
+                if event_question.year is not None:
+                    focus = focus[focus["year"] == event_question.year]
+                points = view.merge(focus[["year"]], on="year").drop_duplicates("year")
+                if not points.empty:
+                    chart = chart + alt.Chart(points).mark_point(
+                        color="#fbbf24", size=145, filled=True, stroke="#0b1220", strokeWidth=2,
+                    ).encode(x="year:Q", y="share:Q")
         chart = (
-            chart.configure(background="transparent")
+            chart.properties(height=265).configure(background="transparent")
             .configure_axis(
                 labelColor="#9aa9c2",
                 titleColor="#c7d2e5",
@@ -332,25 +406,66 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
             .configure_view(strokeOpacity=0)
         )
         st.altair_chart(chart, width="stretch", theme=None)
-        st.caption("折线是概念在当年论文中的占比；虚线是 birth / burst / peak / decline 等事件。")
+        st.caption("折线表示占当年论文的比例。虚线标记语料内检测到的事件。")
 
     with right:
-        st.subheader("关键事件")
+        st.subheader(name)
+        st.caption(f"累计 {total:,} 篇 · {label} · {peak_year} 年最高占比 {peak_share:.2%}")
+        if requested_tab:
+            st.markdown(f"**{requested_tab}**")
+            if request.topic == "community":
+                if neighbors.empty:
+                    st.info("研究地图暂无直接邻居记录。")
+                else:
+                    top_neighbors = list(neighbors.head(3).itertuples())
+                    st.write("研究地图中的原始标签共现")
+                    for row in top_neighbors:
+                        st.markdown(f"- {row.name} · {row.support:,} 篇")
+                    st.caption("共现按 Acemap 标签统计，词义可用论文标题核对。")
+                    if name.casefold() == "transformer" and any(row.name == "Voltage" for row in top_neighbors):
+                        st.caption("Transformer 与 Voltage 共标的部分论文讨论的是视觉模型。Voltage 标签需结合论文核对。")
+                    if (DATA_DIR / "papers.jsonl").exists():
+                        with st.expander("查看共现论文示例"):
+                            targets = tuple((row.concept_id, row.name) for row in top_neighbors)
+                            examples = cached_neighbor_papers(concept_id, targets)
+                            for row in top_neighbors:
+                                st.markdown(f"**{row.name}**")
+                                for year, title in examples[row.concept_id]:
+                                    st.text(f"{year} · {title}")
+                                if not examples[row.concept_id]:
+                                    st.caption("暂无可展示的标题。")
+            elif request.topic == "replacement":
+                if replacement_rows.empty:
+                    st.info("前 20 条替代候选中暂无相关记录。")
+                else:
+                    for row in replacement_rows.head(3).itertuples():
+                        st.markdown(f"- {row.old_name} → {row.new_name}")
+                    st.caption("依据为候选替代排序。下方提供相似度及年份。")
+            elif request.topic == "time":
+                if time_entry is None:
+                    st.info("该概念暂无预计算的时间检索结果。")
+                else:
+                    st.caption("下方已打开时间感知扩展，可对比不同年代的检索词。")
+            elif link_rows.empty:
+                st.info("2020 窗口的前列链路预测暂无该概念。")
+            else:
+                st.caption("下方已打开链路预测，包含候选关系、预测分数和未来支持度。")
+        explain_workbench_event(frame, event_rows, event_config, event_question)
         if event_rows.empty:
-            st.info("没有生命周期事件。")
+            st.caption("生命周期记录待补充。")
         else:
-            st.dataframe(
-                event_rows[["type", "year", "score"]],
-                hide_index=True,
-                width="stretch",
-                column_config={"score": st.column_config.NumberColumn(format="%.2f")},
-            )
-            with st.expander("事件证据"):
+            with st.expander("全部事件证据"):
                 st.json(event_rows.to_dict(orient="records"))
+        if early_row is not None:
+            with st.expander("早期预测"):
+                st.write(f"模型使用概念首次出现后的前三年数据，预测为「{early_row['predicted_label']}」。")
+                st.caption(f"模型输出分数 {float(early_row['confidence']):.2f}。")
 
     st.divider()
     tab_repl, tab_community, tab_time, tab_link = st.tabs(
-        ["替代与上升", "社区与邻居", "时间感知扩展", "链路预测"]
+        ["替代与上升", "社区与邻居", "时间感知扩展", "链路预测"],
+        default=requested_tab,
+        key=f"workbench_views_{st.session_state.get('workbench_query_version', 0)}",
     )
 
     with tab_repl:
@@ -435,7 +550,7 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
                 st.write("、".join(community_info["top_concepts"]))
             if not neighbors.empty:
                 st.subheader("地图内直接邻居")
-                st.dataframe(neighbors.head(12), hide_index=True, width="stretch")
+                st.dataframe(neighbors.drop(columns="concept_id").head(12), hide_index=True, width="stretch")
             else:
                 st.info("地图内没有保留它的直接边，可能被 top-6 剪枝掉了。")
 
@@ -443,30 +558,21 @@ def page_workbench(series: pd.DataFrame, events: pd.DataFrame) -> None:
         if time_entry is None:
             st.info("这个概念不在 16 个时间感知检索 demo 查询里。")
         else:
-            years = [str(year) for year in time_aware["years"]]
-            year_a, year_b = st.columns(2)
-            with year_a:
-                st.subheader(f"{years[0]} 扩展")
-                first = time_entry["years"].get(years[0], {}).get("neighbors", [])
-                if first:
-                    st.dataframe(
-                        pd.DataFrame(first)[["name", "support", "pmi"]],
-                        hide_index=True,
-                        width="stretch",
-                    )
-                else:
-                    st.info("该年没有达到支持度阈值的邻居。")
-            with year_b:
-                st.subheader(f"{years[-1]} 扩展")
-                last = time_entry["years"].get(years[-1], {}).get("neighbors", [])
-                if last:
-                    st.dataframe(
-                        pd.DataFrame(last)[["name", "support", "pmi"]],
-                        hide_index=True,
-                        width="stretch",
-                    )
-                else:
-                    st.info("该年没有达到支持度阈值的邻居。")
+            years = [int(year) for year in time_aware["years"]]
+            requested_years = request.years if request and request.topic == "time" else ()
+            display_years = [year for year in (requested_years or (years[0], years[-1])) if year in years]
+            missing = [str(year) for year in requested_years if year not in years]
+            if missing:
+                st.info(f"暂无 {'、'.join(missing)} 年的预计算结果。可查询 {'、'.join(map(str, years))} 年。")
+            if display_years:
+                for year, column in zip(display_years, st.columns(len(display_years))):
+                    with column:
+                        st.subheader(f"{year} 扩展")
+                        terms = time_entry["years"].get(str(year), {}).get("neighbors", [])
+                        if terms:
+                            st.dataframe(pd.DataFrame(terms)[["name", "support", "pmi"]], hide_index=True, width="stretch")
+                        else:
+                            st.info("该年没有达到支持度阈值的邻居。")
 
     with tab_link:
         if link_rows.empty:
@@ -1346,6 +1452,7 @@ def main() -> None:
             "预测与验证",
             "数据与方法",
         ],
+        index=1,
     )
     st.sidebar.divider()
     st.sidebar.caption(f"论文 {summaries['m1']['papers']:,} 篇")
@@ -1356,7 +1463,7 @@ def main() -> None:
     if page == "总览":
         page_overview(summaries, events)
     elif page == "概念工作台":
-        page_workbench(series, events)
+        page_workbench(series, events, summaries["m2"]["config"])
     elif page == "研究版图":
         page_landscape()
     elif page == "预测与验证":
