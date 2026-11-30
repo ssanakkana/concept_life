@@ -12,7 +12,7 @@
 | M1 | Acemap 全量抓取、领域过滤、数据质量报告 | 已实现，42,460 篇论文，10,957 个概念 |
 | M2 | 生命周期事件：出生、爆发、峰值、衰退、复活、死亡 | 已实现，3,003 个事件，黄金案例 30/30 |
 | M3 | 候选替代检测、趋势预测 | 已实现，趋势 precision@10 0.20，替代候选 30 对 |
-| M4 | Streamlit demo、海报、讲稿 | demo 已实现，5 个工作区 smoke test 通过；海报和讲稿未做 |
+| M4 | Streamlit demo、海报、讲稿 | demo 5 工作区 smoke test 通过；A1 poster 已做；两分钟讲稿未做 |
 | M5 | 生命周期聚类（扩展） | 已实现，5 类，silhouette 0.285 |
 | M6 | 替代复核页（扩展） | 已实现，20/20 标注，precision@10 0.60，precision@20 0.45 |
 | M7 | 生命周期早期预测（扩展） | 已实现，5 折 accuracy 0.656，macro-F1 0.482 |
@@ -71,6 +71,12 @@ concept_life/
 │   ├── IDEAS.md              # 扩展想法池，带 ID、成本、评估、风险
 │   ├── DATA_SOURCES.md       # 添加 Acemap 以外数据源的做法
 │   └── AI_USAGE.md           # 课程提交用的 AI 使用说明
+├── poster/
+│   ├── README.md             # A1 poster 的渲染、打印和改动说明
+│   ├── poster.html           # 可编辑海报源文件
+│   ├── poster.pdf            # A1 单页，可直接送印
+│   ├── poster_preview.png    # 2245 × 3179 预览
+│   └── assets/               # 时间线、地图、工作台截图和二维码
 ├── experiments/
 │   ├── README.md             # 交互地图原型说明
 │   ├── d3.v7.min.js          # 本地 D3，离线可用
@@ -705,6 +711,7 @@ uv run python -m unittest discover -s tests -v
 | `docs/IDEAS.md` | 想找扩展、备选方向、或换题 |
 | `docs/DATA_SOURCES.md` | 想接 OpenAlex、Semantic Scholar、DBLP、arXiv 时 |
 | `docs/AI_USAGE.md` | 写课程 AI 使用说明时 |
+| `poster/README.md` | 想改 A1 poster、重新渲染或送印时 |
 
 ## 提交规范
 

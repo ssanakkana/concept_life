@@ -1093,3 +1093,41 @@ uv run python scripts/smoke_demo.py
 - 输出采纳/拒绝：吸收参考视频的视觉系统；没有照搬聊天形态；把组合落到“概念工作台 + 5 个工作区”，而不是只加 CSS。
 
 **Commit**：db30af7
+
+## W-20261130-04 · 2026-11-30 · 会话 03（main，A1 poster）
+
+**目标**：按课程要求做一版 A1 竖版 poster，突出“概念生命周期 + 组合式 demo”，不堆模块清单。
+
+**做了什么**：
+
+- 新增 `poster/poster.html`：A1 594 × 841 mm，三栏布局；深色 header、浅色内容区、深色 closing band。
+- 内容主线：Problem → Data & pipeline → Event detection → Lifecycle types → Replacement & forecast → Evaluation → Research map → Concept workbench → Lessons → Reproduce / AI collaboration / Next。
+- 生成 `assets/transformer_timeline.svg`、`assets/map.png`、`assets/workbench.png`、`assets/repo_qr.png`。
+- 用 Playwright 渲染 `poster/poster.pdf`（单页 A1）和 `poster/poster_preview.png`（2245 × 3179）。
+- 新增 `poster/README.md`，记录文件、重渲染、打印和改稿检查。
+- README 的 M4 状态更新为“A1 poster 已做”，并加入海报目录。
+
+**结果**：
+
+- PDF 1 页，MediaBox 1684.08 × 2385.12 pt，对应 594 × 841 mm。
+- 海报主数字使用 42k 主数据：42,460 篇、10,957 个概念、3,003 个事件、30 对替代候选、8 个社区、RA AUC 0.850。
+- 338k 扩量只作为“Scale check”写在 lessons，不替换主结果。
+- 海报包含 GitHub 二维码和离线 demo 入口。
+
+**踩坑**：
+
+- A1 是固定高度，内容不够时底部会留白；第一版三栏内容只占约 60%，后来增加 bottom cards 和 closing band。
+- 直接把 bottom cards 拉满高度会在卡片内部留下大块空白；改成内容自适应 + closing band 吸收剩余高度。
+- Chromium 的 PDF 页面数要用 pypdf 检查，不能只看文件大小。
+
+**下一步**：
+
+- 按打印店要求检查出血/边距；当前 12 mm 页边距，内容未出血。
+- 两分钟讲稿还没做；海报上的数字和 demo 页面要最后核对一遍。
+
+**AI 交互**：
+
+- 关键提示：用户说“切回main 帮我做一版poster”。
+- 输出采纳/拒绝：选择 A1 竖版、浅色内容区 + 深色 header/closing；没有把 13 个页面全部塞进海报，改为“问题—方法—证据—demo—限制”的叙事。
+
+**Commit**：待提交
