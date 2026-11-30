@@ -1221,3 +1221,5 @@ uv run python scripts/smoke_demo.py
 **下一步**：这版可直接在本地 Demo 试用。
 
 **AI 交互**：用户转述同伴希望首页介绍研究版图，并截图指出两个控件比例不协调。Codex 增加版图预览、复用时间地图并调整控件布局。
+
+**Commit**：a70fed8
