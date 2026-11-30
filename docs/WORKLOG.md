@@ -1557,4 +1557,4 @@ uv run python scripts/smoke_demo.py
 
 **AI 交互**：人类认为 B2 的配色和图案更好，问能不能完全适配。AI 选择把 B2 内嵌为 iframe，而不是继续用 Streamlit 组件近似；内联图片、加 query param 路由和快捷按钮，并重写 smoke 与文档。
 
-**Commit**：待提交
+**Commit**：3d59c2a
