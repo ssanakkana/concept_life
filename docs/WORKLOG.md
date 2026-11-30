@@ -1595,4 +1595,4 @@ uv run python scripts/smoke_demo.py
 
 **AI 交互**：人类指出内嵌是完全错误的方向，强调只要一个好看的引导式主页。AI 删除 iframe 和 query param 路由，恢复原生 12 拍，新写 `home_ui.py` + `home_guides.py`，用 B2 的配色、卡片和真实图片重做，完整跑通 12 拍和测试。
 
-**Commit**：待提交
+**Commit**：beb8cd4
