@@ -1092,4 +1092,4 @@ uv run python scripts/smoke_demo.py
 - 关键提示：用户说“你可以阅读scholar_rag_demo，来看看怎么样让demo更加美观”，随后明确“我们的功能要组合起来，而不是各自为战”。
 - 输出采纳/拒绝：吸收参考视频的视觉系统；没有照搬聊天形态；把组合落到“概念工作台 + 5 个工作区”，而不是只加 CSS。
 
-**Commit**：待提交
+**Commit**：db30af7
