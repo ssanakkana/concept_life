@@ -1130,4 +1130,4 @@ uv run python scripts/smoke_demo.py
 - 关键提示：用户说“切回main 帮我做一版poster”。
 - 输出采纳/拒绝：选择 A1 竖版、浅色内容区 + 深色 header/closing；没有把 13 个页面全部塞进海报，改为“问题—方法—证据—demo—限制”的叙事。
 
-**Commit**：待提交
+**Commit**：123507f
