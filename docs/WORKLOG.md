@@ -1484,4 +1484,4 @@ uv run python scripts/smoke_demo.py
 
 **AI 交互**：人类要求把 B 合并进主 demo，并 push、merge 到 main。AI 先把 B 的六幕映射到现有组件，新增 `guide_macro_map` 和 `guide_connect`，重排首页步骤，更新 smoke 测试和文档，跑通 52 个测试和全页冒烟。
 
-**Commit**：待提交
+**Commit**：469a954
