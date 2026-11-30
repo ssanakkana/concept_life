@@ -446,7 +446,7 @@ uv run streamlit run src/concept_life/app.py
 
 demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run python scripts/m5_clusters.py`，否则会提示缺少 `lifecycle_clusters.csv`。
 
-首次打开时，首页用一条 6 拍线性叙事讲清项目动机：先提出“研究社区怎么发展”和“一个概念怎么发展”两个尺度，再依次看整张研究社区地图、放大到 Transformer 的局部邻居、看它的生命周期曲线、用候选替代和链路预测连接宏观与微观，最后交给研究版图或概念工作台。每一步都有“上一步”和明确的下一步按钮；图旁和工作台都有术语说明。
+首次打开时，首页用一条 12 拍线性叙事讲清项目动机：先提出“研究社区怎么发展”和“一个概念怎么发展”两个尺度，再依次看整张研究社区地图、十年里的社区合并、地图的边界、挑一个社区、放大到 Transformer 的局部邻居、看它的生命周期曲线、事件规则、同社区两种命运、候选替代和链路预测回测，最后交给研究版图或概念工作台。每一步都有“上一步”、明确的下一步按钮和进度条；图旁和工作台都有术语说明。
 
 五个工作区提供各自的详细视图。
 
@@ -464,7 +464,7 @@ demo 的“生命周期类型”页依赖 M5，第一次启动前先跑 `uv run 
 uv run python scripts/smoke_demo.py
 ```
 
-预期首页、6 拍线性叙事及五个工作区均为 0 异常。`streamlit.testing.v1.AppTest` 会实际执行页面代码。
+预期首页、12 拍线性叙事及五个工作区均为 0 异常。`streamlit.testing.v1.AppTest` 会实际执行页面代码。
 
 选定一个概念后，可以直接点击时间线、关键事件、共现邻居、替代候选、年代检索词或共现预测。也可以输入「Transformer 为什么在 2019 年爆发？」或「Machine translation 在 2015 和 2020 的扩展词」。工作台从本地数据选择对应的证据。遇到无法解析的问题时保留当前结果，并提示可用问法。事件解释先显示白话版，展开判断规则后可查看检测门槛与记录。共现结果按 Acemap 标签统计，可展开关联论文标题核对词义。
 
@@ -643,7 +643,7 @@ uv run python scripts/build_time_map.py
 uv run python -m unittest discover -s tests -v
 ```
 
-`uv run python -m unittest discover -s tests -v` 预期 47 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
+`uv run python -m unittest discover -s tests -v` 预期 52 个测试全部通过。直接用系统 Python 跑时，4 个 dashboard、2 个 map 和 3 个 link 测试会 skip，因为 pandas 和 networkx 只在 uv 环境里。测试覆盖：
 
 - Acemap 解析、层级过滤、top-k 截断、缺年份拒绝。
 - 领域过滤、topic 字段提取、无 topics 论文的保留策略。
@@ -665,6 +665,7 @@ uv run python -m unittest discover -s tests -v
 - 时间感知检索的 PMI、邻居排序、年代图过滤。
 - 时间地图的渲染、缺字段报错、D3 内联、快照输入读取和论文过滤。
 - 替代复核 precision 只算已标注行，未标注不计入分母。
+- 工作台问题解析：显式事件、年份顺序、同义概念和未知概念回退。
 
 ## 如何扩展
 

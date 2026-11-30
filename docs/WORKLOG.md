@@ -1485,3 +1485,36 @@ uv run python scripts/smoke_demo.py
 **AI 交互**：人类要求把 B 合并进主 demo，并 push、merge 到 main。AI 先把 B 的六幕映射到现有组件，新增 `guide_macro_map` 和 `guide_connect`，重排首页步骤，更新 smoke 测试和文档，跑通 52 个测试和全页冒烟。
 
 **Commit**：469a954
+
+## W-20261201-20 · 2026-12-01 · 首页扩成 12 拍并加入进入动画
+
+**目标**：按人类反馈恢复 B2 的 12 拍节奏，并给每一步加入轻量进入动画，不再停留在 6 拍。
+
+**实现**：
+
+- `page_welcome` 的 `guide_step` 从 0–5 扩到 0–11，新增第 2–4 拍（十年变化、地图边界、选择社区）、第 7–9 拍（事件规则、命运对照、替代候选）。
+- 新增 `guide_map_change`、`guide_map_limits`、`guide_community`、`guide_event_rules`、`guide_fates`、`guide_replacements`、`guide_backtest`、`guide_explore`。
+- 第 1 拍仍是全局地图；第 5 拍复用 `guide_research_map`；第 6 拍复用 `guide_timeline`；第 10 拍用 `guide_link_prediction`。
+- 进度显示分成两层：6 个幕级标签 + `st.progress` 的“第 n / 12 拍”文本。
+- 动画：步骤容器从下方淡入并轻微去模糊，指标卡和提示框错开进入，进度条宽度过渡；`prefers-reduced-motion` 下全部关闭。
+- 更新 `scripts/smoke_demo.py` 覆盖 12 拍完整路径。
+
+**验证**：
+
+- `uv run python scripts/smoke_demo.py`：首页 B 十二拍 0 exception，五个工作区均为 0 exception。
+- `uv run python -m unittest discover -s tests`：`Ran 52 tests`，`OK`。
+- `python -m py_compile src/concept_life/app.py src/concept_life/ui.py scripts/smoke_demo.py` 通过。
+
+**踩坑**：
+
+- 12 拍需要按幕映射进度：第 1–3 拍是“社区地图”，第 4–5 拍是“放大到概念”，第 6–8 拍是“概念的一生”，第 9–10 拍是“替代与预测”，第 11 拍是“自由探索”；否则进度标签会错位。
+- 旧 6 拍 smoke 的按钮名全部变了，必须逐个同步，否则会在找不到按钮时失败。
+- 动画不能只加在 `.stButton` 上，Streamlit 的步骤容器才是每次切换会换 key 的节点；动画放在 `[class*="st-key-first_visit_step_"]` 上。
+
+**下一步**：
+
+- 在浏览器里完整走一遍 12 拍，重点看第 2 拍指标卡、第 8 拍两列命运卡和第 10 拍回测展开项。
+
+**AI 交互**：人类认为原 12 拍节奏更好，并建议加动画。AI 把 6 拍扩成 12 拍，新增七个引导函数，加入容器淡入、指标卡进入、进度条过渡和 reduced-motion 分支，更新 smoke 和文档。
+
+**Commit**：待提交

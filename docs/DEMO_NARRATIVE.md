@@ -1,6 +1,6 @@
 # 首页叙事：宏观社区地图与微观概念生命周期
 
-状态：B 已接入 `page_welcome`，当前是 6 拍线性叙事；B2 静态原型见 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`，作为更细粒度的设计参考。日期：2026-12-01。
+状态：B 已接入 `page_welcome`，当前是 12 拍线性叙事；B2 静态原型见 `experiments/homepage_b2.html` 和 `experiments/homepage_b2.md`。日期：2026-12-01。
 
 ## 背景
 
@@ -107,11 +107,11 @@ B2 不是 A1 海报：宽高比约 1:6.7，适合屏幕长页或长图分享；A
 
 ## 接入实现（2026-12-01）
 
-`page_welcome` 现在按 6 拍实现：两个问题 → 社区地图 → 放大到概念 → 概念的一生 → 替代与预测 → 自由探索。每一步是一屏，使用 Streamlit 原生容器和按钮；全局地图复用时间地图 preview，局部邻居复用 `guide_research_map`，时间线复用 `guide_timeline`，替代与预测新增 `guide_connect`。B2 的 12 拍保留为设计参考，不在本次接入中展开。
+`page_welcome` 现在按 12 拍实现：两个问题 → 地图怎么读 → 十年里怎么变 → 地图边界 → 先挑一个社区 → 和谁相连 → 一条曲线 → 三个关键年份 → 同一个社区两种命运 → 谁可能替代谁 → 预测怎么验证 → 自由探索。每一步是一屏，使用 Streamlit 原生容器、按钮、进度条和进入动画；全局地图复用时间地图 preview，局部邻居复用 `guide_research_map`，时间线复用 `guide_timeline`，其余拍拆成独立函数。
 
 ## 待定
 
-- 是否把 6 拍再拆成 B2 的 12 拍？当前先保证现场演示稳定和 AppTest 可测。
+- 现场演示时按幕讲还是按 12 拍讲？当前进度条同时显示幕和拍，两种节奏都可以。
 - 首页是否只对第一次访问显示线性叙事，之后直接进入 Map + Inspector？
 - 地图点击联动用 D3 postMessage，还是先用 Altair 轻量地图做选择器？
 - 默认概念是否固定 Transformer，还是允许在首页换概念？

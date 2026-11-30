@@ -218,22 +218,43 @@ def first_visit_theme() -> None:
           [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"],
           [data-testid="stSidebarOpenButton"] { display: none !important; }
           [data-testid="stMainBlockContainer"], .block-container { max-width: 880px; }
-          .st-key-first_visit_welcome { padding-top: clamp(1rem, 8vh, 5rem); }
-          .st-key-home_map_preview {
-            background: rgba(23, 39, 59, 0.72);
-            border-color: #536b8a;
+          .st-key-first_visit_welcome {
+            padding-top: clamp(1rem, 8vh, 5rem);
+            animation: cl-guide-enter 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
           }
-          .st-key-first_visit_step_global_map iframe {
+          .st-key-first_visit_step_1 iframe {
             border: 1px solid #384a61;
             border-radius: 16px;
           }
-          [class*="st-key-first_visit_step_"] { animation: cl-guide-enter 180ms ease-out both; }
+          [class*="st-key-first_visit_step_"] {
+            animation: cl-guide-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          }
+          [class*="st-key-first_visit_step_"] [data-testid="stMetric"] {
+            animation: cl-metric-enter 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          }
+          [class*="st-key-first_visit_step_"] [data-testid="stAlert"] {
+            animation: cl-metric-enter 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          }
+          [data-testid="stProgress"] > div > div > div > div {
+            transition: width 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+          }
           @keyframes cl-guide-enter {
-            from { opacity: 0.65; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translateY(14px) scale(0.995); filter: blur(3px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+          }
+          @keyframes cl-metric-enter {
+            0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
           }
           @media (prefers-reduced-motion: reduce) {
-            [class*="st-key-first_visit_step_"] { animation: none; }
+            .st-key-first_visit_welcome,
+            [class*="st-key-first_visit_step_"],
+            [class*="st-key-first_visit_step_"] [data-testid="stMetric"],
+            [class*="st-key-first_visit_step_"] [data-testid="stAlert"],
+            .cl-guide-progress [aria-current="step"]::after {
+              animation: none;
+            }
+            [data-testid="stProgress"] > div > div > div > div { transition: none; }
           }
           .cl-guide-progress {
             margin: 0 0 0.1rem;
@@ -246,6 +267,17 @@ def first_visit_theme() -> None:
             font-size: 0.84rem;
           }
           .cl-guide-progress [aria-current="step"] { color: var(--cl-cyan); font-weight: 700; }
+          .cl-guide-progress [aria-current="step"]::after {
+            content: "●";
+            margin-left: 0.3rem;
+            font-size: 0.55rem;
+            vertical-align: 0.12rem;
+            animation: cl-pulse 1.8s ease-in-out infinite;
+          }
+          @keyframes cl-pulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.1); }
+          }
           :is(.st-key-first_visit_welcome, [class*="st-key-first_visit_step_"]) .stButton button,
           [class*="st-key-first_visit_step_"] .stExpander summary {
             color: #f7fbff;
