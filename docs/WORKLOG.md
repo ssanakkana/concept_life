@@ -1296,4 +1296,4 @@ uv run python scripts/smoke_demo.py
 
 **下一步**：人类选一版后，再改 `page_welcome`。
 
-**Commit**：待提交
+**Commit**：33e2415
