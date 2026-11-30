@@ -1445,4 +1445,4 @@ uv run python scripts/smoke_demo.py
 
 **AI 交互**：人类指出 v2/v3 海报“中间空白大”“太琐碎”，要求先学习海报怎么做、顶部放 logo/大标题、每个框只放最核心内容。AI 先查了海报设计原则（标题块、hero figure、字数、层级、留白），再重写为 v4：一个主图、三个支撑块、一个底部条；同时把设计原则和减法清单写入 `poster/DESIGN_NOTES.md`。
 
-**Commit**：待提交
+**Commit**：7950448
