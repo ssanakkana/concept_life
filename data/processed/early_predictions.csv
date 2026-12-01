@@ -1,0 +1,969 @@
+﻿concept_id,name,birth_year,true_label,predicted_label,confidence,correct,early_share_mean,early_growth,early_decline,early_peak_position
+SjlFRUZDOEJDODg,Programmer,2014,衰退型,昙花一现,0.364,False,0.00570104,-0.604803,0.604863,0.0
+Sjg4NzdGQUI4OA,Statistical classification,2013,衰退型,衰退型,0.4469,True,0.00388326,-0.862389,0.8625,0.0
+SjhGRjdGRUU3Qg,Standardization,2013,衰退型,衰退型,0.4469,True,0.00388326,-0.862389,0.8625,0.0
+SjhGQkM3RzlHQQ,Clustering high-dimensional data,2013,衰退型,昙花一现,0.4057,False,0.00494709,-0.449942,0.45,0.0
+SjlFRUdEQUdDQ0c,Symbolic execution,2013,衰退型,昙花一现,0.4423,False,0.00518147,-0.174977,0.175,0.0
+Sjg4R0JGRUdEOA,Swarm intelligence,2013,衰退型,昙花一现,0.4618,False,0.00364281,-0.587424,0.5875,0.0
+Skc4QTlGRUc,Raft,2014,衰退型,昙花一现,0.2595,False,0.00453012,-0.907695,0.907801,0.0
+SjhEN0I3QUFGQw,Queue,2013,衰退型,衰退型,0.6092,True,0.00305382,-0.999871,1.0,0.0
+Sjg4OUM3QzlDNw,Automaton,2013,衰退型,衰退型,0.6183,True,0.00276368,-0.816526,0.816667,0.0
+Sjg5OTlGNzlCQw,Kernel method,2013,衰退型,衰退型,0.3781,True,0.00359312,-0.633224,0.633333,0.0
+SjhDRzk3QkY3,Copolymer,2014,衰退型,昙花一现,0.3409,False,0.00405528,-0.889237,0.889362,0.0
+SkJGRzk4ODlD,Linear regression,2013,衰退型,爆发后衰退,0.3929,False,0.00659119,-0.54162,0.541667,0.0
+SkdDREFFR0RC,Computer file,2013,衰退型,昙花一现,0.4182,False,0.00418818,-0.816526,0.816667,0.0
+SkJFQkZFOUI4,Data access,2013,衰退型,衰退型,0.6183,True,0.00276368,-0.816526,0.816667,0.0
+SjhBQjlEOEFDQg,Statistical inference,2013,衰退型,衰退型,0.5853,True,0.00293359,-0.862389,0.8625,0.0
+SkJHOUJFQzk,Plug-in,2013,衰退型,衰退型,0.524,True,0.00323851,-0.816526,0.816667,0.0
+SjhDODk3OEM5Qw,Limit (mathematics),2014,衰退型,衰退型,0.4798,True,0.0023964,-0.815412,0.815603,0.0
+SjlFRUU3Q0dEOUI,Cloud storage,2013,衰退型,衰退型,0.475,True,0.00311829,-0.633224,0.633333,0.0
+SkJHOUZHRUNC,Side channel attack,2014,衰退型,衰退型,0.2993,True,0.0031339,-0.723277,0.723404,0.0
+SjhERUY5OUM5Nw,Finite-state machine,2013,衰退型,衰退型,0.5304,True,0.00340843,-0.862389,0.8625,0.0
+SjhCQTlFQ0FGRg,Microblogging,2014,衰退型,衰退型,0.489,True,0.00251662,-0.861551,0.861702,0.0
+SjhCR0JGQjhD,Relevance vector machine,2014,衰退型,衰退型,0.3338,True,0.00265907,-0.631058,0.631206,0.0
+Sjg5QzhERkJBRQ,Structured support vector machine,2015,衰退型,昙花一现,0.361,False,0.00191807,-0.690624,0.69084,0.0
+Sjg5R0ZCQjhFNw,Quadratic equation,2014,衰退型,衰退型,0.3338,True,0.00265907,-0.631058,0.631206,0.0
+Sjk3ODhCRkdDOA,Cache coloring,2014,衰退型,昙花一现,0.5287,False,0.00304197,-0.585004,0.585106,0.0
+SkFHQ0RHOEZD,Cross-site scripting,2013,衰退型,衰退型,0.6183,True,0.00276368,-0.816526,0.816667,0.0
+SkI4REZDOTdB,Docking (animal),2013,衰退型,衰退型,0.524,True,0.00323851,-0.816526,0.816667,0.0
+SkVHOUI3OEZB,Optimistic concurrency control,2015,衰退型,昙花一现,0.427,False,0.002621,-0.76801,0.76813,0.0
+SjhFN0U5QUJERg,x86,2014,衰退型,昙花一现,0.6366,False,0.0041058,-0.585004,0.585106,0.0
+SjhHR0E3Q0U4OQ,Fifth-generation programming language,2015,衰退型,衰退型,0.4532,True,0.00184556,-0.883857,0.884065,0.0
+SkM5NzdBQkU5,C4.5 algorithm,2013,衰退型,衰退型,0.6183,True,0.00276368,-0.816526,0.816667,0.0
+Sjg4RzlEQUM4Nw,Programming domain,2015,衰退型,昙花一现,0.3215,False,0.00227268,-0.76795,0.76813,0.0
+Sjg5RDk5OEM5Rw,Greedy randomized adaptive search procedure,2013,衰退型,衰退型,0.5304,True,0.00340843,-0.862389,0.8625,0.0
+SkM5RTlBR0JB,Serialization,2013,衰退型,昙花一现,0.4991,False,0.00394773,-0.449922,0.45,0.0
+Sjg4QjlGRzdFRQ,Statistical model,2015,衰退型,衰退型,0.5448,True,0.00149095,-0.845155,0.84542,0.0
+SjhDQkdGOTlCQg,Firefly algorithm,2015,衰退型,衰退型,0.4776,True,0.00139272,-0.690624,0.69084,0.0
+SjlCOUM5QkJG,Sparse PCA,2016,衰退型,复活型,0.4646,False,0.00212004,-0.936266,0.936436,0.0
+SjlFRUVERkFFQUE,Directory,2014,衰退型,衰退型,0.4798,True,0.0023964,-0.815412,0.815603,0.0
+SkdBQUQ4N0ZF,Data consistency,2014,衰退型,衰退型,0.574,True,0.00204179,-0.815412,0.815603,0.0
+SjhCR0RFOUVFQw,Hypertext Transfer Protocol,2014,衰退型,衰退型,0.3782,True,0.00277929,-0.723277,0.723404,0.0
+SjhER0VHRERFRg,Very high-level programming language,2015,衰退型,昙花一现,0.3564,False,0.00201001,-0.76795,0.76813,0.0
+SjhGQkRFN0E5Qw,Loop (graph theory),2015,衰退型,昙花一现,0.3215,False,0.00227268,-0.76795,0.76813,0.0
+SkFEQUI3QjhG,Page cache,2014,衰退型,昙花一现,0.6239,False,0.00221252,-0.446704,0.446809,0.0
+SjhBRDhDQzhCOA,Process architecture,2015,衰退型,衰退型,0.4776,True,0.00139272,-0.690624,0.69084,0.0
+SjhFOUJBNzhCQg,Symmetric multiprocessor system,2015,衰退型,衰退型,0.4532,True,0.00184556,-0.883857,0.884065,0.0
+Sjk3OEI4N0I3Nw,Multithreading,2013,衰退型,昙花一现,0.4178,False,0.00371335,-0.816526,0.816667,0.0
+SkFBRkNFQ0JE,Computer programming,2015,衰退型,衰退型,0.4776,True,0.00139272,-0.690624,0.69084,0.0
+SkI3N0VFR0FH,Semi-structured data,2015,衰退型,昙花一现,0.5745,False,0.00217445,-0.652042,0.652195,0.0
+Skc5RThFQURG,Plaintext,2013,衰退型,昙花一现,0.556,False,0.00299807,-0.449922,0.45,0.0
+SjhCQ0Q5Rjk3Nw,Fourth-generation programming language,2015,衰退型,衰退型,0.4532,True,0.00184556,-0.883857,0.884065,0.0
+SjhEQkQ5NzlERQ,Adder,2015,衰退型,衰退型,0.4765,True,0.00194379,-0.999765,1.0,0.0
+SkE3RkVCQUQ,Secret sharing,2015,衰退型,衰退型,0.4776,True,0.00139272,-0.690624,0.69084,0.0
+SkU5OERHNzk3,Monotonic function,2015,衰退型,昙花一现,0.4856,False,0.00237091,-0.883857,0.884065,0.0
+SjhBQkJCQkNCRQ,Boolean network,2016,衰退型,衰退型,0.4518,True,0.00102178,-0.703069,0.703366,0.0
+SjhEQkdFOUI,Prim's algorithm,2016,衰退型,昙花一现,0.3972,False,0.0014489,-0.777278,0.777525,0.0
+SkFFRjg3Rzk5,Connected dominating set,2014,衰退型,衰退型,0.4461,True,0.00242468,-0.723277,0.723404,0.0
+SkNDREZHRUFG,Discrete time and continuous time,2015,衰退型,衰退型,0.5448,True,0.00149095,-0.845155,0.84542,0.0
+Skc3QTlHN0VB,Ask price,2015,衰退型,衰退型,0.3761,True,0.00210823,-0.883857,0.884065,0.0
+SjhHOERBN0RGQw,Informatics,2015,衰退型,衰退型,0.5448,True,0.00149095,-0.845155,0.84542,0.0
+SkI4N0FERTlE,Physical address,2013,衰退型,衰退型,0.5853,True,0.00293359,-0.862389,0.8625,0.0
+SkRHN0VDQjhF,Linked data,2016,衰退型,昙花一现,0.3972,False,0.0014489,-0.777278,0.777525,0.0
+SjhEOTk4Q0c4Qg,Hypertext,2014,衰退型,衰退型,0.5785,True,0.00225395,-0.999825,1.0,0.0
+SjhHOTdBQkVHRQ,Undecidable problem,2017,衰退型,复活型,0.3334,False,0.00110356,-0.999662,1.0,0.0
+SjhHOURHRUJEOA,OpenFlow,2014,衰退型,昙花一现,0.6239,False,0.00221252,-0.446704,0.446809,0.0
+SkJFRTc4ODg5,Protein structure,2016,衰退型,昙花一现,0.3974,False,0.00135067,-0.703069,0.703366,0.0
+SkdEQThDQTdH,Functional logic programming,2015,衰退型,衰退型,0.5502,True,0.00168111,-0.999765,1.0,0.0
+SjhHR0FCRENFQw,Reverse-delete algorithm,2016,衰退型,昙花一现,0.4112,False,0.00128445,-0.777278,0.777525,0.0
+SkQ5N0VBOTk5,Natural deduction,2013,衰退型,衰退型,0.6183,True,0.00276368,-0.816526,0.816667,0.0
+SjlFRUQ4OUJHRUE,Join (topology),2015,衰退型,衰退型,0.4776,True,0.00139272,-0.690624,0.69084,0.0
+SjlFRUVCRERHRjk,Data extraction,2016,衰退型,衰退型,0.4261,True,0.00123379,-0.851323,0.851683,0.0
+SkJGNzc5QUJC,Verification and validation,2017,衰退型,昙花一现,0.4618,False,0.00077152,-0.672584,0.673038,0.0
+SkdHRkJCRkE3,Scaling,2013,复活型,新兴型,0.3373,False,0.00549246,-0.633224,0.751064,0.5
+SjlFRUQ4QkNDR0U,Dropout (neural networks),2015,复活型,衰退型,0.2905,False,0.00246284,-0.907082,0.907252,0.0
+SjhBODc4RUc3OA,Logic gate,2015,复活型,复活型,0.4237,True,0.00317206,-0.933626,0.933751,0.0
+SkNGNzhBRURB,High-level synthesis,2015,复活型,昙花一现,0.5955,False,0.0037122,-0.350699,0.350765,0.0
+SkY4QURBRTdG,Convolutional neural network,2013,爆发后衰退,爆发后衰退,0.9993,True,0.0247798,5.0,0.0,1.0
+SjhDN0ZHR0I4RA,Transfer of learning,2013,爆发后衰退,爆发后衰退,0.3443,True,0.00623658,-0.633279,0.633333,0.0
+SjlFRjg5OENBOEE,SPARK (programming language),2013,爆发后衰退,爆发后衰退,0.7379,True,0.00784844,1.566397,0.0,1.0
+SjlFRUZCQ0RHOUE,Edge computing,2016,爆发后衰退,爆发后衰退,0.486,True,0.01026596,0.468279,0.0,1.0
+SjhCR0FEQjdGRg,Translation (biology),2014,爆发后衰退,爆发后衰退,0.663,True,0.01386111,0.413679,0.0,1.0
+SjlFRUU5ODdFRTg,Block (permutation group theory),2015,爆发后衰退,新兴型,0.5298,False,0.00525623,-0.072507,0.105645,0.5
+SkNDRUJBQTdHRg,Android (operating system),2013,爆发后衰退,爆发后衰退,0.5515,True,0.00901505,-0.528532,0.528571,0.0
+SjlFRUZCRUQ4N0M,Workload,2013,爆发后衰退,爆发后衰退,0.6446,True,0.01087342,0.374952,0.253191,0.5
+SkM5Nzc4RkRH,Naive Bayes classifier,2013,爆发后衰退,新兴型,0.334,False,0.0061372,-0.724906,0.751064,0.5
+SkVDRDdGRENG,Pascal (unit),2014,爆发后衰退,爆发后衰退,0.5265,True,0.00816411,0.244638,0.393939,0.5
+SjhGQ0NDN0RF,Joint (building),2015,爆发后衰退,复活型,0.5512,False,0.00648286,-0.821579,0.821639,0.0
+SjhHRURGQ0Q3,Dependency (UML),2015,爆发后衰退,新兴型,0.5964,False,0.00489533,0.020223,0.0,1.0
+Sjk4Q0RHREc3,Collaborative filtering,2015,爆发后衰退,爆发后衰退,0.495,True,0.00768872,0.854797,0.0,1.0
+SkU3QkFFOENE,Pooling,2014,爆发后衰退,爆发后衰退,0.3668,True,0.00511507,0.843774,0.0,1.0
+SkJGQUU5ODdH,Binary number,2013,爆发后衰退,爆发后衰退,0.3837,True,0.00747638,-0.764229,0.764286,0.0
+SjlFRjg3Nzk4REI,Meta learning (computer science),2017,爆发后衰退,爆发后衰退,0.5909,True,0.00518427,1.745772,0.0,1.0
+SjlHRkc4QUE5R0Y,Android malware,2013,爆发后衰退,爆发后衰退,0.2673,True,0.00600219,-0.816596,0.816667,0.0
+SjlFQjk5QUQ,Efficient energy use,2014,爆发后衰退,新兴型,0.5396,False,0.00449779,0.65942,0.0,1.0
+SjlFRUc5OUVBRUQ,Layer (electronics),2014,爆发后衰退,爆发后衰退,0.4124,True,0.00636277,0.475066,0.259259,0.5
+SkM5RURCRjhBOQ,Information security,2013,爆发后衰退,昙花一现,0.4014,False,0.00666173,-0.669931,0.67,0.0
+SjhHN0M3OTlEQw,MNIST database,2015,爆发后衰退,昙花一现,0.4716,False,0.0043957,-0.304343,0.304391,0.0
+SjlFRUQ3RDhDRjk,Mobile edge computing,2016,爆发后衰退,爆发后衰退,0.486,True,0.00487134,0.957541,0.0,1.0
+SjhDQ0M4OUFFQQ,Residual,2016,爆发后衰退,新兴型,0.4121,False,0.00412352,-0.110063,0.562628,0.5
+SjhGN0U3RENERw,Cryptocurrency,2015,爆发后衰退,新兴型,0.4053,False,0.00480969,0.545627,0.21744,0.5
+SjlCQUdCRUdG,Relational database management system,2014,爆发后衰退,爆发后衰退,0.4559,True,0.00662545,0.65942,0.166667,0.5
+SkY5R0c3RUJC,RGB color model,2015,爆发后衰退,昙花一现,0.6712,False,0.00231318,-0.072498,0.072521,0.0
+SkVCOUdEQkZG,End-to-end principle,2016,爆发后衰退,新兴型,0.4048,False,0.00382355,-0.465941,0.612329,0.5
+SjhCOUNFQzhGRQ,Pyramid (geometry),2016,爆发后衰退,新兴型,0.4824,False,0.00284833,0.779474,0.0,1.0
+SjlFRUZGOUU4ODk,Feature engineering,2016,爆发后衰退,复活型,0.4219,False,0.00462713,-0.629075,0.76309,0.5
+SjhCRTdBRThBOQ,Minimum bounding box,2015,爆发后衰退,衰退型,0.4533,False,0.00175362,-0.845155,0.84542,0.0
+SjlFRUVCRDlFQ0c,Word embedding,2015,爆发后衰退,昙花一现,0.7055,False,0.00310121,-0.072498,0.072521,0.0
+SjhFQ0Y3OEFCOQ,Data analysis,2013,爆发后衰退,爆发后衰退,0.5049,True,0.00956914,0.237469,0.15984,0.5
+SkVFOUU3ODhH,Software-defined networking,2014,爆发后衰退,昙花一现,0.3645,False,0.00465943,-0.336123,0.33617,0.0
+SkVCRzg5OUM4,Memory footprint,2016,爆发后衰退,昙花一现,0.6888,False,0.0023911,-0.554908,0.555049,0.0
+SjhEREZBRkY,Data management,2014,爆发后衰退,昙花一现,0.48,False,0.00434018,-0.446704,0.62963,0.5
+SjhFNzk3REc4,Operator (biology),2015,爆发后衰退,昙花一现,0.5458,False,0.00397487,-0.350699,0.350765,0.0
+SjlFRUU3QkNHQkI,Zhàng,2018,爆发后衰退,复活型,0.7676,False,0.00220982,-0.918531,0.960857,0.5
+SjhBQkY4QzlB,Image compression,2018,爆发后衰退,新兴型,0.3888,False,0.00241523,-0.416451,0.41657,0.0
+SkVERkE4NzlC,Data-intensive computing,2014,爆发后衰退,爆发后衰退,0.4183,True,0.00711948,-0.604803,0.604863,0.0
+SjlFRUQ3RkNDQ0Q,Chen,2018,爆发后衰退,复活型,0.4129,False,0.00135145,-0.67523,0.871897,0.5
+SjlFRUREQzc4R0E,Obstacle,2017,爆发后衰退,昙花一现,0.3044,False,0.00211703,-0.727368,0.727532,0.0
+SjhBRUY5OUNDQw,Information sensitivity,2014,爆发后衰退,昙花一现,0.2837,False,0.00417551,-0.907695,0.907801,0.0
+Sjg3RUJEQkVBOQ,Adaptive control,2016,爆发后衰退,复活型,0.5283,False,0.0027147,-0.851563,0.851683,0.0
+Sjg4RkdBN0E3RQ,Tuple,2016,爆发后衰退,昙花一现,0.5547,False,0.00279957,-0.745607,0.745742,0.0
+SjlHQkJENzg4OEc,Residual neural network,2017,爆发后衰退,昙花一现,0.4647,False,0.00249446,-0.182534,0.182595,0.0
+SjhEOENHRUdDRQ,Network Load Balancing Services,2017,爆发后衰退,昙花一现,0.3898,False,0.00198472,-0.345843,0.723978,0.5
+SjhGQUE5OUZGQw,Context model,2018,爆发后衰退,昙花一现,0.6222,False,0.00146109,-0.695882,0.69613,0.0
+Sjg3Q0NGNzhFRw,Messenger RNA,2014,昙花一现,爆发后衰退,0.5273,False,0.00879655,0.659482,0.0,1.0
+SjlFRUdBN0JEOUY,Face (sociological concept),2013,昙花一现,昙花一现,0.5678,True,0.00577653,-0.31246,0.3125,0.0
+SjlDQUJCR0Q4,Virtual machine,2013,昙花一现,昙花一现,0.4057,True,0.00494709,-0.449942,0.45,0.0
+SkdHOEFGOEdC,Hash function,2015,昙花一现,新兴型,0.4935,False,0.00578158,-0.072507,0.304391,0.5
+SkZEOUM4RjhG,Benchmarking,2015,昙花一现,爆发后衰退,0.3603,False,0.00573479,-0.536188,0.53626,0.0
+Sjg5RDdCOUJCOA,Frame (networking),2013,昙花一现,昙花一现,0.5351,True,0.0034729,-0.449922,0.45,0.0
+Sjg3OEJERkREQQ,Modular design,2015,昙花一现,新兴型,0.4935,False,0.00578158,-0.072507,0.304391,0.5
+SjlFRUVENzhERkE,Vocabulary,2014,昙花一现,昙花一现,0.4582,True,0.005894,-0.114877,0.114894,0.0
+SkJFOEVFOEc3,Curriculum,2013,昙花一现,昙花一现,0.5053,True,0.00435203,-0.31246,0.3125,0.0
+Sjg4OUdFOThBRA,Stability (learning theory),2014,昙花一现,昙花一现,0.4076,True,0.00567275,-0.631132,0.631206,0.0
+SkVDRDdEQzdE,Formal methods,2014,昙花一现,昙花一现,0.5205,True,0.0055111,-0.031909,0.031915,0.0
+Sjg4Q0c3OEFFRA,Automation,2015,昙花一现,昙花一现,0.3923,True,0.00485483,-0.458899,0.458971,0.0
+SkM5OEJEQTdH,Schema (genetic algorithms),2015,昙花一现,新兴型,0.6154,False,0.0054869,0.205684,0.0,1.0
+Sjg5Q0NGQURFRw,Search algorithm,2013,昙花一现,衰退型,0.3398,False,0.00423787,-0.724906,0.725,0.0
+SkU4Rzc4QUc4,Upload,2013,昙花一现,衰退型,0.3398,False,0.00423787,-0.724906,0.725,0.0
+SkZHOEdGRUFH,Data stream mining,2013,昙花一现,新兴型,0.4031,False,0.00791025,-0.037495,0.128723,0.5
+SjhHR0REQkVG,Mobile robot,2013,昙花一现,爆发后衰退,0.3768,False,0.005706,-0.229976,0.23,0.0
+Sjg5QkE3QkFEQQ,Abstraction,2013,昙花一现,昙花一现,0.408,True,0.00459248,-0.587424,0.5875,0.0
+SjlHOTc5OEJG,Resource allocation,2015,昙花一现,昙花一现,0.5731,True,0.00374421,-0.62889,0.629008,0.0
+SkdBOTlEQThH,Differential (mechanical device),2014,昙花一现,新兴型,0.5609,False,0.00423511,0.475066,0.0,1.0
+SjlFRjdFRzhERkE,Action (physics),2015,昙花一现,昙花一现,0.5044,True,0.00336388,-0.072498,0.248742,0.5
+SjhGQTc3QTdFRw,Personalization,2013,昙花一现,衰退型,0.5548,False,0.00264346,-0.633224,0.633333,0.0
+SkM4QUdGQ0FCRA,Virtualization,2013,昙花一现,昙花一现,0.4537,True,0.00482686,-0.31246,0.3125,0.0
+SkFCQUZGQkFD,Bounded function,2014,昙花一现,新兴型,0.4194,False,0.00335516,0.106358,0.0,1.0
+SkNEN0ZERUM3,Integer programming,2014,昙花一现,昙花一现,0.4582,True,0.005894,-0.114877,0.114894,0.0
+Sjg3QkdDQkZFRg,Routing protocol,2016,昙花一现,昙花一现,0.6244,True,0.00265377,-0.629075,0.629208,0.0
+SjhFOThHOEJGQQ,Provisioning,2013,昙花一现,昙花一现,0.4368,True,0.00454279,-0.633224,0.633333,0.0
+SkRBQ0ZCRzhF,Bounding overwatch,2015,昙花一现,昙花一现,0.403,True,0.00315264,-0.814351,0.814504,0.0
+SkE4Qzg3OEdB,Facial recognition system,2015,昙花一现,昙花一现,0.5171,True,0.00276602,-0.420227,0.420326,0.0
+SkRCQ0JBOEJD,Intersection (aeronautics),2015,昙花一现,新兴型,0.5272,False,0.00316113,0.043404,0.0,1.0
+SkY4N0VCN0ZD,Motion planning,2013,昙花一现,昙花一现,0.4414,True,0.00411764,-0.587424,0.5875,0.0
+Sjk3OUQ4Qzc3OQ,Differentiable function,2016,昙花一现,昙花一现,0.5876,True,0.00309236,-0.021103,0.021108,0.0
+SkFGRjk5N0RG,Denial-of-service attack,2015,昙花一现,昙花一现,0.6585,True,0.00329137,-0.420227,0.420326,0.0
+SkU4RUJDQzk5,Confidentiality,2014,昙花一现,衰退型,0.4798,False,0.0023964,-0.815412,0.815603,0.0
+SjlFRUdGN0ZFRkQ,Locality,2013,昙花一现,昙花一现,0.371,True,0.0047127,-0.724906,0.725,0.0
+SkRCRkRHR0NC,False positive paradox,2015,昙花一现,昙花一现,0.3506,True,0.00426955,-0.62889,0.642258,0.5
+SjhCQUU5QkE4RA,Series (stratigraphy),2014,昙花一现,衰退型,0.3781,False,0.00308339,-0.99986,1.0,0.0
+SjhEQkJBOEQ5,Educational technology,2015,昙花一现,昙花一现,0.4146,True,0.00372478,-0.22703,0.552823,0.5
+Sjk3OEFERkZE,Interoperability,2014,昙花一现,衰退型,0.3782,False,0.00277929,-0.723277,0.723404,0.0
+Sjg3Qjg4QjhFRQ,Motion (physics),2017,昙花一现,新兴型,0.4112,False,0.00360841,-0.509442,0.509557,0.0
+Sjg5OUM3RThERA,Crossover,2013,昙花一现,昙花一现,0.6179,True,0.00335268,-0.266621,0.266667,0.0
+SkNERERER0I3,Documentation,2014,昙花一现,昙花一现,0.55,True,0.00398557,-0.446704,0.555556,0.5
+Sjg3RUNERjhGOA,Dynamic priority scheduling,2016,昙花一现,昙花一现,0.3857,True,0.0037635,-0.443741,0.443811,0.0
+SkNCOUFHRTdG,View,2013,昙花一现,昙花一现,0.4,True,0.00643606,0.099983,0.10383,0.5
+Skc4Q0VDOEI5,Optimal control,2014,昙花一现,新兴型,0.4671,False,0.00468166,0.290712,0.0,1.0
+Sjk3QUVFREFCOQ,Line graph,2018,昙花一现,新兴型,0.4856,False,0.00280383,-0.22203,0.222093,0.0
+SkI3R0RHQUM4,Word error rate,2016,昙花一现,新兴型,0.5847,False,0.00315858,0.223544,0.0,1.0
+SjlFRjg3QjhHREE,Computation offloading,2016,昙花一现,新兴型,0.6154,False,0.0038381,0.557151,0.0,1.0
+SjlFRjc3QUNCQ0I,Drug,2015,昙花一现,昙花一现,0.6585,True,0.00329137,-0.420227,0.420326,0.0
+SkdHOTk4QkJC,Private information retrieval,2014,昙花一现,昙花一现,0.4266,True,0.00481502,-0.585004,0.62963,0.5
+SjhDNzlHOUVBOA,Code review,2013,昙花一现,昙花一现,0.4618,True,0.00364281,-0.587424,0.5875,0.0
+SkE4QUdDRkE5,Testbed,2015,昙花一现,昙花一现,0.7077,True,0.00286425,-0.536134,0.53626,0.0
+SkJDQUNFRkJE,Notation,2013,昙花一现,衰退型,0.6183,False,0.00276368,-0.816526,0.816667,0.0
+SkRCQUNFODk5,Causality (physics),2013,昙花一现,昙花一现,0.4526,True,0.00406796,-0.633224,0.633333,0.0
+Sjg4QTlBRkM4OA,k-nearest neighbors algorithm,2015,昙花一现,新兴型,0.4982,False,0.00326565,0.082033,0.0,1.0
+SjhBQ0E5N0dFOA,Local search (optimization),2013,昙花一现,衰退型,0.3781,False,0.00359312,-0.633224,0.633333,0.0
+Sjk3RERGRjlHOA,Stochastic gradient descent,2015,昙花一现,昙花一现,0.4749,True,0.00300298,0.082033,0.0,1.0
+SkNHREZFN0E,Database model,2013,昙花一现,昙花一现,0.514,True,0.00430234,-0.266621,0.266667,0.0
+SjlFRUdHREM4Q0Q,Data sharing,2015,昙花一现,新兴型,0.3607,False,0.00332338,-0.76795,0.791317,0.5
+SjhBQ0NFOUc4RA,Data warehouse,2014,昙花一现,昙花一现,0.4275,True,0.00558081,-0.538944,0.539007,0.0
+SjhEQ0JEQkJBNw,Parameterized complexity,2016,昙花一现,昙花一现,0.7169,True,0.00236218,-0.221266,0.221336,0.0
+SjlFRUNHQUREN0U,Tracking (education),2013,昙花一现,昙花一现,0.6179,True,0.00335268,-0.266621,0.266667,0.0
+SkZCQzlDN0dE,Cryptovirology,2013,昙花一现,昙花一现,0.5351,True,0.0034729,-0.449922,0.45,0.0
+Sjg5RkdCOURCQw,Test case,2015,昙花一现,昙花一现,0.5387,True,0.00319943,-0.22703,0.373952,0.5
+SjhBNzg5N0dGQg,Distributed algorithm,2014,昙花一现,衰退型,0.4461,False,0.00242468,-0.723277,0.723404,0.0
+SjhFRDk5Q0JDRg,Graph database,2015,昙花一现,新兴型,0.613,False,0.00290475,0.236565,0.0,1.0
+Sjg4RTlDOEE3Nw,Parametric statistics,2015,昙花一现,衰退型,0.4765,False,0.00194379,-0.999765,1.0,0.0
+Sjk3RUFCRUZFNw,Gesture,2016,昙花一现,昙花一现,0.6089,True,0.00273864,-0.332468,0.332574,0.0
+SkZGQ0JGQ0Q4,sort,2016,昙花一现,新兴型,0.474,False,0.00363018,-0.110063,0.431417,0.5
+SjlFRUZCRkJBOEE,Data stream,2014,昙花一现,昙花一现,0.5709,True,0.00498575,-0.308457,0.308511,0.0
+SkVDOUc4OUM5,TRACE (psycholinguistics),2015,昙花一现,昙花一现,0.3525,True,0.00521573,-0.536176,0.53626,0.0
+Sjg3RDhGR0FHQw,Markov decision process,2016,昙花一现,昙花一现,0.3839,True,0.0023538,-0.80916,0.809307,0.0
+SjhGOEFBQzdDNw,Swarm behaviour,2013,昙花一现,昙花一现,0.4414,True,0.00411764,-0.587424,0.5875,0.0
+SjlCREZFRTdD,Example-based machine translation,2014,昙花一现,昙花一现,0.6388,True,0.00282981,-0.26235,0.262411,0.0
+SjlFRUQ4RUNCRjk,Transfer (computing),2014,昙花一现,新兴型,0.2668,False,0.00360874,-0.778614,0.778723,0.0
+SkI5N0NGQkU5,Base (topology),2013,昙花一现,衰退型,0.3781,False,0.00359312,-0.633224,0.633333,0.0
+Sjg3N0VFRDlBQQ,Bridge (graph theory),2015,昙花一现,昙花一现,0.5719,True,0.00266779,-0.304319,0.304391,0.0
+SjhFQUZFNzhBNw,Dijkstra's algorithm,2013,昙花一现,昙花一现,0.4178,True,0.00371335,-0.816526,0.816667,0.0
+SjhHQThCQUNBRA,Data stream clustering,2016,昙花一现,昙花一现,0.5275,True,0.0020995,0.038203,0.0,1.0
+SjlFRjc3REc4RkM,Equivalence (formal languages),2014,昙花一现,昙花一现,0.4834,True,0.00496353,-0.631132,0.631206,0.0
+SkFGQUJHOUY3,Flow (mathematics),2015,昙花一现,昙花一现,0.5232,True,0.00226639,-0.721621,0.721756,0.0
+SjhBQUJEOTg4RQ,Data collection,2016,昙花一现,昙花一现,0.6196,True,0.0028586,-0.199038,0.199088,0.0
+SjhFQkFCRkNBNw,Bridging (networking),2014,昙花一现,衰退型,0.4253,False,0.00230446,-0.631058,0.631206,0.0
+SjhHOUdBRzdEOQ,Sargable,2015,昙花一现,昙花一现,0.5875,True,0.00257586,-0.072498,0.072521,0.0
+SjlFRUc4RjlBRDk,Session (web analytics),2013,昙花一现,衰退型,0.524,False,0.00323851,-0.816526,0.816667,0.0
+SkRDQ0RFREJF,Internet protocol suite,2014,昙花一现,昙花一现,0.364,True,0.00570104,-0.604803,0.604863,0.0
+Sjg3RjdHQkRDQw,Sorting algorithm,2017,昙花一现,昙花一现,0.503,True,0.00238073,-0.439367,0.439494,0.0
+SjhFQ0NDOEdGRA,Fault (geology),2016,昙花一现,昙花一现,0.5692,True,0.0030044,-0.406646,0.406732,0.0
+SkI3OTdFOUZH,Relational model,2014,昙花一现,昙花一现,0.728,True,0.00327635,-0.446704,0.446809,0.0
+SkM5RUI4OUU4Rg,Interpretation (philosophy),2015,昙花一现,昙花一现,0.5912,True,0.00364598,-0.53616,0.53626,0.0
+SjlFRUNGQzlCQUM,Utterance,2017,昙花一现,昙花一现,0.4462,True,0.00253068,-0.264247,0.264336,0.0
+SkE4OEU3QUc4,Hierarchy,2015,昙花一现,衰退型,0.4533,False,0.00175362,-0.845155,0.84542,0.0
+SkVEQUdHREI3,Virtual memory,2013,昙花一现,衰退型,0.3781,False,0.00359312,-0.633224,0.633333,0.0
+SkNCQkZBQUFBQg,JavaScript,2016,昙花一现,昙花一现,0.6995,True,0.00227422,-0.643876,0.644039,0.0
+SkQ5QUNCQUZF,Boundary (topology),2015,昙花一现,昙花一现,0.4548,True,0.00185185,-0.999687,1.0,0.0
+Sjg4RENBRQ,Service provider,2015,昙花一现,昙花一现,0.5458,True,0.00397487,-0.350699,0.350765,0.0
+SjlFRUdBR0NBR0U,Malware analysis,2015,昙花一现,昙花一现,0.6263,True,0.00256957,-0.188412,0.188456,0.0
+SkdER0NERkZD,RDF query language,2014,昙花一现,衰退型,0.3782,False,0.00277929,-0.723277,0.723404,0.0
+SjlFRjg5QUM4Qjc,Scratch,2015,昙花一现,昙花一现,0.4302,True,0.00311434,-0.536176,0.53626,0.0
+SkE3RUVDQ0Y4,Database schema,2015,昙花一现,昙花一现,0.6713,True,0.00335759,-0.188412,0.188456,0.0
+Sjg3Q0NGODc4,Smart grid,2017,昙花一现,昙花一现,0.4935,True,0.00240561,-0.509385,0.509557,0.0
+SjhBN0E4Rjg3Nw,Semantic similarity,2014,昙花一现,衰退型,0.2993,False,0.0031339,-0.723277,0.723404,0.0
+SjhENzhHOEFGRA,Control flow,2016,昙花一现,昙花一现,0.541,True,0.00307062,-0.288005,0.288079,0.0
+SjhCQkNCQUZERw,Mobile computing,2014,昙花一现,昙花一现,0.5157,True,0.00301368,-0.631058,0.631206,0.0
+SjlFRUVEQkZEOEc,Learning analytics,2014,昙花一现,昙花一现,0.4909,True,0.00339658,-0.585004,0.585106,0.0
+Sjg3OTlHR0ZF,Incremental decision tree,2014,昙花一现,昙花一现,0.6967,True,0.00415631,-0.077996,0.078014,0.0
+Sjg3Qzg4RUJE,Data security,2016,昙花一现,昙花一现,0.5494,True,0.00177779,-0.777278,0.777525,0.0
+SjhBRDdGQ0NGQg,Overlay,2014,昙花一现,昙花一现,0.728,True,0.00327635,-0.446704,0.446809,0.0
+SjlFRUY4OThBQ0c,Lexicon,2016,昙花一现,昙花一现,0.541,True,0.00307062,-0.288005,0.288079,0.0
+Sjg5N0dBREZDOA,MESI protocol,2015,昙花一现,昙花一现,0.6469,True,0.0033896,-0.536134,0.53626,0.0
+Sjk3RUdERkFFOQ,k-means clustering,2016,昙花一现,昙花一现,0.6532,True,0.0026435,-0.110063,0.110098,0.0
+SkM3R0U5RzlHQw,Privacy software,2015,昙花一现,昙花一现,0.4397,True,0.00381672,-0.420227,0.478293,0.5
+SjhDQzlGODhGRw,Tensor (intrinsic definition),2016,昙花一现,昙花一现,0.5172,True,0.00194224,-0.777278,0.777525,0.0
+SjlDOEZDNzk4,Distributed transaction,2015,昙花一现,衰退型,0.3185,False,0.00210194,-0.814351,0.814504,0.0
+SkZERkJCRkRH,Hacker,2016,昙花一现,昙花一现,0.6271,True,0.00207776,-0.40656,0.431417,0.5
+SkdBQ0VFQUE,Missing data,2017,昙花一现,昙花一现,0.4261,True,0.00186565,-0.345959,0.346076,0.0
+Sjg4QkY3R0M4OA,Flow network,2013,昙花一现,昙花一现,0.5351,True,0.0034729,-0.449922,0.45,0.0
+Sjg5OUFDRUNGRQ,Multi-swarm optimization,2017,昙花一现,昙花一现,0.7065,True,0.00173743,-0.313253,0.31338,0.0
+SjlFRUNHQjhDQzk,Isolation (microbiology),2015,昙花一现,昙花一现,0.5735,True,0.00340902,-0.76801,0.76813,0.0
+SjlFRUQ5OUI4Q0Y,Phrase,2014,昙花一现,昙花一现,0.388,True,0.00593542,-0.538944,0.539007,0.0
+SkRCRkVEN0RE,Cognitive neuroscience of visual object recognition,2015,昙花一现,昙花一现,0.5387,True,0.00243713,-0.652042,0.652195,0.0
+SkVDQ0NBQ0I5,A priori and a posteriori,2014,昙花一现,昙花一现,0.728,True,0.00327635,-0.446704,0.446809,0.0
+Sjg3Q0M4RThG,Data pre-processing,2017,昙花一现,昙花一现,0.369,True,0.00285958,-0.448138,0.448252,0.0
+SjhEQkZGQThHQw,Dependency grammar,2015,昙花一现,昙花一现,0.5914,True,0.00208252,-0.536093,0.53626,0.0
+SjlFRUdGQkFEQzg,SIGNAL (programming language),2017,昙花一现,昙花一现,0.4226,True,0.00191322,-0.439367,0.439494,0.0
+SkdEQkNDQTlB,Arabic,2014,昙花一现,衰退型,0.6161,False,0.00213372,-0.999766,1.0,0.0
+SjhBRERCQUFCOA,Reachability,2014,昙花一现,昙花一现,0.728,True,0.00327635,-0.446704,0.446809,0.0
+SjhDQ0NCOTlBOQ,Optical flow,2017,昙花一现,新兴型,0.5621,False,0.00268064,-0.019107,0.233272,0.5
+SjhDQzdBOTdHRQ,Backpropagation,2015,昙花一现,昙花一现,0.3283,True,0.00350725,-0.845288,0.84542,0.0
+SkNFQkdBRkE4,Projection (relational algebra),2015,昙花一现,昙花一现,0.4436,True,0.00312063,-0.53616,0.53626,0.0
+SkdCQzlBRENF,Wireless ad hoc network,2017,昙花一现,昙花一现,0.6269,True,0.00201561,-0.117156,0.117203,0.0
+Sjg5REVGN0ZHRA,Distortion (music),2014,昙花一现,衰退型,0.5034,False,0.00194985,-0.631058,0.631206,0.0
+SjhCOEZDQUVE,Agile software development,2017,昙花一现,昙花一现,0.5301,True,0.0022525,-0.427672,0.427817,0.0
+SjhFQUZDQUVDRA,Dialog box,2018,昙花一现,新兴型,0.4293,False,0.00246882,-0.189621,0.189681,0.0
+SjhGNzhDOUdDNw,Software development process,2017,昙花一现,昙花一现,0.5837,True,0.00205812,-0.719539,0.719747,0.0
+SkM5RUY5OEZFOA,Access control,2017,昙花一现,昙花一现,0.6833,True,0.00172923,-0.6074,0.607646,0.0
+SjlFRUZCREJEQzk,Open research,2014,昙花一现,昙花一现,0.601,True,0.00256713,-0.446704,0.446809,0.0
+SkI5QUNDOEZC,Matrix decomposition,2016,昙花一现,昙花一现,0.4487,True,0.00270972,0.186457,0.052361,0.5
+SjhHRURDRUU5RA,Bipartite graph,2015,昙花一现,衰退型,0.4046,False,0.0016554,-0.690624,0.69084,0.0
+Sjk3Q0FFOUJGNw,Image resolution,2016,昙花一现,昙花一现,0.7852,True,0.00198262,-0.110052,0.110098,0.0
+SjlFRUVBRjk5Qjk,Index (typography),2014,昙花一现,衰退型,0.4798,False,0.0023964,-0.815412,0.815603,0.0
+SjlFRjhBOEQ3Qjg,Diversity (politics),2017,昙花一现,新兴型,0.5649,False,0.00192047,0.47101,0.0,1.0
+SkE4REZHOEJB,Fair-share scheduling,2016,昙花一现,新兴型,0.5984,False,0.00205193,0.186457,0.0,1.0
+Sjg5Qzg4OUFFRg,Randomness,2018,昙花一现,昙花一现,0.5393,True,0.00171222,-0.513625,0.513808,0.0
+SjhBQjhCREFBRg,Electronic circuit,2015,昙花一现,昙花一现,0.5387,True,0.00243713,-0.652042,0.652195,0.0
+SjlFRjdGRDg3RTg,Character (mathematics),2016,昙花一现,昙花一现,0.596,True,0.00219464,-0.258306,0.289271,0.5
+SjlHRkREQzk4QkU,Fog computing,2017,昙花一现,新兴型,0.564,False,0.00256377,-0.019107,0.13743,0.5
+SkJHOENCQkc5,Central processing unit,2015,昙花一现,昙花一现,0.6096,True,0.00348153,-0.62889,0.629008,0.0
+SkY5Rjk3RUE4,Self-certifying File System,2013,昙花一现,昙花一现,0.4991,True,0.00394773,-0.449922,0.45,0.0
+SjhCOENGR0FGQQ,Data Transformation Services,2018,昙花一现,昙花一现,0.5417,True,0.00167599,-0.444171,0.444352,0.0
+SjhCREJEQjdF,Bellman equation,2014,昙花一现,昙花一现,0.7375,True,0.00353903,-0.26235,0.262411,0.0
+SjhGREVERUVGQg,Consensus clustering,2017,昙花一现,昙花一现,0.5907,True,0.00205183,-0.215204,0.215292,0.0
+Sjk4OTc3Q0NH,Sensitivity (control systems),2016,昙花一现,昙花一现,0.7027,True,0.00229287,-0.443671,0.443811,0.0
+SjlFRjdHREVCRzc,Mobile malware,2016,昙花一现,昙花一现,0.6089,True,0.00273864,-0.332468,0.332574,0.0
+SjlHRkZHRkVGREY,Domain name,2016,昙花一现,昙花一现,0.6995,True,0.00227422,-0.643876,0.644039,0.0
+SkJDRjdCR0VF,Predictive modelling,2017,昙花一现,昙花一现,0.4402,True,0.00187604,0.144269,0.309944,0.5
+SkM5ODc5QTlB,Pose,2017,昙花一现,昙花一现,0.5737,True,0.00212428,-0.411302,0.411469,0.0
+SkRGREJHOEVC,Base station,2017,昙花一现,昙花一现,0.4402,True,0.00187604,0.144269,0.309944,0.5
+SjhHQkdHREVD,Monte Carlo method,2017,昙花一现,昙花一现,0.4021,True,0.00183571,-0.693298,0.693473,0.0
+Sjk5RUFDOUdD,Botnet,2018,昙花一现,爆发后衰退,0.3122,False,0.00251151,-0.554193,0.554324,0.0
+SjlFRUZGR0ZDRUc,Content delivery network,2016,昙花一现,昙花一现,0.4823,True,0.00210668,-0.777278,0.777525,0.0
+SjlFRUdBRTdFOEE,Load management,2017,昙花一现,新兴型,0.5672,False,0.00307884,-0.182534,0.372677,0.5
+SjhBOTc4N0RCRw,Intuition,2018,昙花一现,昙花一现,0.4533,True,0.00199634,-0.209864,0.209939,0.0
+SjhDQThGN0dGNw,Commit,2015,昙花一现,昙花一现,0.5928,True,0.00241141,-0.22703,0.227101,0.0
+SjhDR0Q5NzhBOA,Spatial analysis,2018,昙花一现,新兴型,0.5642,False,0.00217728,0.069582,0.354145,0.5
+SjhERUQ4Q0M5OA,Elliptic curve cryptography,2015,昙花一现,昙花一现,0.6571,True,0.00198429,-0.381561,0.381681,0.0
+SjlFRUNHQUVBRjc,Replica,2016,昙花一现,昙花一现,0.4335,True,0.00233326,0.334711,0.0,1.0
+SjlFRURCRDg4Rzc,Word2vec,2015,昙花一现,昙花一现,0.6571,True,0.00198429,-0.381561,0.381681,0.0
+SjlFRUU4N0FCREc,Smart city,2014,昙花一现,衰退型,0.4253,False,0.00230446,-0.631058,0.631206,0.0
+SjlFRUVDRDg3Q0Y,Program comprehension,2014,昙花一现,昙花一现,0.5004,True,0.00336829,-0.631058,0.631206,0.0
+SjlFRUZDN0NHQjk,Microservices,2017,昙花一现,昙花一现,0.5907,True,0.00205183,-0.215204,0.215292,0.0
+SkM5OEdFRUU4Nw,Polymer,2014,昙花一现,昙花一现,0.4158,True,0.00358045,-0.861551,0.861702,0.0
+Sjg5OURHQ0ZG,Communications protocol,2015,昙花一现,昙花一现,0.7576,True,0.00267409,-0.22703,0.227101,0.0
+SjhDRkJCRkZDQQ,Repressor,2016,昙花一现,昙花一现,0.7644,True,0.00191332,-0.40656,0.406732,0.0
+SkI4NzdHODhB,SPARQL,2016,昙花一现,昙花一现,0.5969,True,0.00276756,-0.643876,0.644039,0.0
+SkRBNzc3RjlF,Software portability,2017,昙花一现,昙花一现,0.6833,True,0.00172923,-0.6074,0.607646,0.0
+SkFHRzk3OEU3,Soundness,2016,昙花一现,昙花一现,0.4881,True,0.00328264,-0.376973,0.377069,0.0
+SkVBRERDRzk,Dram,2016,昙花一现,昙花一现,0.6666,True,0.00245731,-0.443671,0.443811,0.0
+Sjg3RUNHRkdDNw,Microarchitecture,2015,昙花一现,昙花一现,0.5745,True,0.00217445,-0.652042,0.652195,0.0
+Sjg4N0FGQkJCNw,Upsampling,2017,昙花一现,昙花一现,0.5137,True,0.00167031,-0.509213,0.741229,0.5
+Sjg5N0c4OUFEOQ,Higher education,2017,昙花一现,昙花一现,0.8112,True,0.00132788,-0.019102,0.019114,0.0
+SjhFQ0ZDRzdHNw,Travelling salesman problem,2017,昙花一现,昙花一现,0.4519,True,0.0018625,-0.019107,0.019114,0.0
+SjhFRjc3Q0Q5QQ,Anonymity,2017,昙花一现,昙花一现,0.4015,True,0.00199387,-0.369324,0.369431,0.0
+SjhHOUJCRkc4Rg,Vehicular ad hoc network,2017,昙花一现,昙花一现,0.6367,True,0.00189053,-0.411302,0.411469,0.0
+SjhHRTg5Rzg3RQ,Merge (version control),2016,昙花一现,昙花一现,0.5189,True,0.00210977,-0.643876,0.644039,0.0
+SjlHR0FFRURGRDg,Open domain,2018,昙花一现,新兴型,0.4558,False,0.00164474,0.620049,0.217146,0.5
+SkQ5OUE3N0dE,Crowdsourcing,2017,昙花一现,昙花一现,0.5571,True,0.00153675,-0.019105,0.019114,0.0
+Sjg5REZBOEZHOA,Host (biology),2016,昙花一现,昙花一现,0.7891,True,0.00174887,-0.40656,0.406732,0.0
+SjhCRUVEQjhHRw,Minification,2016,昙花一现,昙花一现,0.6485,True,0.00196089,-0.554814,0.573562,0.5
+SjhDR0JBRUVBQw,Gesture recognition,2017,昙花一现,昙花一现,0.718,True,0.0016092,-0.264202,0.264336,0.0
+SjhDRUJGREc5QQ,String (physics),2017,昙花一现,昙花一现,0.6269,True,0.00201561,-0.117156,0.117203,0.0
+SjhGRThHOEdCRw,Profiling (computer programming),2015,昙花一现,衰退型,0.4533,False,0.00175362,-0.845155,0.84542,0.0
+Sjk4REJCRkI,Core (optical fiber),2015,昙花一现,昙花一现,0.4979,True,0.00293047,-0.304319,0.304391,0.0
+SjlFRjg5Qzk3OEI,Unstructured data,2016,昙花一现,昙花一现,0.5224,True,0.00311819,-0.376973,0.377069,0.0
+SkFDREFHOEE5,Sequence labeling,2017,昙花一现,昙花一现,0.7767,True,0.00136411,-0.182472,0.182595,0.0
+SkJCRkVFQkJB,Science education,2014,昙花一现,新兴型,0.4194,False,0.00335516,0.106358,0.0,1.0
+SkM4OERFRkJC,Latent variable,2016,昙花一现,昙花一现,0.6305,True,0.0017013,-0.258306,0.258415,0.0
+SkQ3REI3RUJG,Lyapunov function,2016,昙花一现,昙花一现,0.2706,True,0.00197424,-0.851503,0.851683,0.0
+SjhDN0Y4RUFCQQ,Digital watermarking,2016,昙花一现,昙花一现,0.635,True,0.00158442,-0.40656,0.406732,0.0
+SjlDQ0FEREVG,Cache invalidation,2014,昙花一现,昙花一现,0.5818,True,0.00344709,-0.077996,0.078014,0.0
+SjlFRUY3REVEQkE,Interval (graph theory),2016,昙花一现,昙花一现,0.5172,True,0.00194224,-0.777278,0.777525,0.0
+SjlFRUdHN0VFRkc,CloudSim,2018,昙花一现,新兴型,0.6145,False,0.00166954,0.166765,0.0,1.0
+SkI5Q0Q3QzdC,Top-down parsing,2014,昙花一现,昙花一现,0.601,True,0.00256713,-0.446704,0.446809,0.0
+SkQ4QkZBQjg4,Data parallelism,2017,昙花一现,昙花一现,0.7739,True,0.00141168,-0.386751,0.386947,0.0
+SjhERUNCQkU3RA,SQL/PSM,2017,昙花一现,昙花一现,0.6093,True,0.00148098,-0.182472,0.309944,0.5
+SjlCRUNERzk5,Data quality,2018,昙花一现,昙花一现,0.3858,True,0.00208248,-0.63513,0.635356,0.0
+SkNHOUI4OUJD,Web application security,2018,昙花一现,昙花一现,0.6916,True,0.00139459,-0.027601,0.027617,0.0
+SkZHOTlFOEVC,Electric power system,2018,昙花一现,昙花一现,0.7292,True,0.00122411,-0.31915,0.319332,0.0
+SkdEQUFBRURH,Graph traversal,2018,昙花一现,昙花一现,0.5635,True,0.00161917,-0.513599,0.513808,0.0
+SjhDRzlFN0M4,Cryptographic primitive,2017,昙花一现,昙花一现,0.5857,True,0.00137545,-0.264202,0.264336,0.0
+SjhFREdGOUY5Qw,Lexical analysis,2018,昙花一现,昙花一现,0.5725,True,0.00152289,-0.221967,0.222093,0.0
+SjhHQUM5QkY4RQ,Association rule learning,2017,昙花一现,昙花一现,0.6985,True,0.001693,-0.509351,0.509557,0.0
+SkJFOUNFREI,Extraction (chemistry),2015,昙花一现,昙花一现,0.676,True,0.00312692,-0.536134,0.53626,0.0
+SkJFOUVHOUY,Social network (sociolinguistics),2016,昙花一现,昙花一现,0.4035,True,0.00184401,-0.703069,0.715708,0.5
+SkNCRUE5R0Y5,Modulo,2015,昙花一现,昙花一现,0.5016,True,0.00253536,-0.76795,0.76813,0.0
+SkNDQjhHNzlHRA,Radar,2017,昙花一现,昙花一现,0.7371,True,0.00157612,-0.509351,0.509557,0.0
+SkNFN0JHRw,First-generation programming language,2015,昙花一现,昙花一现,0.5866,True,0.0023389,-0.536134,0.53626,0.0
+Sjg3RUE5RThDQw,Decision support system,2018,昙花一现,昙花一现,0.5403,True,0.00163654,-0.027601,0.027617,0.0
+SjhDN0JHQzc4OA,Concurrent computing,2015,昙花一现,昙花一现,0.5914,True,0.00208252,-0.536093,0.53626,0.0
+SjhFOUFERURERg,Data visualization,2016,昙花一现,昙花一现,0.3609,True,0.00263512,-0.745607,0.745742,0.0
+SjhHQ0NEQUJHNw,Network congestion,2017,昙花一现,昙花一现,0.4479,True,0.00156984,0.47101,0.0,1.0
+Sjk3RjdGRUdHRA,Distributed concurrency control,2015,昙花一现,昙花一现,0.6153,True,0.00354775,-0.443429,0.443513,0.0
+SjlCRkZDQ0JH,Distributed data store,2018,昙花一现,昙花一现,0.4891,True,0.0017961,-0.675658,0.675872,0.0
+SjlFRUU3OUU5OEc,Constant (computer programming),2018,昙花一现,昙花一现,0.3558,True,0.0016182,-0.610698,0.718173,0.5
+SjlFRUdDRjlHNzg,Distributed learning,2018,昙花一现,新兴型,0.4803,False,0.00172862,-0.027597,0.436345,0.5
+SkFHQUZHRkRF,Corporate governance,2016,昙花一现,昙花一现,0.7877,True,0.00186575,-0.258306,0.258415,0.0
+SkM3OEVBQkNERg,Mutation,2015,昙花一现,昙花一现,0.6263,True,0.00181984,-0.536093,0.53626,0.0
+SkZBRkQ3RzdF,Phishing,2016,昙花一现,昙花一现,0.741,True,0.00212842,-0.443671,0.443811,0.0
+Sjg4QThEREZDRg,Cache pollution,2014,昙花一现,昙花一现,0.5818,True,0.00344709,-0.077996,0.078014,0.0
+Sjg4R0dCRjg4Nw,Two-level scheduling,2016,昙花一现,昙花一现,0.7612,True,0.00148928,-0.110052,0.110098,0.0
+Sjg4RUZHREZENw,Acceleration,2017,昙花一现,昙花一现,0.4794,True,0.00187918,-0.386751,0.507103,0.5
+Sjg5RUU5OUc5Rw,Transaction data,2018,昙花一现,新兴型,0.6824,False,0.00142758,0.166765,0.0,1.0
+SjhCQ0RCQkI5RA,Unified Modeling Language,2017,昙花一现,昙花一现,0.406,True,0.00175506,-0.754587,0.754779,0.0
+SjhDR0RHQkZBQQ,Iterative method,2016,昙花一现,新兴型,0.389,False,0.00243558,-0.777278,0.796934,0.5
+Sjk3RTk3OEJEOQ,Bayes' theorem,2017,昙花一现,昙花一现,0.7527,True,0.0014479,-0.509299,0.509557,0.0
+SjlHRkc4QUI3REI,Execution time,2016,昙花一现,昙花一现,0.7891,True,0.00174887,-0.40656,0.406732,0.0
+SkU3OENBOUdF,Gradient boosting,2017,昙花一现,昙花一现,0.4524,True,0.00170749,-0.719539,0.719747,0.0
+Sjg4RkM4RkJFQQ,Agriculture,2016,昙花一现,昙花一现,0.596,True,0.00219464,-0.258306,0.289271,0.5
+SjhCRkM5RDhEQQ,Machine translation software usability,2017,昙花一现,昙花一现,0.718,True,0.0016092,-0.264202,0.264336,0.0
+SjhDN0NDOTg5RA,SIMD,2015,昙花一现,昙花一现,0.7549,True,0.00234519,-0.536093,0.53626,0.0
+SjhDOUVDOUNERQ,Code refactoring,2016,昙花一现,昙花一现,0.6089,True,0.00273864,-0.332468,0.332574,0.0
+SjhDREE5Q0VEQQ,Operational semantics,2016,昙花一现,昙花一现,0.3777,True,0.00297957,-0.732843,0.733477,0.5
+SjhFODlERkZFNw,GRASP,2015,昙花一现,衰退型,0.4533,False,0.00175362,-0.845155,0.84542,0.0
+SjhFQzk3OUFHOQ,Time delay neural network,2016,昙花一现,昙花一现,0.5341,True,0.00235909,-0.258306,0.407726,0.5
+SjhGQUdBODdERA,ID3 algorithm,2013,昙花一现,昙花一现,0.4991,True,0.00394773,-0.449922,0.45,0.0
+SjhHN0JEQTdHRg,Quantum technology,2017,昙花一现,昙花一现,0.8112,True,0.00132788,-0.019102,0.019114,0.0
+SjlFRjdHODdGREU,Multimodality,2018,昙花一现,昙花一现,0.4792,True,0.00126034,-0.432571,0.432776,0.0
+SkRDRzdHNzlD,Monocular,2018,昙花一现,昙花一现,0.5249,True,0.00169982,-0.513599,0.513808,0.0
+SkZCQkQ5QzdE,Digital signal processing,2017,昙花一现,昙花一现,0.5857,True,0.00137545,-0.264202,0.264336,0.0
+Sjg4ODk4R0FGQg,NIST,2017,昙花一现,昙花一现,0.6093,True,0.00148098,-0.182472,0.309944,0.5
+SjhGNzhHRkY4QQ,Information system,2017,昙花一现,衰退型,0.4863,False,0.00069087,-0.835954,0.836519,0.0
+SjlFRUY3QkdDQUc,Bayesian optimization,2015,昙花一现,昙花一现,0.3564,True,0.00201001,-0.76795,0.76813,0.0
+SkFHRkc3R0RB,Personal software process,2017,昙花一现,昙花一现,0.718,True,0.0016092,-0.264202,0.264336,0.0
+SkJDQUI3Q0Q3,Disjoint sets,2016,昙花一现,昙花一现,0.5881,True,0.00151512,-0.703069,0.703366,0.0
+SjhEQzhCOEM4Rg,Biomedical text mining,2018,昙花一现,新兴型,0.5098,False,0.0016842,-0.221967,0.295431,0.5
+SjhGRzhGRjlB,Tourism,2017,昙花一现,昙花一现,0.7222,True,0.00165677,-0.411302,0.411469,0.0
+SjhHOURHRjg5,Satellite,2016,昙花一现,昙花一现,0.3974,True,0.00135067,-0.703069,0.703366,0.0
+SjlFRUQ3QUNERkY,Affect (linguistics),2017,昙花一现,昙花一现,0.545,True,0.00226385,-0.439367,0.439494,0.0
+SjlFRUdCRUZCQ0E,Modularity (biology),2016,昙花一现,昙花一现,0.5536,True,0.0020622,-0.554908,0.555049,0.0
+SjlFRjc4Qzc4OUY,Extreme learning machine,2014,昙花一现,衰退型,0.574,False,0.00204179,-0.815412,0.815603,0.0
+SjlFRjdEOENGQUQ,USable,2017,昙花一现,昙花一现,0.7033,True,0.00168986,-0.141653,0.141725,0.0
+SkJDOUVBQ0VD,Spectrogram,2018,昙花一现,昙花一现,0.4023,True,0.00144127,-0.1895,0.647716,0.5
+SkNBRkdBRjhC,Rule-based machine translation,2016,昙花一现,昙花一现,0.5801,True,0.00281513,-0.732843,0.733029,0.0
+SkZEQUFHRjhH,Transcription factor,2016,昙花一现,昙花一现,0.5881,True,0.00151512,-0.703069,0.703366,0.0
+SkdBR0NGQzg,Stack (abstract data type),2015,昙花一现,昙花一现,0.6263,True,0.00181984,-0.536093,0.53626,0.0
+SjhEQkVDOUM4RQ,Global optimization,2018,昙花一现,昙花一现,0.6424,True,0.00147524,-0.027601,0.027617,0.0
+SjhHR0dFRzlFRg,MESIF protocol,2015,昙花一现,昙花一现,0.5521,True,0.00218075,-0.690624,0.69084,0.0
+SjlFRjdFRDlGODg,Cosine similarity,2017,昙花一现,昙花一现,0.7474,True,0.00165363,-0.019105,0.019114,0.0
+SjlFRjg3OEZHRDk,Container (type theory),2017,昙花一现,昙花一现,0.8112,True,0.00132788,-0.019102,0.019114,0.0
+SjlFRjg3RkdEQTc,Realization (probability),2015,昙花一现,衰退型,0.4046,False,0.0016554,-0.690624,0.69084,0.0
+SkFDQUI4RkY5,Internet Protocol,2016,昙花一现,昙花一现,0.7877,True,0.00186575,-0.258306,0.258415,0.0
+SkJCQ0U5Q0U4,SemEval,2014,昙花一现,昙花一现,0.728,True,0.00327635,-0.446704,0.446809,0.0
+SkJCQjhEQ0RC,Software Engineering Process Group,2016,昙花一现,昙花一现,0.7891,True,0.00174887,-0.40656,0.406732,0.0
+Sjg3OUFDRzg4Rg,Round-robin DNS,2016,昙花一现,昙花一现,0.7368,True,0.00214707,-0.110052,0.110098,0.0
+SjhDRUdFOUZGRQ,Convex optimization,2016,昙花一现,昙花一现,0.6741,True,0.00113865,-0.554814,0.555049,0.0
+SjhGQUdEQkVC,Secure multi-party computation,2015,昙花一现,昙花一现,0.676,True,0.00312692,-0.536134,0.53626,0.0
+SjhGRERBQUNFQw,Maxima and minima,2018,昙花一现,新兴型,0.6392,False,0.00114023,0.093864,0.0,1.0
+SkRBQzg4QTlB,Interleaved memory,2015,昙花一现,衰退型,0.4046,False,0.0016554,-0.690624,0.69084,0.0
+Sjg3REJBNzhFOQ,Image restoration,2018,昙花一现,昙花一现,0.6279,True,0.00092856,-0.675551,0.675872,0.0
+Sjg5RUU4RERCRg,Phenotype,2017,昙花一现,昙花一现,0.5925,True,0.00151721,-0.345843,0.539963,0.5
+SjhCQkNDR0M4OA,Principal (computer security),2014,昙花一现,昙花一现,0.6388,True,0.00282981,-0.26235,0.262411,0.0
+SjhCR0Y4N0FGRg,Emulation,2018,昙花一现,昙花一现,0.6478,True,0.00138864,-0.594558,0.59484,0.0
+SjhCRjk5NzhGRA,Outcome (game theory),2017,昙花一现,昙花一现,0.5857,True,0.00137545,-0.264202,0.264336,0.0
+SjhFOERGREFBRA,Topic model,2017,昙花一现,昙花一现,0.4234,True,0.0008884,-0.672584,0.673038,0.0
+SjhFQUJHQjlH,Matrix multiplication,2016,昙花一现,昙花一现,0.5808,True,0.0018471,-0.554873,0.555049,0.0
+SjlFRUVDOURDODg,Pace,2018,昙花一现,昙花一现,0.6478,True,0.00138864,-0.594558,0.59484,0.0
+SjlFRjdEN0c4Nzg,Resource management (computing),2018,昙花一现,新兴型,0.5764,False,0.00145961,0.781959,0.0,1.0
+SjlHOEI3REVC,Computer cluster,2017,昙花一现,昙花一现,0.5847,True,0.001601,-0.631848,0.654972,0.5
+SkU4ODdCRjlC,Structural equation modeling,2017,昙花一现,新兴型,0.4688,False,0.00152541,0.144269,0.0,1.0
+SkVCQ0VHOENE,Software peer review,2016,昙花一现,昙花一现,0.7824,True,0.00163199,-0.554814,0.555049,0.0
+Sjg3QURHRUVEOQ,Virtual screening,2015,昙花一现,昙花一现,0.4548,True,0.00185185,-0.999687,1.0,0.0
+SjhBQUFERERD,Vector space,2018,昙花一现,昙花一现,0.5908,True,0.00159212,-0.189591,0.189681,0.0
+SjhER0JERkJHOA,Middleware (distributed applications),2015,昙花一现,衰退型,0.4533,False,0.00175362,-0.845155,0.84542,0.0
+SjhFRDdEREFFQg,Fitness function,2018,昙花一现,昙花一现,0.7292,True,0.00122411,-0.31915,0.319332,0.0
+SjhFRThCOUZBRA,Game theory,2018,昙花一现,昙花一现,0.4915,True,0.00191569,-0.209864,0.209939,0.0
+SjlFR0RCRjhE,Constrained clustering,2018,昙花一现,新兴型,0.4102,False,0.00161497,-0.27052,0.577259,0.5
+SjlFRUVEQ0M3OEU,Toolbox,2015,昙花一现,昙花一现,0.361,True,0.00191807,-0.690624,0.69084,0.0
+SjlFRjdCOEQ5RDc,JSON,2017,昙花一现,昙花一现,0.7159,True,0.00161235,-0.6074,0.607646,0.0
+SkM5OEVBQjk5,Opcode,2017,昙花一现,昙花一现,0.5588,True,0.0012866,-0.754396,0.754779,0.0
+SkQ3REc3REdC,Bottom-up parsing,2018,昙花一现,昙花一现,0.5237,True,0.00180204,-0.331368,0.331487,0.0
+SkY5Rjg3RUVG,Manual memory management,2016,昙花一现,昙花一现,0.7294,True,0.0022453,-0.332468,0.332574,0.0
+SkZDRkJFOENE,Verifiable secret sharing,2016,昙花一现,衰退型,0.4261,False,0.00123379,-0.851323,0.851683,0.0
+Sjg3RzlHRUNFRQ,Password,2017,昙花一现,昙花一现,0.6093,True,0.00148098,-0.182472,0.309944,0.5
+Sjg5NzhFQjdCRQ,Euclidean distance,2016,昙花一现,昙花一现,0.5881,True,0.00151512,-0.703069,0.703366,0.0
+Sjg5QjlEQ0Q3,Basis (linear algebra),2018,昙花一现,昙花一现,0.7796,True,0.00105041,-0.27052,0.270713,0.0
+SjhBQkVDRUNERg,Heap (data structure),2017,昙花一现,昙花一现,0.7978,True,0.0012028,-0.509213,0.509557,0.0
+SjhDOEU4RzhBRA,Publishing,2016,昙花一现,昙花一现,0.6293,True,0.00146755,-0.554814,0.555049,0.0
+SjhFR0U4RURBOA,Multilayer perceptron,2018,昙花一现,昙花一现,0.5045,True,0.00131619,-0.391981,0.496737,0.5
+SjlDQTk4N0VC,Pathfinding,2017,昙花一现,昙花一现,0.6595,True,0.00096905,-0.509213,0.509557,0.0
+SjlFRUZBQUJFRkQ,Variation (astronomy),2018,昙花一现,昙花一现,0.8083,True,0.00084371,-0.51332,0.513808,0.0
+SjlFRUc4RzhFREU,Mobile cloud computing,2017,昙花一现,昙花一现,0.6613,True,0.00180988,-0.509351,0.509557,0.0
+SkFBRUQ5Rjg3,Data integrity,2015,昙花一现,昙花一现,0.3564,True,0.00201001,-0.76795,0.76813,0.0
+SkNBOUQ5RzlERw,Corpus linguistics,2018,昙花一现,昙花一现,0.7473,True,0.00071541,-0.1895,0.189681,0.0
+SkRBRkY5OEE4,Strengths and weaknesses,2016,昙花一现,昙花一现,0.7852,True,0.00198262,-0.110052,0.110098,0.0
+SkdGOEZCQURC,Argument (complex analysis),2017,昙花一现,昙花一现,0.6595,True,0.00096905,-0.509213,0.509557,0.0
+Sjg3RkVCQjdHOQ,Multiversion concurrency control,2015,昙花一现,昙花一现,0.7077,True,0.00286425,-0.536134,0.53626,0.0
+SjhCN0JFR0dBRg,Iterated function,2018,昙花一现,昙花一现,0.523,True,0.00129237,-0.27052,0.295431,0.5
+SjhDQkVFQzdCRA,German,2018,昙花一现,新兴型,0.5317,False,0.00158566,0.701171,0.0,1.0
+SjhGREQ5QzdDQQ,Information overload,2017,昙花一现,昙花一现,0.7159,True,0.00161235,-0.6074,0.607646,0.0
+SjhHODdGRUQ3Qw,Online transaction processing,2018,昙花一现,昙花一现,0.623,True,0.00091293,-0.391981,0.39226,0.0
+Sjk4Q0RCODg5,Authentication protocol,2018,昙花一现,新兴型,0.487,False,0.00118466,0.458139,0.0,1.0
+SjlFRUVEREVFRTg,Ransomware,2018,昙花一现,昙花一现,0.4764,True,0.00131393,-0.027601,0.027617,0.0
+SjlFRjdBREZFOEc,Computational thinking,2017,昙花一现,昙花一现,0.4284,True,0.00191227,-0.019102,0.482458,0.5
+SjlFRjdFQkU3OTc,Credit card fraud,2018,昙花一现,新兴型,0.5403,False,0.00126531,0.458139,0.0,1.0
+SkVHRUU5Nzk3,Conditional independence,2018,昙花一现,昙花一现,0.6852,True,0.00130799,-0.594558,0.59484,0.0
+SjhBR0NFOERCRw,Program optimization,2018,昙花一现,昙花一现,0.6386,True,0.00094916,-0.513515,0.513808,0.0
+SjhDQURCREc4Qg,Cellular network,2018,昙花一现,新兴型,0.6365,False,0.00151966,0.215326,0.0,1.0
+SjhEQzc3QzlHQQ,Chip,2017,昙花一现,昙花一现,0.3921,True,0.00097219,-0.876945,0.877389,0.0
+SjhGRjdCQ0c3Rw,Atomicity,2014,昙花一现,衰退型,0.4798,False,0.0023964,-0.815412,0.815603,0.0
+SjhHQjlDRUQ5RQ,Amplifier,2018,昙花一现,昙花一现,0.6015,True,0.00149312,-0.675551,0.675872,0.0
+Sjk3REZGN0VBRg,Automated theorem proving,2017,昙花一现,昙花一现,0.5774,True,0.00108907,-0.876945,0.877389,0.0
+Sjk5REZCRUND,Queueing theory,2017,昙花一现,昙花一现,0.5699,True,0.0014561,-0.141653,0.141725,0.0
+SjlFRjg3QUdGRkU,Factor (programming language),2017,昙花一现,昙花一现,0.6093,True,0.00148098,-0.182472,0.309944,0.5
+SkE3Q0I5RTdF,Commonsense knowledge,2018,昙花一现,昙花一现,0.6916,True,0.00139459,-0.027601,0.027617,0.0
+SkU5QkFCQUY3,State space,2018,昙花一现,昙花一现,0.6827,True,0.00130476,-0.31915,0.319332,0.0
+SkVFREQ3REM5,Computer graphics,2017,昙花一现,昙花一现,0.6429,True,0.00140033,-0.345843,0.447955,0.5
+SkdFQUZDQkZB,Deep belief network,2018,昙花一现,昙花一现,0.6525,True,0.00141841,-0.124784,0.124855,0.0
+Sjg4Nzg5OEE5OQ,Distribution (mathematics),2017,昙花一现,昙花一现,0.5911,True,0.00116972,-0.754396,0.754779,0.0
+Sjg4R0ZHRjdBQQ,Ensemble forecasting,2017,昙花一现,昙花一现,0.614,True,0.00134237,-0.509351,0.509557,0.0
+Sjg5RUJDREY4Rg,Rate-monotonic scheduling,2018,昙花一现,新兴型,0.478,False,0.00145141,0.069582,0.0,1.0
+SjhBRUY3NzhHQg,Interpolation (computer graphics),2017,昙花一现,昙花一现,0.6635,True,0.0010497,-0.345843,0.346076,0.0
+SjhCQ0RCOThHQg,Health informatics,2015,昙花一现,衰退型,0.5448,False,0.00149095,-0.845155,0.84542,0.0
+SjhDREVBOEZBQw,Memory leak,2016,昙花一现,昙花一现,0.7181,True,0.00217599,-0.554873,0.555049,0.0
+Sjk5RUZHQkM3,Singular value decomposition,2016,昙花一现,昙花一现,0.5862,True,0.00173022,-0.666076,0.666287,0.0
+SjlFRUQ4Q0RDQ0Y,MovieLens,2018,昙花一现,新兴型,0.4494,False,0.00156409,0.620049,0.119289,0.5
+SjlHRkJBOUZDQ0Y,Software testing,2016,昙花一现,昙花一现,0.557,True,0.00139824,-0.851323,0.851683,0.0
+SkM4OEZDQ0c3,Bus sniffing,2016,昙花一现,昙花一现,0.5652,True,0.00196397,-0.443671,0.443811,0.0
+SkNDQzlHQUE5Nw,Diabetes mellitus,2018,昙花一现,昙花一现,0.5517,True,0.00157972,-0.124784,0.124855,0.0
+SkNGRUNGRTdG,Premature convergence,2018,昙花一现,昙花一现,0.7215,True,0.00118789,-0.149058,0.149165,0.0
+SkdFRTdBQjg,Geospatial analysis,2016,昙花一现,昙花一现,0.7877,True,0.00186575,-0.258306,0.258415,0.0
+Sjg3Q0Q4OEI3OQ,Spectral clustering,2017,昙花一现,昙花一现,0.5184,True,0.00228559,-0.215204,0.215292,0.0
+Sjg3Q0dFQTg5,Forwarding plane,2016,昙花一现,昙花一现,0.66,True,0.0013031,-0.554814,0.555049,0.0
+Sjg3QjlERUNCQQ,Signal processing,2017,昙花一现,昙花一现,0.3921,True,0.00097219,-0.876945,0.877389,0.0
+Sjg3QkZDN0FG,Hyperparameter optimization,2018,昙花一现,昙花一现,0.6123,True,0.00106184,-0.35141,0.530288,0.5
+Sjg3R0FDR0ZCOA,Inclusion (mineral),2016,昙花一现,昙花一现,0.5881,True,0.00151512,-0.703069,0.703366,0.0
+Sjg4QzdDOERERA,Ranging,2017,昙花一现,昙花一现,0.6756,True,0.00109727,-0.509299,0.509557,0.0
+Sjg5N0FFQUJHRQ,Parallel algorithm,2016,昙花一现,昙花一现,0.363,True,0.00161334,-0.777278,0.777525,0.0
+SjhBQ0VGQkI3OQ,Evaluation of machine translation,2018,昙花一现,昙花一现,0.5619,True,0.00158294,-0.432571,0.432776,0.0
+SjhERUU4QUVHQw,Smart Cache,2014,昙花一现,昙花一现,0.5753,True,0.00318442,-0.26235,0.262411,0.0
+SjhFQ0E3RzlCRw,Pipeline transport,2016,昙花一现,昙花一现,0.6485,True,0.00196089,-0.554814,0.573562,0.5
+SjhFRkRDN0FCRA,Covariance,2017,昙花一现,昙花一现,0.735,True,0.00101348,-0.182472,0.182595,0.0
+SjlGRURFQ0ZE,Parallel metaheuristic,2015,昙花一现,衰退型,0.4533,False,0.00175362,-0.845155,0.84542,0.0
+SkM4REU5ODk3,Cooperative learning,2017,昙花一现,衰退型,0.4231,False,0.00089154,-0.999494,1.0,0.0
+SkNBQjlEOTg4Rg,Medical diagnosis,2017,昙花一现,昙花一现,0.5857,True,0.00137545,-0.264202,0.264336,0.0
+SkdBR0VCRUZE,Ciphertext,2018,昙花一现,新兴型,0.5346,False,0.00099953,0.620049,0.0,1.0
+Sjg5OEU3QjdDRQ,Collision,2017,昙花一现,昙花一现,0.6093,True,0.00148098,-0.182472,0.309944,0.5
+Sjg5QUJBREFHQg,Proof-of-work system,2018,昙花一现,昙花一现,0.4914,True,0.00125711,-0.124784,0.124855,0.0
+SjhBR0RFREU5QQ,Sign (mathematics),2016,昙花一现,昙花一现,0.6183,True,0.00156577,-0.666076,0.666287,0.0
+SjhDRTdEOURC,Quantum state,2017,昙花一现,昙花一现,0.8104,True,0.00124723,-0.182472,0.182595,0.0
+SjhHNzg5RkRH,Response time,2018,昙花一现,昙花一现,0.6012,True,0.00149907,-0.124784,0.124855,0.0
+Sjk3OEdBOTdGQw,Online analytical processing,2014,昙花一现,昙花一现,0.7152,True,0.00363096,-0.446704,0.446809,0.0
+Sjk5N0JFREVE,Clustering coefficient,2018,昙花一现,昙花一现,0.7641,True,0.00116406,-0.027597,0.027617,0.0
+SjlERENERkNH,File system fragmentation,2016,昙花一现,衰退型,0.4261,False,0.00123379,-0.851323,0.851683,0.0
+SjlFRUVBRDhBRDg,Polarity (international relations),2016,昙花一现,昙花一现,0.6992,True,0.00153685,-0.258306,0.258415,0.0
+SjlFRUZBQkZERUE,Production (economics),2017,昙花一现,昙花一现,0.5438,True,0.00096085,-0.999325,1.0,0.0
+SjlFRUZCRkM4OEE,Debugger,2016,昙花一现,昙花一现,0.5862,True,0.00173022,-0.666076,0.666287,0.0
+SkFCR0JFQUNH,Complex network,2016,昙花一现,昙花一现,0.66,True,0.0013031,-0.554814,0.555049,0.0
+SkVBNzc3R0M5,Discretization,2017,昙花一现,昙花一现,0.7918,True,0.00128345,-0.345843,0.346076,0.0
+SkZDQUJDQjg3,Business process,2016,昙花一现,昙花一现,0.6485,True,0.00196089,-0.554814,0.573562,0.5
+Sjg3Q0E5NzlBQg,Name server,2017,昙花一现,昙花一现,0.5927,True,0.0010415,-0.835954,0.836519,0.0
+SjhBN0NHRURGOQ,Transfer-based machine translation,2014,昙花一现,昙花一现,0.6388,True,0.00282981,-0.26235,0.262411,0.0
+SjhBRURBOEFERw,Stochastic programming,2015,昙花一现,昙花一现,0.5928,True,0.00241141,-0.22703,0.227101,0.0
+SjhER0dGRjk5Qw,Traffic classification,2016,昙花一现,昙花一现,0.5564,True,0.00156269,-0.851323,0.851683,0.0
+SjhERzg3RUJC,Test data,2017,昙花一现,昙花一现,0.7173,True,0.00073529,-0.509213,0.509557,0.0
+SjlFRURBRTlCRUI,Simplicity,2017,昙花一现,昙花一现,0.5438,True,0.00096085,-0.999325,1.0,0.0
+SkFFRUZHNzc4,Graphical user interface,2017,昙花一现,昙花一现,0.6965,True,0.00085217,-0.509213,0.509557,0.0
+SkFGQURHRkU5,Security analysis,2017,昙花一现,昙花一现,0.3588,True,0.00121729,-0.803497,0.803823,0.0
+SkQ5OThGRQ,BLEU,2017,昙花一现,昙花一现,0.4938,True,0.00175096,-0.345843,0.654972,0.5
+SkRBODhEOTc5,Taint checking,2017,昙花一现,昙花一现,0.6202,True,0.00100527,-0.672584,0.673038,0.0
+SkRFQURBR0Q4,Information and Communications Technology,2017,昙花一现,昙花一现,0.5438,True,0.00163409,-0.345843,0.605682,0.5
+SkVBQTc4REdE,Formalism (music),2017,昙花一现,昙花一现,0.5911,True,0.00116972,-0.754396,0.754779,0.0
+SkZCOTg4N0VB,Floating point,2017,昙花一现,昙花一现,0.5597,True,0.00120595,-0.876945,0.877389,0.0
+SkdHREVCR0dE,Key exchange,2016,昙花一现,昙花一现,0.4923,True,0.00128136,-0.999577,1.0,0.0
+Sjg4R0U3OEJDOQ,Control reconfiguration,2017,昙花一现,昙花一现,0.808,True,0.00108593,-0.509213,0.509557,0.0
+SjhEQUVEQUc3Qw,Precision medicine,2018,昙花一现,昙花一现,0.6249,True,0.00143307,-0.513515,0.513808,0.0
+Sjk3N0ZBQThHRQ,Compile time,2017,昙花一现,昙花一现,0.7273,True,0.0015317,-0.705448,0.705734,0.0
+SjlFREU3RTdH,Flash file system,2016,昙花一现,昙花一现,0.4276,True,0.00118622,-0.703069,0.703366,0.0
+SjlFRjc5R0dFNzg,Stock market,2018,昙花一现,昙花一现,0.523,True,0.00129237,-0.27052,0.295431,0.5
+SjlFRjdDQzg4REI,Column (typography),2017,昙花一现,昙花一现,0.8104,True,0.00124723,-0.182472,0.182595,0.0
+SkE5RkFBRkJG,Extensibility,2017,昙花一现,昙花一现,0.7739,True,0.00141168,-0.386751,0.386947,0.0
+SkJER0FCN0NH,Outsourcing,2017,昙花一现,昙花一现,0.5758,True,0.00156164,-0.019102,0.171933,0.5
+SkNCQkVBRkJHRg,Distributed generation,2018,昙花一现,昙花一现,0.4682,True,0.00110401,0.458139,0.0,1.0
+SkNDOUY5ODhG,Snapshot (computer storage),2015,昙花一现,衰退型,0.5448,False,0.00149095,-0.845155,0.84542,0.0
+SkQ3OTlHQzc4,Global Positioning System,2018,昙花一现,昙花一现,0.3926,True,0.00094819,-0.67523,0.765144,0.5
+SkRGRUQ5OERF,Cheminformatics,2017,昙花一现,昙花一现,0.6595,True,0.00096905,-0.509213,0.509557,0.0
+SkU3QUZGOUU5,IBM,2016,昙花一现,昙花一现,0.7891,True,0.00174887,-0.40656,0.406732,0.0
+SkdBR0NHN0ZE,Model selection,2018,昙花一现,昙花一现,0.8229,True,0.00081988,-0.35141,0.351745,0.0
+SkdDRzk5QUNG,False positive rate,2016,昙花一现,昙花一现,0.5652,True,0.00196397,-0.443671,0.443811,0.0
+SjhEQUVHRURCOA,Tree structure,2018,昙花一现,昙花一现,0.4792,True,0.00126034,-0.432571,0.432776,0.0
+SjhERkVFQTdBRA,Recursion (computer science),2018,昙花一现,衰退型,0.4806,False,0.00054816,-0.999288,1.0,0.0
+SjhFR0FFOThEQQ,Scene graph,2018,昙花一现,昙花一现,0.4263,True,0.00116083,0.620049,0.0,1.0
+SjlFRUVDN0ZDQUU,Visual reasoning,2017,昙花一现,昙花一现,0.7173,True,0.00122235,-0.141653,0.141725,0.0
+SjlFRjc5OUJEODc,Credibility,2018,昙花一现,昙花一现,0.5802,True,0.00111963,-0.221967,0.222093,0.0
+SkE5OUdDQUM4,Multicast,2017,昙花一现,昙花一现,0.783,True,0.00125037,-0.631848,0.632168,0.0
+Sjg5OUVGQUU5Nw,Interpreter,2018,昙花一现,昙花一现,0.4443,True,0.00086754,-0.67523,0.718173,0.5
+Sjg5QUQ5OTg5,Linear subspace,2018,昙花一现,昙花一现,0.712,True,0.00119434,-0.756545,0.756904,0.0
+SjhCRzhEQUE5Rjg,Cell,2018,昙花一现,昙花一现,0.7019,True,0.00124794,-0.416333,0.41657,0.0
+SjhEQ0ZBRkc3Rg,Calibration,2018,昙花一现,昙花一现,0.7689,True,0.00101741,-0.513442,0.513808,0.0
+SjhEQUJDRkVG,Orientation (vector space),2018,昙花一现,昙花一现,0.5417,True,0.00117549,-0.027591,0.295431,0.5
+SjhEREY3RUZCRg,Versioning file system,2018,昙花一现,昙花一现,0.8189,True,0.00076306,-0.51332,0.513808,0.0
+SjhERzdHQUE4Nw,Personally identifiable information,2016,昙花一现,昙花一现,0.4023,True,0.00172713,-0.851323,0.857854,0.5
+Sjk4RTlHQThC,Unix file types,2018,昙花一现,昙花一现,0.7986,True,0.00087994,-0.634904,0.635356,0.0
+SjlFRURDQThBQ0U,Flash memory,2018,昙花一现,昙花一现,0.6782,True,0.00073923,-0.35141,0.351745,0.0
+SjlFRUU3RDlHN0I,Toolchain,2018,昙花一现,昙花一现,0.7689,True,0.00101741,-0.513442,0.513808,0.0
+SjlGN0VERUFC,Coreference,2018,昙花一现,昙花一现,0.5496,True,0.00108986,-0.675551,0.675872,0.0
+SkE3OEdHQzlCRUU,Health records,2018,昙花一现,昙花一现,0.5548,True,0.00120254,-0.634904,0.698042,0.5
+SkJGODdDOURH,Header,2016,昙花一现,昙花一现,0.6293,True,0.00146755,-0.554814,0.555049,0.0
+SkM5REc5OEQ5QQ,Automotive industry,2017,昙花一现,昙花一现,0.5526,True,0.00145925,-0.509351,0.509557,0.0
+SkNGREdBQkc5,Neuroimaging,2017,昙花一现,昙花一现,0.7666,True,0.00081595,-0.345843,0.346076,0.0
+SkVFN0M5Q0ZG,Constant false alarm rate,2018,昙花一现,昙花一现,0.7355,True,0.00113106,-0.27052,0.270713,0.0
+SkZEODg4OUI5,Coprocessor,2016,昙花一现,昙花一现,0.4276,True,0.00118622,-0.703069,0.703366,0.0
+SkZFODhFQkVE,Cardinality (data modeling),2018,昙花一现,昙花一现,0.6782,True,0.00073923,-0.35141,0.351745,0.0
+SjhBRUM5QkM3RA,Anomaly-based intrusion detection system,2018,昙花一现,昙花一现,0.5093,True,0.00120029,-0.221967,0.222093,0.0
+SjhCNzhCREE5Qg,Predicate (mathematical logic),2017,昙花一现,昙花一现,0.8112,True,0.00132788,-0.019102,0.019114,0.0
+SjhCRDhDOUE5Rw,Data migration,2016,昙花一现,昙花一现,0.5457,True,0.00208085,-0.332468,0.332574,0.0
+SjhDRjlDOEU3Rw,Intrusion,2018,昙花一现,昙花一现,0.8083,True,0.00084371,-0.51332,0.513808,0.0
+SjhFOThFQUFGRA,Ethernet,2016,昙花一现,昙花一现,0.7877,True,0.00186575,-0.258306,0.258415,0.0
+Sjk3OUZBR0FCOQ,Industrial Internet,2018,昙花一现,昙花一现,0.7734,True,0.00101419,-0.027591,0.027617,0.0
+Sjk3RUQ3R0VCQw,Bootstrapping (finance),2018,昙花一现,昙花一现,0.6782,True,0.00073923,-0.35141,0.351745,0.0
+SjlFRUVDQjhBREE,Distributed ledger,2017,昙花一现,昙花一现,0.4738,True,0.00179539,-0.019102,0.408524,0.5
+SkJERThCOEc5,Adaptive simulated annealing,2016,昙花一现,昙花一现,0.6741,True,0.00113865,-0.554814,0.555049,0.0
+SkNCOEU3QkNG,Voxel,2017,昙花一现,昙花一现,0.3998,True,0.00080775,-0.835954,0.836519,0.0
+SkNGQkU4RjdF,Receiver operating characteristic,2018,昙花一现,昙花一现,0.7796,True,0.00105041,-0.27052,0.270713,0.0
+Sjg3N0JEQUM4QQ,Data model (GIS),2016,昙花一现,昙花一现,0.5172,True,0.00194224,-0.777278,0.777525,0.0
+Sjg4QzhFRkdGRg,Laplacian matrix,2018,昙花一现,昙花一现,0.6871,True,0.00128739,-0.721882,0.722176,0.0
+Sjg5QUQ3REJFQQ,Complex event processing,2016,昙花一现,昙花一现,0.6346,True,0.00140133,-0.666076,0.666287,0.0
+SjhDQTlER0dBNw,Decidability,2015,昙花一现,昙花一现,0.5928,True,0.00241141,-0.22703,0.227101,0.0
+SjhGQUJER0VHNw,Crash,2017,昙花一现,昙花一现,0.808,True,0.00108593,-0.509213,0.509557,0.0
+SjhHRkZHN0Y3,Beam search,2018,昙花一现,昙花一现,0.5536,True,0.00108664,-0.416333,0.41657,0.0
+SjlFRUVEODhBOEQ,Streaming data,2016,昙花一现,昙花一现,0.6745,True,0.00175196,-0.332468,0.332574,0.0
+SkJEQ0VEOUJG,DBSCAN,2017,昙花一现,昙花一现,0.724,True,0.00093282,-0.345843,0.346076,0.0
+SkJEQjg5RDg,Face detection,2017,昙花一现,昙花一现,0.7914,True,0.0008966,-0.182472,0.182595,0.0
+SkRENzlCODhG,Computational model,2018,昙花一现,昙花一现,0.7112,True,0.00060176,-0.51332,0.513808,0.0
+Skc4QTdEOEdF,Competition (biology),2017,昙花一现,昙花一现,0.4792,True,0.00065464,-0.672584,0.673038,0.0
+Sjg3OUFEREE3Qw,Nonparametric statistics,2018,昙花一现,昙花一现,0.6723,True,0.00085288,-0.027591,0.027617,0.0
+Sjg5N0ZBRUdENw,TCP tuning,2018,昙花一现,昙花一现,0.7494,True,0.00107747,-0.707881,0.708285,0.0
+Sjg5REdDQjc5QQ,Neural cryptography,2016,昙花一现,昙花一现,0.7824,True,0.00163199,-0.554814,0.555049,0.0
+SjhBOERCR0VG,Hardware acceleration,2018,昙花一现,昙花一现,0.5095,True,0.00104718,0.296229,0.0,1.0
+SjhCOEREODdF,Net (polyhedron),2018,昙花一现,昙花一现,0.7973,True,0.00093676,-0.513442,0.513808,0.0
+SjhDOUVCQ0ZBRw,Fault detection and isolation,2018,昙花一现,昙花一现,0.6479,True,0.00079929,-0.634904,0.635356,0.0
+SjhHQkM4R0c3RA,Student engagement,2018,昙花一现,昙花一现,0.5928,True,0.00109484,-0.027591,0.154518,0.5
+Sjk3N0I4Q0VCOQ,True quantified Boolean formula,2017,昙花一现,昙花一现,0.6719,True,0.00117792,-0.386751,0.386947,0.0
+Sjk3RTlERUdFOA,Emerging technologies,2017,昙花一现,昙花一现,0.6656,True,0.00101662,-0.631848,0.632168,0.0
+SjlFRUNHR0VCRjc,Degree (music),2018,昙花一现,昙花一现,0.6395,True,0.00085611,-0.513442,0.513808,0.0
+SjlFRjg4RDk5OEc,Replicate,2016,昙花一现,昙花一现,0.6237,True,0.00181818,-0.110052,0.110098,0.0
+SkNGRkQ4ODk3,Virtual file system,2018,昙花一现,昙花一现,0.7216,True,0.00115489,-0.391981,0.39226,0.0
+SkQ4Rzg5QzlD,Non-lock concurrency control,2015,昙花一现,昙花一现,0.7611,True,0.00250964,-0.381561,0.381681,0.0
+SkVCREU5OURE,Language acquisition,2017,昙花一现,昙花一现,0.5774,True,0.00108907,-0.876945,0.877389,0.0
+Sjg3OEVGNzhGQg,Dissemination,2018,昙花一现,昙花一现,0.7494,True,0.00107747,-0.707881,0.708285,0.0
+Sjg5OUdGNzhDQg,Feeling,2017,昙花一现,昙花一现,0.5927,True,0.0010415,-0.835954,0.836519,0.0
+SjhEQzc5OEI4Nw,Lossy compression,2018,昙花一现,昙花一现,0.8217,True,0.00093353,-0.027591,0.027617,0.0
+Sjk3QjdBRDhFQg,Stock (firearms),2017,昙花一现,昙花一现,0.8123,True,0.00116658,-0.345843,0.346076,0.0
+SjlCOEFGRkdH,Instance-based learning,2016,昙花一现,昙花一现,0.3974,True,0.00135067,-0.703069,0.703366,0.0
+SjlFRURFRkJBQkY,Microgrid,2017,昙花一现,昙花一现,0.524,True,0.00084397,-0.999325,1.0,0.0
+SjlFRUU4QkQ3N0I,CLARITY,2017,昙花一现,复活型,0.3833,False,0.00098668,-0.999662,1.0,0.0
+SkM3N0ZGOUVCQg,Latent Dirichlet allocation,2017,昙花一现,昙花一现,0.4234,True,0.0008884,-0.672584,0.673038,0.0
+SkRHRUFGQUND,Linear discriminant analysis,2017,昙花一现,昙花一现,0.688,True,0.00089974,-0.631848,0.632168,0.0
+SkY5RThCREJD,Template,2018,昙花一现,昙花一现,0.7986,True,0.00087994,-0.634904,0.635356,0.0
+SkdERUc3OEQ,Principle of maximum entropy,2018,昙花一现,昙花一现,0.4163,True,0.00056876,-0.83714,0.837936,0.0
+SkdGRUVHQzlH,Suurballe's algorithm,2017,昙花一现,昙花一现,0.4618,True,0.00077152,-0.672584,0.673038,0.0
+Sjg5N0ZEQ0NHQg,Application layer DDoS attack,2017,昙花一现,昙花一现,0.604,True,0.00112215,-0.672584,0.673038,0.0
+SjhERUU5R0NHQg,Axiom,2018,昙花一现,昙花一现,0.7796,True,0.00105041,-0.27052,0.270713,0.0
+SjhERUc5RUY4Rw,Shuffling,2016,昙花一现,昙花一现,0.5564,True,0.00156269,-0.851323,0.851683,0.0
+SjhFOUU5OUZEQw,Spatial query,2017,昙花一现,昙花一现,0.5774,True,0.00108907,-0.876945,0.877389,0.0
+SjhFQ0ZHQUNCOA,Round-robin scheduling,2016,昙花一现,昙花一现,0.7517,True,0.00137241,-0.258306,0.258415,0.0
+SjhFRUZFRUJBRw,Statistical relational learning,2018,昙花一现,昙花一现,0.7973,True,0.00093676,-0.513442,0.513808,0.0
+SjhGQ0ZFQkdHRA,Interdependence,2017,昙花一现,衰退型,0.4863,False,0.00069087,-0.835954,0.836519,0.0
+SjhHOENDRkRHRA,Serializability,2015,昙花一现,昙花一现,0.5866,True,0.0023389,-0.536134,0.53626,0.0
+Sjk3QkdGQUQ3Rg,Productivity,2018,昙花一现,昙花一现,0.4725,True,0.00112512,-0.902247,0.902762,0.0
+Sjk5OUNGRjc,Journaling file system,2016,昙花一现,昙花一现,0.66,True,0.0013031,-0.554814,0.555049,0.0
+SjlFRUNGR0Q4ODg,Router,2017,昙花一现,昙花一现,0.4002,True,0.00110041,-0.803497,0.803823,0.0
+SjlFRUVDQzlBRkc,Course (navigation),2018,昙花一现,昙花一现,0.6266,True,0.00103801,-0.1895,0.295431,0.5
+SjlFRUc4Qzg5REM,Copying,2017,昙花一现,昙花一现,0.6202,True,0.00100527,-0.672584,0.673038,0.0
+SjlFRjhBR0Q5Rzc,Data publishing,2016,昙花一现,衰退型,0.5145,False,0.00106935,-0.851323,0.851683,0.0
+SkY5OEI5OURE,Dynamic Bayesian network,2017,昙花一现,昙花一现,0.4234,True,0.0008884,-0.672584,0.673038,0.0
+SkdHRTlERUJE,Chemical space,2017,昙花一现,昙花一现,0.6635,True,0.0010497,-0.345843,0.346076,0.0
+Sjg4OUc3QjdEOA,Hypervisor,2018,昙花一现,昙花一现,0.7112,True,0.00060176,-0.51332,0.513808,0.0
+Sjg5OEZDQjlDOA,Elasticity (physics),2016,昙花一现,昙花一现,0.5101,True,0.00144581,-0.999577,1.0,0.0
+SjhDRTk3OUdDRQ,Image warping,2017,昙花一现,昙花一现,0.5774,True,0.00108907,-0.876945,0.877389,0.0
+SjhGRjdCQ0RDQg,Memory bandwidth,2017,昙花一现,昙花一现,0.724,True,0.00093282,-0.345843,0.346076,0.0
+SjhHN0dDQjhGRQ,Dialog system,2018,昙花一现,昙花一现,0.6731,True,0.00126854,-0.149058,0.149165,0.0
+SjhHRzdERjdBRw,Immersion (mathematics),2018,昙花一现,昙花一现,0.8083,True,0.00084371,-0.51332,0.513808,0.0
+Sjk3ODc5Q0JEQw,User experience design,2018,昙花一现,昙花一现,0.6853,True,0.00071863,-0.634904,0.635356,0.0
+Sjk4N0Y3RkJH,Data point,2017,昙花一现,昙花一现,0.783,True,0.00125037,-0.631848,0.632168,0.0
+SjlFRUQ3QUM3Rzg,Viewpoints,2017,昙花一现,衰退型,0.4231,False,0.00089154,-0.999494,1.0,0.0
+SjlFRUc4QTdDQkM,Brain tumor,2018,昙花一现,昙花一现,0.6121,True,0.00082311,-0.756365,0.756904,0.0
+SjlHRkI4OEY5Rkc,Power consumption,2018,昙花一现,昙花一现,0.8018,True,0.00090054,-0.35141,0.351745,0.0
+SkFCOEJEQkM4,Cascade,2018,昙花一现,新兴型,0.3727,False,0.00102884,-0.67523,0.798695,0.5
+SkJERjhCQ0Y5,Nash equilibrium,2018,昙花一现,新兴型,0.5427,False,0.00105958,0.093864,0.0,1.0
+SkY5OThCQUJH,Software metric,2017,昙花一现,昙花一现,0.5774,True,0.00108907,-0.876945,0.877389,0.0
+Sjg5OEZEREI3,Memory model,2017,昙花一现,衰退型,0.4522,False,0.00073844,-0.876945,0.877389,0.0
+Sjg5OThCOEFHRg,Fixed-priority pre-emptive scheduling,2018,昙花一现,昙花一现,0.5536,True,0.00108664,-0.416333,0.41657,0.0
+SjhDRTlGRERCRg,Kalman filter,2017,昙花一现,昙花一现,0.5864,True,0.00129794,-0.705448,0.705734,0.0
+SjlFRUQ5QUM5REM,Fragment (logic),2017,昙花一现,昙花一现,0.5302,True,0.00146239,-0.754524,0.754779,0.0
+SjlFRUVBQUZFOEU,Vendor,2018,昙花一现,昙花一现,0.6266,True,0.00103801,-0.1895,0.295431,0.5
+SjlFRUdCRkc4RUI,Metadata management,2018,昙花一现,昙花一现,0.4395,True,0.00062558,-0.67523,0.675872,0.0
+SkE3RkFGOUFD,TCP Friendly Rate Control,2018,昙花一现,昙花一现,0.7788,True,0.00096059,-0.634904,0.635356,0.0
+SkE4Qjc5RkNE,Super-recursive algorithm,2016,昙花一现,衰退型,0.5145,False,0.00106935,-0.851323,0.851683,0.0
+SkNBQUdGOUc,Machine vision,2017,昙花一现,昙花一现,0.4618,True,0.00077152,-0.672584,0.673038,0.0
+SkRERkE5Q0E,Obstacle avoidance,2017,昙花一现,衰退型,0.4522,False,0.00073844,-0.876945,0.877389,0.0
+SkVERUY5Q0M5,Just-in-time compilation,2018,昙花一现,昙花一现,0.6748,True,0.00079606,-0.1895,0.189681,0.0
+Sjg3QTdGRjdENw,Error detection and correction,2016,昙花一现,昙花一现,0.6267,True,0.00179953,-0.443671,0.443811,0.0
+Sjg3R0U3OEJERA,Scala,2015,昙花一现,昙花一现,0.6263,True,0.00181984,-0.536093,0.53626,0.0
+Sjg4ODc4OUdBQQ,Rough set,2018,昙花一现,昙花一现,0.5931,True,0.00108567,-0.51332,0.698042,0.5
+Sjg4OEZFQUU4QQ,Job scheduler,2018,昙花一现,昙花一现,0.5288,True,0.00114669,-0.594558,0.59484,0.0
+SjhBODlFQ0VBRg,Security bug,2018,昙花一现,昙花一现,0.6782,True,0.00073923,-0.35141,0.351745,0.0
+SjhBOUZERjhENw,MQTT,2017,昙花一现,昙花一现,0.808,True,0.00108593,-0.509213,0.509557,0.0
+SjhBQ0VHREZERA,Reservoir computing,2017,昙花一现,昙花一现,0.4618,True,0.00077152,-0.672584,0.673038,0.0
+SjhBQTlBRUNHRw,Code smell,2016,昙花一现,昙花一现,0.7824,True,0.00163199,-0.554814,0.555049,0.0
+SjhCR0U5RkJEOQ,Minimax,2017,昙花一现,昙花一现,0.4234,True,0.0008884,-0.672584,0.673038,0.0
+SjhEREU3Qjg4QQ,Image registration,2018,昙花一现,昙花一现,0.6748,True,0.00079606,-0.1895,0.189681,0.0
+Sjk3OEFFQjlCQw,Digital subscriber line,2018,昙花一现,昙花一现,0.8083,True,0.00084371,-0.51332,0.513808,0.0
+SjlFRUdBQUE4RkU,Quality of experience,2017,昙花一现,昙花一现,0.7978,True,0.0012028,-0.509213,0.509557,0.0
+SjlFRjc3N0ZBOUU,Laptop,2018,昙花一现,昙花一现,0.7689,True,0.00101741,-0.513442,0.513808,0.0
+SjlFRjg5Qjg4QkM,Cyberspace,2018,昙花一现,昙花一现,0.6782,True,0.00073923,-0.35141,0.351745,0.0
+SkE5RzdHQ0ZF,Molecule,2017,昙花一现,昙花一现,0.724,True,0.00093282,-0.345843,0.346076,0.0
+SkFHRzlFREc3,Logarithm,2018,昙花一现,衰退型,0.5233,False,0.00051193,-0.99905,1.0,0.0
+SkZGRUdERzhH,Backbone network,2018,昙花一现,昙花一现,0.4395,True,0.00062558,-0.67523,0.675872,0.0
+SjhBRkdDRjc4RQ,Data type,2018,昙花一现,昙花一现,0.6186,True,0.00078689,-0.67523,0.675872,0.0
+SjhEOTdBNzlCQw,TCP global synchronization,2018,昙花一现,昙花一现,0.7788,True,0.00096059,-0.634904,0.635356,0.0
+SjhFRDhGODhFOQ,Nondeterministic algorithm,2017,昙花一现,昙花一现,0.688,True,0.00089974,-0.631848,0.632168,0.0
+SjhHQ0c4N0VHOA,Medical record,2017,昙花一现,昙花一现,0.6595,True,0.00096905,-0.509213,0.509557,0.0
+Sjk3QUVEQUVGRQ,Null (SQL),2018,昙花一现,昙花一现,0.8229,True,0.00081988,-0.35141,0.351745,0.0
+SjlFRUQ5QTdDRkE,Spoken language,2017,昙花一现,昙花一现,0.4618,True,0.00077152,-0.672584,0.673038,0.0
+SjlFRUdHOERGRTc,Gaze,2018,昙花一现,昙花一现,0.7373,True,0.00065858,-0.35141,0.351745,0.0
+SjlFRjc3RUJCQ0c,Heart disease,2018,昙花一现,昙花一现,0.6186,True,0.00078689,-0.67523,0.675872,0.0
+SjlHRkNERkJGN0U,Text generation,2018,昙花一现,昙花一现,0.4395,True,0.00062558,-0.67523,0.675872,0.0
+SkFBQ0REREM5,Theme (computing),2017,昙花一现,昙花一现,0.524,True,0.00084397,-0.999325,1.0,0.0
+SkFFNzhHQUc,Concurrent object-oriented programming,2018,昙花一现,昙花一现,0.3827,True,0.00080251,-0.902247,0.902762,0.0
+SkI4QkNGQUJC,Publication,2018,昙花一现,昙花一现,0.5613,True,0.00067324,-0.99905,1.0,0.0
+SkI4REY4Q0dD,Vectorization (mathematics),2017,昙花一现,昙花一现,0.8104,True,0.00124723,-0.182472,0.182595,0.0
+SkdCQzk3OEZB,Advanced Encryption Standard,2018,昙花一现,昙花一现,0.8189,True,0.00076306,-0.51332,0.513808,0.0
+Sjg4Q0M5RUQ5Nw,Nonlinear programming,2017,昙花一现,昙花一现,0.7173,True,0.00073529,-0.509213,0.509557,0.0
+SjhBREY4NzlBNw,Decentralization,2018,昙花一现,昙花一现,0.735,True,0.00069481,-0.513442,0.513808,0.0
+SjhFOThHQ0dCQg,Ubiquitous computing,2018,昙花一现,昙花一现,0.4787,True,0.00054493,-0.67523,0.675872,0.0
+SjhGQkFDREdCOQ,Best practice,2018,昙花一现,昙花一现,0.6121,True,0.00082311,-0.756365,0.756904,0.0
+SjhHRzhEQUNDQg,Univariate,2018,昙花一现,昙花一现,0.4503,True,0.00081071,-0.83714,0.859086,0.5
+Sjk3RUM3Q0NDRQ,Business process modeling,2017,昙花一现,衰退型,0.4863,False,0.00069087,-0.835954,0.836519,0.0
+SjlFRUZFN0VFREQ,Phone,2017,昙花一现,衰退型,0.4863,False,0.00069087,-0.835954,0.836519,0.0
+SjlHR0FHQ0NCOTk,Science and engineering,2017,昙花一现,昙花一现,0.6656,True,0.00101662,-0.631848,0.632168,0.0
+SkE5OUE3OThE,Uncertainty quantification,2017,昙花一现,昙花一现,0.4792,True,0.00065464,-0.672584,0.673038,0.0
+SkI5QzlDQzlF,Formative assessment,2017,昙花一现,昙花一现,0.3998,True,0.00080775,-0.835954,0.836519,0.0
+SkNFQUY4OThC,Regression diagnostic,2013,昙花一现,昙花一现,0.371,True,0.0047127,-0.724906,0.725,0.0
+SkVFQUc3RkZC,Application-specific integrated circuit,2018,昙花一现,昙花一现,0.8189,True,0.00076306,-0.51332,0.513808,0.0
+Skc4QTc5RTdG,Ledger,2018,昙花一现,昙花一现,0.4492,True,0.00121817,-0.837538,0.837936,0.0
+SkdCOUZCQ0ZD,Random oracle,2018,昙花一现,昙花一现,0.6902,True,0.00083228,-0.391981,0.39226,0.0
+Sjg5OUVFN0FDRA,Identifiability,2016,昙花一现,衰退型,0.5568,False,0.00111692,-0.999577,1.0,0.0
+SjhEQjg5RDg5OA,Quantitative structure–activity relationship,2018,昙花一现,昙花一现,0.7373,True,0.00065858,-0.35141,0.351745,0.0
+SjhFOEdGOENFOQ,Software analytics,2018,昙花一现,昙花一现,0.6944,True,0.00077546,-0.513442,0.513808,0.0
+SjhGQUZGRzk5Qw,Educational robotics,2018,昙花一现,昙花一现,0.6359,True,0.00070624,-0.67523,0.675872,0.0
+SjhHQUVERzhFRg,Device file,2017,昙花一现,昙花一现,0.6595,True,0.00096905,-0.509213,0.509557,0.0
+Sjk3Qzk3QUFHRA,Bilinear interpolation,2017,昙花一现,昙花一现,0.6595,True,0.00096905,-0.509213,0.509557,0.0
+SjlEQTlCRERC,Message queue,2017,昙花一现,昙花一现,0.604,True,0.00112215,-0.672584,0.673038,0.0
+SjlFRUVGOURHOUY,Fingerprint (computing),2017,昙花一现,昙花一现,0.6202,True,0.00100527,-0.672584,0.673038,0.0
+SjlFRUY4Nzc4REM,Memory hierarchy,2018,昙花一现,昙花一现,0.4395,True,0.00062558,-0.67523,0.675872,0.0
+SjlFRUZBRDhHOEE,Program transformation,2018,昙花一现,昙花一现,0.8189,True,0.00076306,-0.51332,0.513808,0.0
+SjlFRUZDRkFDQ0Y,Code reuse,2018,昙花一现,昙花一现,0.6078,True,0.00064941,-0.83714,0.837936,0.0
+SjlFRUdBN0ZDOTk,Digitization,2017,昙花一现,昙花一现,0.7173,True,0.00073529,-0.509213,0.509557,0.0
+SkI5RUY4Q0U5,Digital image,2017,昙花一现,昙花一现,0.4792,True,0.00065464,-0.672584,0.673038,0.0
+SkNCQkFBQ0dDQg,Web intelligence,2018,昙花一现,昙花一现,0.4163,True,0.00056876,-0.83714,0.837936,0.0
+SkNEQTg3RTc5,Semi-structured model,2018,昙花一现,昙花一现,0.7427,True,0.00080846,-0.27052,0.270713,0.0
+SkZBQkVHRzlB,Universal Networking Language,2018,昙花一现,昙花一现,0.7473,True,0.00071541,-0.1895,0.189681,0.0
+Sjg3OEE4RUZHNw,Software maintenance,2017,昙花一现,昙花一现,0.4002,True,0.00110041,-0.803497,0.803823,0.0
+Sjg5QjlHREc4OQ,NAND gate,2018,昙花一现,昙花一现,0.6749,True,0.00068241,-0.51332,0.513808,0.0
+Sjg5RkRCQkdEOQ,Visual programming language,2017,昙花一现,昙花一现,0.4618,True,0.00077152,-0.672584,0.673038,0.0
+SjhBR0FDOThCQQ,Linear algebra,2018,昙花一现,昙花一现,0.6749,True,0.00068241,-0.51332,0.513808,0.0
+SjhDR0U4RjlGNw,Gas meter prover,2017,昙花一现,衰退型,0.4522,False,0.00073844,-0.876945,0.877389,0.0
+SjhDRkJGQzdCNw,Any-angle path planning,2018,昙花一现,昙花一现,0.4787,True,0.00054493,-0.67523,0.675872,0.0
+SjhEQTk3Rjg5,Idle,2016,昙花一现,昙花一现,0.5629,True,0.00194532,-0.643876,0.644039,0.0
+Sjk3RURCRkRHQg,Denotational semantics,2016,昙花一现,昙花一现,0.4896,True,0.00154404,-0.999683,1.0,0.0
+SjlFRUVFRkdFN0E,Skin cancer,2017,昙花一现,昙花一现,0.6595,True,0.00096905,-0.509213,0.509557,0.0
+SkFBN0dHOEU4,Harmony search,2016,昙花一现,衰退型,0.5145,False,0.00106935,-0.851323,0.851683,0.0
+SkI3OUE4RUdG,Composition (language),2018,昙花一现,昙花一现,0.8083,True,0.00084371,-0.51332,0.513808,0.0
+SkI3QzdERzhH,Sequence learning,2018,昙花一现,昙花一现,0.4266,True,0.00060498,-0.877826,0.878452,0.0
+SkRCRzdBN0M4,Drug development,2018,昙花一现,昙花一现,0.6748,True,0.00079606,-0.1895,0.189681,0.0
+SkI4RDdGOTc4,Embedding,2014,新兴型,爆发后衰退,0.8029,False,0.01534319,0.452088,0.084967,0.5
+SkREQTk5R0JF,Transformer,2017,新兴型,爆发后衰退,0.9842,False,0.0062624,5.0,0.0,1.0
+SjhEQ0Y3OEFHRw,Voltage,2018,新兴型,爆发后衰退,0.978,False,0.01103964,4.201052,0.0,1.0
+SkFFRUFEOEQ3,Adversarial system,2016,新兴型,爆发后衰退,0.9014,False,0.01463898,1.966062,0.0,1.0
+SkFHRkc3QURB,Generative grammar,2014,新兴型,新兴型,0.445,True,0.00582429,0.843774,0.0,1.0
+Sjg4RkM3Q0RFQg,Encoder,2014,新兴型,新兴型,0.4687,True,0.00671031,0.106371,0.0,1.0
+SjhBRTlHQUVENw,Language model,2013,新兴型,昙花一现,0.4991,False,0.00394773,-0.449922,0.45,0.0
+SjlFRUdERkVFNzc,Blockchain,2016,新兴型,爆发后衰退,0.8012,False,0.01126001,1.558221,0.0,1.0
+SjlFRUQ4QzhDOUc,Object detection,2013,新兴型,爆发后衰退,0.4685,False,0.0078545,0.83319,0.0,1.0
+SjlHRkU5Q0NDREU,Knowledge graph,2014,新兴型,新兴型,0.4789,True,0.00556162,0.65942,0.0,1.0
+Sjg3QTlFRkJHRw,Similarity (geometry),2013,新兴型,爆发后衰退,0.3798,False,0.00655023,0.649888,0.0,1.0
+SjhDQUQ3QkU4OQ,Relationship extraction,2013,新兴型,昙花一现,0.3792,False,0.00565631,-0.174977,0.175,0.0
+Sjk3QjdBN0JCRg,Distillation,2017,新兴型,爆发后衰退,0.5884,False,0.004483,1.745772,0.0,1.0
+SjlFRjg3QkNCQzc,Backdoor,2017,新兴型,新兴型,0.6368,True,0.00216557,0.225992,0.0,1.0
+SjlFRUZBQkJGRjk,Shot (pellet),2015,新兴型,昙花一现,0.4101,False,0.0023794,0.236565,0.0,1.0
+SjlHRzlDOUM3RTg,Federated learning,2016,新兴型,新兴型,0.5984,True,0.00205193,0.186457,0.0,1.0
+SjhERUdERDdCQw,Generative model,2014,新兴型,昙花一现,0.5435,False,0.00330464,-0.44673,0.446809,0.0
+SjlFRUdHN0E5Rjg,Modalities,2014,新兴型,昙花一现,0.728,False,0.00327635,-0.446704,0.446809,0.0
+SjlFRjdHRzk3Nzc,Generator (circuit theory),2017,新兴型,爆发后衰退,0.632,False,0.00670653,1.591879,0.0,1.0
+SjhHQ0Y3RUdDQg,Information extraction,2013,新兴型,衰退型,0.3398,False,0.00423787,-0.724906,0.725,0.0
+SjlFRjg3REVBRUY,Interpretability,2015,新兴型,昙花一现,0.5387,False,0.00319943,-0.22703,0.373952,0.5
+SkdCRzhDOURH,Detector,2015,新兴型,昙花一现,0.7542,False,0.00283853,-0.072498,0.072521,0.0
+SkVDOUdCQ0VE,Contextual image classification,2014,新兴型,昙花一现,0.4275,False,0.00558081,-0.538944,0.539007,0.0
+Sjg3OEVBRjlCQQ,Autoencoder,2016,新兴型,新兴型,0.5872,True,0.00791714,0.235941,0.0,1.0
+Sjk5NzhHREM5,Overfitting,2014,新兴型,衰退型,0.4253,False,0.00230446,-0.631058,0.631206,0.0
+SjhBRjlBREVFOQ,Edge device,2016,新兴型,新兴型,0.5552,True,0.00438928,-0.258361,0.289271,0.5
+SkJDQUJFQTlH,Convolution (computer science),2016,新兴型,爆发后衰退,0.746,False,0.00563983,1.817254,0.156009,0.5
+SkU4OEFHR0FH,Modal,2017,新兴型,新兴型,0.5584,True,0.00316141,1.206381,0.0,1.0
+SjhFN0ZDRkNDRg,Automatic summarization,2013,新兴型,昙花一现,0.377,False,0.00620168,-0.266621,0.502128,0.5
+SjlGRkNDQUE5,Quantization (signal processing),2017,新兴型,爆发后衰退,0.8025,False,0.00612748,2.039918,0.108678,0.5
+SjhFRTk4OUVEQw,Workflow,2014,新兴型,昙花一现,0.4538,False,0.00572326,-0.336123,0.33617,0.0
+SjhDQUU3ODdBRA,Trustworthiness,2018,新兴型,爆发后衰退,0.6387,False,0.00363412,1.916239,0.0,1.0
+SjhHRkNBOEM5OQ,Sample (material),2014,新兴型,昙花一现,0.5203,False,0.00409266,-0.031909,0.031915,0.0
+SjlFRjc5OURDQkM,Modality (human–computer interaction),2015,新兴型,新兴型,0.4965,True,0.00264208,0.236565,0.0,1.0
+SjlGNzdEREJG,Multi-task learning,2016,新兴型,新兴型,0.6125,True,0.00506162,0.601671,0.0,1.0
+SkNGOERE,Fuzzy logic,2015,新兴型,爆发后衰退,0.3865,False,0.0061299,-0.27123,0.271266,0.0
+SjlHRkZFRUFHOUQ,Generative adversarial network,2016,新兴型,爆发后衰退,0.5312,False,0.00453628,1.668999,0.0,1.0
+SjlFRUQ4QUNDOEM,Regularization (linguistics),2014,新兴型,昙花一现,0.7375,False,0.00353903,-0.26235,0.262411,0.0
+SkJEREZEREVC,Boosting (machine learning),2017,新兴型,新兴型,0.5039,True,0.00425677,-0.264282,0.264336,0.0
+SjlFRUdGN0FEQzg,Discriminator,2017,新兴型,爆发后衰退,0.6173,False,0.00575197,1.696862,0.0,1.0
+SkZBRERDREJE,Feature vector,2014,新兴型,昙花一现,0.55,False,0.00398557,-0.446704,0.555556,0.5
+SjlFRUZDRTlGQUQ,Space (punctuation),2015,新兴型,新兴型,0.6098,True,0.00643308,0.159324,0.0,1.0
+SkZEQjlHR0c,Hyperparameter,2015,新兴型,昙花一现,0.6695,False,0.00214874,-0.22703,0.227101,0.0
+SjhCRkI4RTk3Rg,Authentication (law),2014,新兴型,新兴型,0.5047,True,0.00503627,0.290712,0.0,1.0
+SjlFRUU5ODhDQkU,Training (meteorology),2016,新兴型,昙花一现,0.3934,False,0.00375733,-0.554932,0.555049,0.0
+SkZHRDg4QkND,Mechanism (biology),2015,新兴型,昙花一现,0.5514,False,0.00390865,-0.53616,0.53626,0.0
+SkRERUJEQ0U4,ENCODE,2016,新兴型,新兴型,0.5283,True,0.00301278,0.779474,0.0,1.0
+SkdCOEVHOUY,Image processing,2015,新兴型,爆发后衰退,0.4985,False,0.0037932,1.318285,0.0,1.0
+SjlFRUQ4QkNHRTg,Labeled data,2017,新兴型,新兴型,0.6811,True,0.00392159,0.552882,0.0,1.0
+SjhGOUNHNzlHOQ,Network security,2015,新兴型,昙花一现,0.4897,False,0.00433577,-0.443429,0.443513,0.0
+SjlFRjdGOEFFR0c,Zero (linguistics),2016,新兴型,新兴型,0.518,True,0.0040212,1.224237,0.0,1.0
+SkdBQzhGRkM4,Metadata,2014,新兴型,昙花一现,0.594,False,0.00472308,-0.44673,0.446809,0.0
+SjlFRUdHQzdDRkc,Smart contract,2016,新兴型,新兴型,0.4619,True,0.00294656,0.334747,0.0,1.0
+SkRFOEZERzg5,Data modeling,2015,新兴型,新兴型,0.4637,True,0.00385093,0.159311,0.0,1.0
+SjlFRjc5QUFERzc,Transparency (behavior),2016,新兴型,新兴型,0.56,True,0.00261767,0.334747,0.0,1.0
+SkJGOEJDOThH,Security token,2016,新兴型,昙花一现,0.7263,False,0.00205911,-0.666076,0.666287,0.0
+SjlCQ0c3QThC,Wireless sensor network,2016,新兴型,昙花一现,0.3655,False,0.0039466,-0.300737,0.300791,0.0
+SjhBOEdFR0RGOA,Point cloud,2017,新兴型,爆发后衰退,0.5004,False,0.0040073,1.451625,0.0,1.0
+SjlFRUU5REVEQ0I,Test (biology),2014,新兴型,昙花一现,0.7375,False,0.00353903,-0.26235,0.262411,0.0
+SkJDR0I5Rjc3,Ensemble learning,2014,新兴型,昙花一现,0.4826,False,0.00310562,-0.815412,0.815603,0.0
+SjhDRURDRUJFRw,Closed captioning,2017,新兴型,新兴型,0.6615,True,0.00388536,0.634595,0.0,1.0
+Sjg5Q0I4ODlFNw,Encoding (memory),2015,新兴型,昙花一现,0.7542,False,0.00283853,-0.072498,0.072521,0.0
+SjhCREZCR0E3Qw,Ground truth,2017,新兴型,新兴型,0.4988,True,0.00454315,-0.019111,0.019114,0.0
+Sjk3RURGQ0VCRw,Domain knowledge,2017,新兴型,新兴型,0.6925,True,0.00320078,0.471137,0.0,1.0
+SkVGQ0JGQUFG,Data compression,2016,新兴型,新兴型,0.5303,True,0.00362608,0.668354,0.0,1.0
+Sjg3REE3OEFCOQ,Entropy (arrow of time),2016,新兴型,昙花一现,0.6089,False,0.00273864,-0.332468,0.332574,0.0
+SjhDOTg5QkJFOQ,Redundancy (engineering),2016,新兴型,新兴型,0.4835,True,0.00238082,0.186457,0.0,1.0
+Sjk3QjlCOEI3Qw,Transformation (genetics),2015,新兴型,新兴型,0.4276,True,0.00316742,0.236565,0.0,1.0
+SjhGQkZHRkFGRg,Pairwise comparison,2015,新兴型,新兴型,0.5124,True,0.00280652,0.391096,0.0,1.0
+SkI4N0RDN0FB,Adversary,2015,新兴型,爆发后衰退,0.4352,False,0.00441678,1.163753,0.0,1.0
+SkdCR0REODhC,Black box,2017,新兴型,新兴型,0.5604,True,0.00331766,0.471137,0.059015,0.5
+SjhCN0VFR0RGOQ,Sampling (signal processing),2017,新兴型,爆发后衰退,0.5715,False,0.00342825,2.104716,0.0,1.0
+SjhEQUM3QkE3Nw,Causal structure,2016,新兴型,昙花一现,0.741,False,0.00212842,-0.443671,0.443811,0.0
+SjlFRUU5Nzc5R0c,Conversation,2014,新兴型,衰退型,0.574,False,0.00204179,-0.815412,0.815603,0.0
+SjhEQTlHQjdFQw,Noise reduction,2018,新兴型,新兴型,0.7011,True,0.00318598,0.458411,0.0,1.0
+SjlDRjg3RERC,Ontology,2017,新兴型,新兴型,0.5345,True,0.00355141,0.471137,0.203782,0.5
+SkFGOURGQkU,FLOPS,2017,新兴型,新兴型,0.5911,True,0.00294214,0.389456,0.0,1.0
+SjhHQUI4Qzc3Rg,Network architecture,2016,新兴型,新兴型,0.6658,True,0.00337059,0.112342,0.0,1.0
+SjlFRjdHRjdGQ0Y,Dual (grammatical number),2014,新兴型,衰退型,0.3338,False,0.00265907,-0.631058,0.631206,0.0
+SkY4RERHRURG,Precision and recall,2015,新兴型,昙花一现,0.7055,False,0.00310121,-0.072498,0.072521,0.0
+SjlFRjdFOEdEOEU,Salient,2014,新兴型,衰退型,0.3338,False,0.00265907,-0.631058,0.631206,0.0
+SkVDQ0RCN0ZC,Graph embedding,2016,新兴型,新兴型,0.4964,True,0.00261458,0.482965,0.0,1.0
+Sjg5OEQ3RkFDQQ,Cancer,2017,新兴型,新兴型,0.6222,True,0.00280258,0.838735,0.0,1.0
+SkU4Qkc4QTk,Forgetting,2018,新兴型,新兴型,0.5852,True,0.00234775,0.361131,0.178003,0.5
+SkE4RDc4R0NH,Medical imaging,2017,新兴型,新兴型,0.4556,True,0.00309019,-0.229238,0.229304,0.0
+SjhBOUdEQkVFRw,Raw data,2016,新兴型,新兴型,0.5845,True,0.0030417,0.112342,0.0,1.0
+SjlFRUZFRTc4QUc,Solver,2016,新兴型,昙花一现,0.3803,False,0.00285243,-0.258306,0.60515,0.5
+SjhGR0dDN0Q4RQ,Property (philosophy),2016,新兴型,昙花一现,0.6113,False,0.00271999,-0.554908,0.555049,0.0
+SkNGREI5OUFB,Taxonomy (biology),2016,新兴型,新兴型,0.5921,True,0.0032248,0.63122,0.0,1.0
+SjhER0c3QThERQ,Test set,2015,新兴型,昙花一现,0.5705,False,0.00303499,-0.381561,0.499161,0.5
+SkNBQkdBOUJDQg,Peer-to-peer,2015,新兴型,昙花一现,0.7009,False,0.00172162,-0.381561,0.381681,0.0
+SjhHOEdBQ0E4Rg,China,2016,新兴型,昙花一现,0.6995,False,0.00165373,-0.110052,0.110098,0.0
+SkJDOUFDN0RH,Table (database),2016,新兴型,新兴型,0.5845,True,0.0030417,0.112342,0.0,1.0
+SjlFRjdDOTk5QTc,Ambiguity,2017,新兴型,新兴型,0.5194,True,0.0026775,0.47109,0.079926,0.5
+SjhERTdEQThGQg,Vulnerability assessment,2017,新兴型,新兴型,0.5365,True,0.00209311,0.47109,0.0,1.0
+SjhGNzc4RERBQw,Compression (physics),2016,新兴型,新兴型,0.5785,True,0.00327545,0.334747,0.0,1.0
+SjlFRURDNzlHRkE,Contrast (vision),2017,新兴型,新兴型,0.4661,True,0.00181999,1.451233,0.0,1.0
+SjlHRkQ3RkVCN0I,Online learning,2015,新兴型,昙花一现,0.5044,False,0.00336388,-0.072498,0.248742,0.5
+SjhFRUVFQjdBQw,Granularity,2017,新兴型,新兴型,0.6003,True,0.00304262,-0.100821,0.240939,0.5
+SkRHQUNFRkND,Diffusion,2018,新兴型,昙花一现,0.6723,False,0.00085288,-0.027591,0.027617,0.0
+Sjk3Q0U4ODlHQg,Rendering (computer graphics),2017,新兴型,新兴型,0.6163,True,0.00240752,0.593638,0.0,1.0
+SjhDQkI5NzlCRQ,Stored procedure,2017,新兴型,新兴型,0.5109,True,0.00251934,-0.215204,0.386617,0.5
+SjlFOENGOTk5,Generalizability theory,2018,新兴型,新兴型,0.6992,True,0.00208197,0.458313,0.0,1.0
+SjlFRURCQ0dHR0c,Fidelity,2018,新兴型,昙花一现,0.4487,False,0.0018579,-0.270584,0.270713,0.0
+SjhDRkFBRjlFQQ,Homomorphic encryption,2016,新兴型,昙花一现,0.6532,False,0.0026435,-0.110063,0.110098,0.0
+SjhDRzdFRkFBRw,Hyperspectral imaging,2017,新兴型,昙花一现,0.6833,False,0.00172923,-0.6074,0.607646,0.0
+SkVFR0RFRDhF,Active learning (machine learning),2016,新兴型,昙花一现,0.5341,False,0.00235909,-0.258306,0.407726,0.5
+SjlHR0ZBRzdD,Security service,2015,新兴型,昙花一现,0.7576,False,0.00267409,-0.22703,0.227101,0.0
+SjhCOEdBQkJEQg,Local optimum,2018,新兴型,新兴型,0.7054,True,0.00223507,0.041822,0.0,1.0
+SkNGREJEOUJH,Abstract syntax tree,2017,新兴型,新兴型,0.5649,True,0.00192047,0.47101,0.0,1.0
+SkVEOEJGOQ,Transmission (telecommunications),2017,新兴型,昙花一现,0.6772,False,0.00182122,-0.509385,0.509557,0.0
+Sjg3N0REN0NFRg,Recall,2016,新兴型,昙花一现,0.6089,False,0.00273864,-0.332468,0.332574,0.0
+SjlFRjdERDdERkY,Multimodal learning,2017,新兴型,新兴型,0.4302,True,0.00224116,-0.411302,0.482458,0.5
+SjlHRzlFQUJCN0Q,One shot,2018,新兴型,新兴型,0.7546,True,0.0026475,0.250105,0.0,1.0
+SjlFRUdCQUdGRUM,Natural language understanding,2018,新兴型,爆发后衰退,0.525,False,0.00199486,2.077239,0.0,1.0
+Sjg5RDlHRkM5RA,Reduced instruction set computing,2015,新兴型,昙花一现,0.7266,False,0.00293676,-0.22703,0.227101,0.0
+SjhHN0JFN0JFRg,Invariant (physics),2015,新兴型,昙花一现,0.361,False,0.00191807,-0.690624,0.69084,0.0
+SjhDR0ZFRUc4Nw,Autoregressive model,2017,新兴型,昙花一现,0.8112,False,0.00132788,-0.019102,0.019114,0.0
+SjhEREVFQjk,Image retrieval,2016,新兴型,昙花一现,0.6992,False,0.00153685,-0.258306,0.258415,0.0
+SjlENzk5OERD,Grammar,2017,新兴型,昙花一现,0.6952,False,0.00177051,-0.019105,0.019114,0.0
+SjhDQkM3Qjc4RQ,Identifier,2016,新兴型,新兴型,0.4579,True,0.00282968,0.223544,0.0,1.0
+SkNDQ0dEQzdB,Data definition language,2017,新兴型,新兴型,0.4265,True,0.00203734,0.47101,0.112786,0.5
+SjlFRUU3QzlCRzc,Chaotic,2017,新兴型,昙花一现,0.4998,False,0.00184296,-0.264202,0.309944,0.5
+SkNBR0I5RUVD,Code coverage,2017,新兴型,新兴型,0.5066,True,0.00233507,0.838735,0.0,1.0
+SjhBR0dCQ0I5Qg,Mean squared error,2017,新兴型,昙花一现,0.4685,False,0.00248626,-0.427672,0.427817,0.0
+SkRDRkZDOUQ5,Scale-space segmentation,2017,新兴型,新兴型,0.6404,True,0.00161741,0.103444,0.0,1.0
+SjhBR0M3OUNBOQ,Computational intelligence,2017,新兴型,昙花一现,0.5098,False,0.00171474,-0.182472,0.507103,0.5
+SjhGRkJCOEZFOA,Softmax function,2017,新兴型,新兴型,0.5828,True,0.00256882,0.838735,0.0,1.0
+SjhGRkNFQUVHNw,Renewable energy,2017,新兴型,新兴型,0.4688,True,0.00152541,0.144269,0.0,1.0
+SjlFRjdFREU5OEU,Generality,2016,新兴型,新兴型,0.5984,True,0.00205193,0.186457,0.0,1.0
+SkM5OUY3Q0E4Rw,Electroencephalography,2017,新兴型,昙花一现,0.5746,False,0.00213248,-0.117156,0.117203,0.0
+SjhDRThFNzc3OA,Applications of artificial intelligence,2018,新兴型,新兴型,0.6709,True,0.00275198,0.180677,0.001861,0.5
+SjlFRjg5Qkc3RkI,Preference,2017,新兴型,新兴型,0.4291,True,0.00165049,0.634381,0.0,1.0
+SkI3ODlGOTlG,Ant colony optimization algorithms,2016,新兴型,昙花一现,0.6293,False,0.00146755,-0.554814,0.555049,0.0
+SkJERUdEODk,Aggregate (composite),2018,新兴型,新兴型,0.6702,True,0.00179462,0.458248,0.0,1.0
+Sjg4N0FBOURBQw,Genetic programming,2017,新兴型,新兴型,0.6368,True,0.00216557,0.225992,0.0,1.0
+SjhCQzdHRUNEQQ,Payment,2017,新兴型,昙花一现,0.6395,False,0.00188739,-0.019105,0.019114,0.0
+SkFFRTdCREI,Smoothing,2016,新兴型,昙花一现,0.7852,False,0.00198262,-0.110052,0.110098,0.0
+SkNDNzk3RzlG,Image quality,2018,新兴型,新兴型,0.567,True,0.00134596,0.458139,0.0,1.0
+Sjg5R0dFOUM4,Anomaly (physics),2018,新兴型,新兴型,0.6259,True,0.00190007,0.134383,0.0,1.0
+SjhEOEE3ODlBOA,Knowledge representation and reasoning,2016,新兴型,昙花一现,0.5275,False,0.0020995,0.038203,0.0,1.0
+SjhBRjlERkY5OQ,Resolution (logic),2017,新兴型,昙花一现,0.4794,False,0.00187918,-0.386751,0.507103,0.5
+SkQ3RzdGRERG,Perceptron,2017,新兴型,新兴型,0.6368,True,0.00216557,0.225992,0.0,1.0
+Sjg4OUE4QURBQg,Complement (music),2016,新兴型,新兴型,0.4643,True,0.00226395,0.038203,0.0,1.0
+SkI4OUc4N0RF,Photovoltaic system,2016,新兴型,新兴型,0.5984,True,0.00205193,0.186457,0.0,1.0
+SjhCOEFDQUJCNw,Fuse (electrical),2017,新兴型,新兴型,0.6189,True,0.00161426,0.797751,0.0,1.0
+SjhDRkM5Qzc4QQ,Fusion,2018,新兴型,新兴型,0.5067,True,0.00154943,1.267689,0.0,1.0
+SkZHQzdDQUZD,User interface,2017,新兴型,昙花一现,0.525,False,0.00224936,-0.117156,0.117203,0.0
+SjhCN0FBODc5OA,Logit,2017,新兴型,昙花一现,0.7666,False,0.00081595,-0.345843,0.346076,0.0
+SjlFRURBQTc4Rjg,Maximization,2018,新兴型,新兴型,0.6325,True,0.00163331,0.458248,0.0,1.0
+SjlFRUc5QThBQUQ,Sketch,2017,新兴型,昙花一现,0.718,False,0.0016092,-0.264202,0.264336,0.0
+SkNBN0JFN0JDRg,Breast cancer,2018,新兴型,新兴型,0.4533,True,0.00214525,-0.166461,0.166529,0.0
+SjhDN0NHQkdDRA,Wearable computer,2017,新兴型,新兴型,0.4321,True,0.00173114,0.797751,0.0,1.0
+SjhFRUVER0I4OQ,Prior probability,2017,新兴型,昙花一现,0.4284,False,0.00191227,-0.019102,0.482458,0.5
+Sjk5RzlFN0dD,Stateful firewall,2016,新兴型,昙花一现,0.635,False,0.00158442,-0.40656,0.406732,0.0
+SkQ4OUU5RkNH,Transferability,2017,新兴型,昙花一现,0.7666,False,0.00081595,-0.345843,0.346076,0.0
+SjhCRENHRzlBQg,Centroid,2016,新兴型,昙花一现,0.7644,False,0.00191332,-0.40656,0.406732,0.0
+SjlFRUZCN0FGRUM,Adversarial machine learning,2017,新兴型,新兴型,0.481,True,0.00206003,0.078942,0.0,1.0
+SjlFRUZFQUZEQzg,Novelty,2018,新兴型,新兴型,0.4489,True,0.0016718,-0.149058,0.506802,0.5
+SkI3QTdDOEE4,Obfuscation,2018,新兴型,昙花一现,0.4251,False,0.00191472,-0.189591,0.189681,0.0
+SjhHQ0U3QkJERQ,Facial expression,2018,新兴型,昙花一现,0.4263,False,0.00116083,0.620049,0.0,1.0
+SjlFRjdCOUY5OEc,Cover (algebra),2017,新兴型,昙花一现,0.6544,False,0.00180673,-0.141653,0.141725,0.0
+Sjg5ODc4RUVBOA,Information technology,2017,新兴型,昙花一现,0.761,False,0.00144476,-0.019102,0.019114,0.0
+SjhFQzhDQkdEQg,Task analysis,2016,新兴型,昙花一现,0.5686,False,0.00167956,-0.703069,0.703366,0.0
+SjlFRUZBQ0NBOTg,Identity (music),2017,新兴型,新兴型,0.6189,True,0.00161426,0.797751,0.0,1.0
+Sjk3OUJFQjdDRA,Video tracking,2017,新兴型,新兴型,0.6237,True,0.00153361,0.634381,0.0,1.0
+SkNCRThHQzdCRw,Terminology,2018,新兴型,昙花一现,0.4132,False,0.00197477,-0.374744,0.374896,0.0
+SjhBRkRFQTdERw,Tracing,2017,新兴型,昙花一现,0.7033,False,0.00168986,-0.141653,0.141725,0.0
+Sjg5OEdDRThHRg,KPI-driven code analysis,2017,新兴型,昙花一现,0.4711,False,0.00183982,0.30764,0.079926,0.5
+SjhBRThFREVCRw,Psychological resilience,2018,新兴型,昙花一现,0.5342,False,0.00125937,-0.513442,0.597389,0.5
+SkE3OEVDR0U5Rzk,Privacy protection,2017,新兴型,昙花一现,0.7739,False,0.00141168,-0.386751,0.386947,0.0
+Sjk5OEJHRTlF,Voltage graph,2018,新兴型,昙花一现,0.5299,False,0.00172959,-0.108597,0.108649,0.0
+SjhDQUU4Q0JDRQ,Augmented reality,2018,新兴型,新兴型,0.6444,True,0.00196509,0.822632,0.0,1.0
+SjlHRkVGQUJERTk,Action recognition,2018,新兴型,新兴型,0.5878,True,0.00173456,1.105779,0.0,1.0
+SjhEN0c5N0dDRg,Synthetic data,2018,新兴型,昙花一现,0.715,False,0.00128094,-0.221967,0.222093,0.0
+Sjk3RERDRkI3Qg,Electricity,2017,新兴型,昙花一现,0.7527,False,0.0014479,-0.509299,0.509557,0.0
+SjlDREdCQkVH,Segmentation-based object categorization,2017,新兴型,昙花一现,0.5699,False,0.0014561,-0.141653,0.141725,0.0
+SjlFRUc3QjhCQ0I,Chatbot,2017,新兴型,昙花一现,0.5221,False,0.00167851,-0.019102,0.309944,0.5
+SjhDQ0RBQ0JCRw,Acoustic model,2017,新兴型,昙花一现,0.4908,False,0.00148918,0.30764,0.0,1.0
+SkZGRDg3QUNC,Teaching method,2017,新兴型,昙花一现,0.604,False,0.00112215,-0.672584,0.673038,0.0
+SkdFOUNERjhF,Spurious relationship,2018,新兴型,昙花一现,0.57,False,0.00154672,-0.31915,0.319332,0.0
+Sjg3RkU4QUFENw,Supply chain,2017,新兴型,新兴型,0.5831,True,0.00129166,0.144269,0.0,1.0
+SkNHQzhHR0I5,Drone,2016,新兴型,昙花一现,0.66,False,0.0013031,-0.554814,0.555049,0.0
+SjhGRjdGOURCNw,Complementation,2017,新兴型,昙花一现,0.5637,False,0.00168166,-0.509299,0.539963,0.5
+Sjg5OTg5QThCOA,Random variable,2018,新兴型,昙花一现,0.7895,False,0.00099359,-0.391981,0.39226,0.0
+SjhHR0M5OEJHQw,Audit,2018,新兴型,昙花一现,0.6723,False,0.00085288,-0.027591,0.027617,0.0
+Sjg5QkRGOEdDQQ,Decomposition,2017,新兴型,昙花一现,0.6479,False,0.00133923,-0.141653,0.141725,0.0
+Sjk3RUFHN0c4Qw,Divergence (linguistics),2017,新兴型,昙花一现,0.6595,False,0.00096905,-0.509213,0.509557,0.0
+SjlHRkFBQ0M4OEI,Credit card,2018,新兴型,新兴型,0.6556,True,0.00160032,0.215326,0.0,1.0
+SjlFRURDN0NDOUE,Plan (archaeology),2017,新兴型,新兴型,0.4688,True,0.00152541,0.144269,0.0,1.0
+SjlFRUdFQ0VBRzg,Image translation,2017,新兴型,昙花一现,0.8104,False,0.00124723,-0.182472,0.182595,0.0
+SjlFRjg4Qjc3RkQ,Confusion,2017,新兴型,昙花一现,0.8007,False,0.00097725,-0.019102,0.019114,0.0
+SkFBR0NCR0VC,Sensor fusion,2017,新兴型,昙花一现,0.724,False,0.00093282,-0.345843,0.346076,0.0
+SkM4QUdHREVB,Lidar,2018,新兴型,昙花一现,0.5508,False,0.00099036,0.134319,0.0,1.0
+SjhDOThBR0ZGQQ,Mutual information,2018,新兴型,新兴型,0.4917,True,0.00088588,0.296229,0.0,1.0
+SjlFRUVEOEU3ODc,Mainstream,2017,新兴型,昙花一现,0.5911,False,0.00116972,-0.754396,0.754779,0.0
+Sjg4QUdDQjlGRg,Timestamp,2017,新兴型,昙花一现,0.4234,False,0.0008884,-0.672584,0.673038,0.0
+SjhFRjdERUdHQg,Constrained Shortest Path First,2017,新兴型,昙花一现,0.808,False,0.00108593,-0.509213,0.509557,0.0
+SjhGN0FDREVDOQ,Adjacency matrix,2018,新兴型,新兴型,0.6269,True,0.00108018,0.620049,0.0,1.0
+SjlFRUdGOEY5OTg,Bytecode,2017,新兴型,昙花一现,0.6093,False,0.00148098,-0.182472,0.309944,0.5
+SkM5NzdCR0RCQQ,Voting,2018,新兴型,新兴型,0.6365,True,0.00151966,0.215326,0.0,1.0
+Sjg3RkY3ODg3OA,Steganography,2017,新兴型,昙花一现,0.6607,False,0.00113035,-0.182472,0.182595,0.0
+Sjg4QkI3RkdBRg,Abstract syntax,2017,新兴型,昙花一现,0.6196,False,0.00121415,-0.509299,0.509557,0.0
+SjhBQzlDRTc5QQ,Domain-specific language,2018,新兴型,昙花一现,0.7066,False,0.00121494,-0.610698,0.611047,0.0
+SjlHRkc3RkVEQkc,Image synthesis,2018,新兴型,新兴型,0.5926,True,0.00149584,0.336787,0.0,1.0
+SjhEQjhDQ0NHOA,Satisfiability modulo theories,2018,新兴型,昙花一现,0.489,False,0.00127997,-0.1895,0.559645,0.5
+SkNGRkJHRzdF,Quantum gate,2018,新兴型,新兴型,0.6197,True,0.00102336,0.458139,0.0,1.0
+SjhHRzdBQUdGRw,Narrative,2018,新兴型,昙花一现,0.7694,False,0.00105364,-0.610698,0.611047,0.0
+Sjg4RUdFRjdBQg,Extractor,2018,新兴型,新兴型,0.4758,True,0.00112783,0.296229,0.0,1.0
+SjhFOUVFRENHRg,Vulnerability management,2018,新兴型,昙花一现,0.5771,False,0.00111866,-0.1895,0.412859,0.5
+SjlFRUZFQ0FGQkQ,Link (geometry),2018,新兴型,昙花一现,0.6723,False,0.00085288,-0.027591,0.027617,0.0
+SjhEQTg4QzdH,Dependency graph,2018,新兴型,昙花一现,0.6968,False,0.00121171,-0.27052,0.270713,0.0
+SjlFRjdDR0M3QTc,Multiplication (music),2018,新兴型,昙花一现,0.8018,False,0.00090054,-0.35141,0.351745,0.0
+SkNDRUdCQ0VBQQ,Data transmission,2017,新兴型,昙花一现,0.6965,False,0.00085217,-0.509213,0.509557,0.0
+SjhDQUZFREc4RQ,Traceability,2018,新兴型,昙花一现,0.4346,False,0.00120577,-0.902247,0.902762,0.0
+SjlFRUdDRkM3Rzc,Resilience (materials science),2017,新兴型,昙花一现,0.5911,False,0.00092462,-0.835954,0.836519,0.0
+SjhDOEc5RUFERw,Neuromorphic engineering,2018,新兴型,新兴型,0.4758,True,0.00112783,0.296229,0.0,1.0
+SjhDRkFBREdERA,Flow shop scheduling,2018,新兴型,昙花一现,0.7895,False,0.00099359,-0.391981,0.39226,0.0
+SjlFQjhDNzdG,Psychological intervention,2017,新兴型,昙花一现,0.469,False,0.00113855,0.30764,0.0,1.0
+SkVCQjlEQ0Y3,Memory map,2018,新兴型,昙花一现,0.5931,False,0.00108567,-0.51332,0.698042,0.5
+Sjg5OEY5OUM5Qg,Computer security model,2018,新兴型,昙花一现,0.7473,False,0.00071541,-0.1895,0.189681,0.0
+SjhCQUI3R0I5RQ,Magnetic resonance imaging,2018,新兴型,昙花一现,0.6851,False,0.00127177,-0.513515,0.513808,0.0
+SjhERUdGOEQ4Rw,Cross entropy,2018,新兴型,昙花一现,0.666,False,0.00136159,-0.221967,0.222093,0.0
+SkQ4QTlEQ0VB,Gaussian process,2018,新兴型,昙花一现,0.4641,False,0.00122088,0.093864,0.0,1.0
+SkdEOUM3RThD,Estimation,2017,新兴型,昙花一现,0.604,False,0.00112215,-0.672584,0.673038,0.0
+SjhDOEdGR0Q4Qg,Mel-frequency cepstrum,2018,新兴型,昙花一现,0.5751,False,0.00115166,0.134319,0.013604,0.5
+SjhFQTc4RjhFNw,Microcontroller,2018,新兴型,昙花一现,0.8211,False,0.00087671,-0.1895,0.189681,0.0
+SjhFR0VERkJFRg,Cyber-physical system,2018,新兴型,昙花一现,0.8018,False,0.00090054,-0.35141,0.351745,0.0
+SjlDRUdFOTc3,Compression ratio,2018,新兴型,新兴型,0.4542,True,0.00082906,0.134319,0.0,1.0
+SjlFRUZHQ0Q3QTc,Cold start (automotive),2018,新兴型,昙花一现,0.4686,False,0.00107101,0.134319,0.0,1.0
+SkJFRUdEQkM3,Intelligent transportation system,2018,新兴型,昙花一现,0.7216,False,0.00115489,-0.391981,0.39226,0.0
+SkU4QkU5QURG,Text mining,2018,新兴型,昙花一现,0.5928,False,0.00109484,-0.027591,0.154518,0.5
+SjhBQUZHOUVGRA,Speaker recognition,2018,新兴型,昙花一现,0.7869,False,0.00095736,-0.1895,0.189681,0.0
+SjlFRjg4OTlHRUM,Semantic feature,2018,新兴型,昙花一现,0.7529,False,0.00107424,-0.391981,0.39226,0.0
+Sjg3N0Q3RzdHQw,Embodied cognition,2018,新兴型,昙花一现,0.7689,False,0.00101741,-0.513442,0.513808,0.0
+Sjg4RTlFQkRE,Inpainting,2018,新兴型,昙花一现,0.6748,False,0.00079606,-0.1895,0.189681,0.0
+SjhHQTk5OENDQg,Commonsense reasoning,2018,新兴型,昙花一现,0.4682,False,0.00110401,0.458139,0.0,1.0
+SkFDRkRHNzhE,Software architecture,2018,新兴型,昙花一现,0.8189,False,0.00076306,-0.51332,0.513808,0.0
+SjlFRUQ4Rjk3RUE,Speech enhancement,2018,新兴型,昙花一现,0.7689,False,0.00101741,-0.513442,0.513808,0.0
+SjlFRUc3QTdDRUM,Verilog,2018,新兴型,昙花一现,0.7112,False,0.00060176,-0.51332,0.513808,0.0
+SkJGREVFQjlC,Mode (computer interface),2018,新兴型,昙花一现,0.6748,False,0.00079606,-0.1895,0.189681,0.0
+SjhHN0VHQUNHRQ,Application layer,2018,新兴型,昙花一现,0.7869,False,0.00095736,-0.1895,0.189681,0.0
+SjlFRUU5RkQ5QkE,Grading (engineering),2018,新兴型,昙花一现,0.4686,False,0.00107101,0.134319,0.0,1.0
+SkVCN0M3RkZF,Rotation (mathematics),2018,新兴型,昙花一现,0.4127,False,0.00068564,-0.877826,0.878452,0.0
+Sjg5REFGRkNBNw,Imitation,2018,新兴型,昙花一现,0.4163,False,0.00056876,-0.83714,0.837936,0.0
+SkVFOUVFQkNG,Temporal database,2018,新兴型,昙花一现,0.3827,False,0.00080251,-0.902247,0.902762,0.0
+SkRFQkRBRTlD,Natural language programming,2018,新兴型,昙花一现,0.7112,False,0.00060176,-0.51332,0.513808,0.0
+SjlFRUY3OUE5RUU,Premise,2018,新兴型,昙花一现,0.6749,False,0.00068241,-0.51332,0.513808,0.0
+SkdCRkFDN0dB,Data compression ratio,2018,新兴型,昙花一现,0.802,False,0.00063475,-0.1895,0.189681,0.0
+Sjk3OEVBREdEQg,Application-specific instruction-set processor,2018,新兴型,衰退型,0.4714,False,0.00048811,-0.83714,0.837936,0.0
+SkVCOEdERkc5,Thematic analysis,2018,新兴型,昙花一现,0.6078,False,0.00064941,-0.83714,0.837936,0.0

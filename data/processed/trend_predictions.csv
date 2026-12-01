@@ -1,0 +1,21 @@
+﻿rank,concept_id,name,score,actual_future_growth,in_top_k
+1,SjhBQThEOTdBRw,Code generation,0.888974,0.49836621,True
+2,SjhFR0M4RjhBRw,Coding (social sciences),0.883634,-1.0,False
+3,SjhGQ0NDN0RF,Joint (building),0.813517,0.98867699,True
+4,SjhGN0U3RENERw,Cryptocurrency,0.811384,-1.0,False
+5,SjhERjdEQ0Y4Rw,Debugging,0.784054,0.14800168,False
+6,Sjk3RURGQ0VCRw,Domain knowledge,0.753686,0.34767978,False
+7,SjhDRURDRUJFRw,Closed captioning,0.733844,0.46300539,True
+8,SjhHN0M3OTlEQw,MNIST database,0.710862,-1.0,False
+9,SjlFRUdDR0dHRTk,NoSQL,0.696044,-0.06779664,False
+10,SkU4Rzc4QUc4,Upload,0.692036,-1.0,False
+11,Sjk4Q0RHREc3,Collaborative filtering,0.688222,-0.03966922,False
+12,SjhHQkdER0I3Qw,Virtual reality,0.685869,-1.0,False
+13,SkVCOUdEQkZG,End-to-end principle,0.659611,-1.0,False
+14,SjhFOThHOEJGQQ,Provisioning,0.641044,-1.0,False
+15,SjhCRTdBRThBOQ,Minimum bounding box,0.634537,-1.0,False
+16,SjhGQTc3QTdFRw,Personalization,0.619336,-1.0,False
+17,SkVDQ0RCN0ZC,Graph embedding,0.614733,-1.0,False
+18,SkM4QUdGQ0FCRA,Virtualization,0.610965,-1.0,False
+19,Sjg3RjdBRTlBQQ,Wireless network,0.603674,-1.0,False
+20,SjlFRUQ3RDhDRjk,Mobile edge computing,0.598725,-1.0,False

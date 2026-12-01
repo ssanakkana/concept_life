@@ -3,5 +3,6 @@
 requests>=2.31
 numpy>=1.26
 pandas>=2.0
-streamlit>=1.30
+networkx>=3.4.2
+streamlit>=1.67
 altair>=5.0

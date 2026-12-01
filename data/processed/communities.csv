@@ -1,0 +1,501 @@
+﻿concept_id,name,community,total_count,degree,betweenness
+SjhDQThGN0ZHQw,Pattern recognition (psychology),1,5195,310,0.020402
+SkM3REJCRjdG,Artificial neural network,1,4129,390,0.045251
+SjhFRTlEQjlERg,Set (abstract data type),2,3421,434,0.070453
+Sjg3RkNGQTk4Rw,Deep learning,1,3136,351,0.028239
+SjhBOUM5QzhCQQ,Graph,3,3102,352,0.037838
+SjlFRUVHN0JCODc,Software,2,2576,299,0.029834
+Sjg4Q0dEOERGOQ,Image (mathematics),1,2513,292,0.015981
+SjhGQ0VHRkFGQw,Benchmark (surveying),4,2246,371,0.037725
+SkdGN0JDOEZE,Process (computing),2,2198,410,0.05798
+SkVHR0VCRkVD,Cloud computing,0,1998,225,0.011961
+SkY4QURBRTdG,Convolutional neural network,1,1901,270,0.011779
+SkJGN0JCQ0VG,Scalability,0,1881,337,0.042323
+SjlFRURCNzg4RUY,Feature (linguistics),1,1855,287,0.014099
+SjlFRURFRDc4Nzk,Code (set theory),2,1832,300,0.019852
+SjlFRUdBQkFCRUI,Context (archaeology),2,1753,338,0.032348
+SkVDREZCRUFD,Big data,0,1537,214,0.01209
+Sjg4N0ZFQ0Q3Qg,The Internet,0,1529,227,0.017762
+SjlFRUQ5OEI4RkY,Inference,1,1523,280,0.013906
+Sjg3QkE4RURGQg,Gene,3,1427,273,0.01325
+SkVBQ0NDQ0FC,Cluster analysis,5,1367,241,0.011236
+SkJDQUVCQ0ZF,Computation,0,1313,263,0.019649
+SkI4RDdGOTc4,Embedding,3,1248,205,0.005123
+SjlFRURBQ0dBRDk,Representation (politics),1,1228,237,0.00883
+SkZHRDc3R0E3,Segmentation,1,1133,170,0.003178
+Sjg5QURDRUdHRA,Architecture,0,1130,213,0.008537
+SkREQTk5R0JF,Transformer,1,998,148,0.001952
+SkdDRDlBQkRC,Classifier (UML),1,991,197,0.004874
+SkRBQkVHOUFH,Robustness (evolution),3,990,244,0.010576
+SkdCRDlDRUNG,Politics,1,934,187,0.00403
+Sjg5OURFOEJH,Support vector machine,5,931,163,0.004364
+SjhEQ0Y3OEFHRw,Voltage,1,931,142,0.001807
+SkFFRUFEOEQ3,Adversarial system,1,912,175,0.002736
+SjhEQ0RHRERHRA,Exploit,3,905,260,0.013274
+SjhDQTdGQUU4RQ,Leverage (statistics),1,864,223,0.007689
+SjlFRUU5ODlBRDg,Class (philosophy),1,864,203,0.008299
+SkJBODlEOURB,Source code,2,863,145,0.002724
+SkdFQ0I4RkND,Reinforcement learning,0,842,196,0.007816
+SkFHRkc3QURB,Generative grammar,1,820,159,0.002307
+SjlFRjg5QUY3R0U,Object (grammar),1,795,152,0.00238
+SjhBRTlHQUVENw,Language model,2,775,151,0.00223
+SjhER0NHN0dCRQ,Compiler,2,762,122,0.003581
+Sjk3REU5RzhFRg,Scheduling (production processes),0,749,124,0.00313
+Sjg4RkM3Q0RFQg,Encoder,1,739,148,0.001693
+SjhFRkJGR0ZHQg,Cryptography,0,714,95,0.002681
+SjlDQUJBQUY3,Relation (database),3,707,137,0.001642
+SjlFRUdERkVFNzc,Blockchain,0,696,107,0.00197
+SjhCRkVBN0I5OA,Encryption,0,695,97,0.001937
+SkdBR0dEQUY3,Server,0,693,119,0.002328
+SkNDRUJFOEJHRg,Recommender system,3,685,122,0.001584
+SjhFRThCRkE4Qg,Generalization,1,654,169,0.002773
+SkNHQjdCOEY3,Feature learning,1,653,128,0.001194
+SkZCODhCRUU3,Quantum,0,651,81,0.001938
+SjhEOUE3RUQ5RQ,Enhanced Data Rates for GSM Evolution,0,641,129,0.002197
+SkM4N0ZFN0JHRw,SQL,6,631,77,0.000853
+SjhHQ0E5QkVHRQ,Natural language,2,628,128,0.002065
+SjlFRjdBRkNBNzk,Protocol (science),0,621,118,0.003694
+SjhGQkFBRTlHRw,Semantics (computer science),2,616,158,0.004825
+SjhDN0ZHR0I4RA,Transfer of learning,1,615,138,0.00153
+SkJCOUc4R0ZC,Question answering,2,612,118,0.001541
+SkNDQ0dCQkFGQg,Wireless,0,612,109,0.00121
+SjhBRDhHRUJEQw,Variety (cybernetics),2,609,155,0.002846
+SkNCOEREQkc4RQ,Malware,5,604,88,0.000846
+Skc3QzdHOUVB,Robot,4,597,105,0.00216
+SkY5RkVEOEQ5,Latency (audio),0,596,129,0.003359
+SjlHRkU5Q0NDREU,Knowledge graph,3,595,88,0.000535
+SjhEQTlDRjlCNw,Power (physics),0,592,157,0.003076
+SjhGRERCQkc3Nw,Parsing,2,592,126,0.001919
+SkM5RDk5Qkc3,Feature extraction,1,591,121,0.001174
+SjlFRUQ4QzhDOUc,Object detection,1,582,114,0.000831
+SkY4RkQ3QkFH,Internet of Things,0,582,108,0.001475
+SjlFRUVBN0FCN0I,Convergence (economics),4,576,124,0.002773
+SkREQjc5Q0c5,Sentiment analysis,3,576,104,0.001102
+SkdDRThBQkE4,Vulnerability (computing),2,575,111,0.001891
+Sjk3QTc3Qzk4Qw,Machine translation,3,566,93,0.000674
+SjlFRUdHRDc3Q0c,Overhead (engineering),0,563,150,0.003598
+Sjg3Rjc4N0dFQw,Pruning,1,558,118,0.001329
+SkVDR0JHOEE3,Database transaction,0,554,103,0.001558
+SkQ5RDg4QUJC,Node (physics),0,550,137,0.002953
+SjlFRUdDQTdFQ0U,Quality (philosophy),2,549,139,0.002666
+SkdFR0E4OEE4,Discriminative model,1,533,122,0.000934
+Sjk3QkVGRUJCNw,Alternative medicine,0,528,105,0.002199
+SjhCN0FEQkE3,Function (biology),4,518,144,0.003796
+SkM5RzhFQUM3Rg,Software development,2,514,68,0.000661
+SjhERjdEQ0Y4Rw,Debugging,2,513,97,0.001479
+SjlFRUZFQ0M3RUE,Scale (ratio),1,513,134,0.001832
+SjlFRUVDQTc4RDc,Sentence,3,509,105,0.00066
+SjhERzlDRjdFQg,Random forest,5,507,88,0.000869
+SjhFRDk4RUJGOQ,Metric (unit),1,507,145,0.001915
+SkZCQzlDRUFE,Decision tree,5,501,85,0.00078
+SkY4RzhFOEdF,Selection (genetic algorithm),4,499,127,0.001638
+SjlFRjg5OENBOEE,SPARK (programming language),0,496,105,0.001558
+Sjg3QTlFRkJHRw,Similarity (geometry),1,489,125,0.001345
+SjhDQzdHOUY3Rg,Computational linguistics,3,487,44,0.000173
+Sjg4QThFQkdCRQ,Tree (set theory),5,486,116,0.001757
+SjlFRURCQURHQ0E,Consistency (knowledge bases),1,485,150,0.004238
+SjhGRURHODhGQw,Grid,0,482,103,0.001693
+SkNEQ0M3Rzc,Relational database,6,477,67,0.000691
+SjlBOEE3OUc5,Differential privacy,0,464,80,0.000638
+Sjg3Q0FBR0FEQg,Software deployment,0,463,116,0.001749
+SjhDRkFFR0VDNw,Network packet,0,459,96,0.001036
+SkNDQkFHRkZB,Correctness,2,459,108,0.00249
+SkVFRDhGOUY3,Scheme (mathematics),0,456,128,0.002404
+SjlFRUc4QUNFRTg,Named-entity recognition,3,452,94,0.0007
+SkVHOENGQjlF,Analytics,0,452,78,0.000628
+SjlFRUZCQ0RHOUE,Edge computing,0,451,71,0.00042
+SkJGODdBQkFE,State (computer science),0,448,136,0.003029
+SjlFRjdDRkRGRjk,Simple (philosophy),2,444,133,0.003388
+Sjg4ODdEQ0ZGQw,Fuzz testing,2,443,79,0.00082
+Sjg4REZBQjlDQQ,Identification (biology),1,439,123,0.001553
+SjlHRkJGQjk5QkU,Deep neural networks,1,439,100,0.000746
+SkJBQzk4ODdE,Pipeline (software),2,434,122,0.001314
+SjhHQUU3OUVERA,Concurrency,0,431,77,0.001284
+SjlFRUdDR0dHRTk,NoSQL,6,431,51,0.000362
+Sjg5QkM3QjdHRw,Image segmentation,1,429,81,0.000466
+SjlFRUVFQUNFQ0Y,Path (computing),3,425,86,0.000834
+SjlFRjg3QkNCQzc,Backdoor,1,425,54,7.8e-05
+SkZGRjdGRUE,Genetic algorithm,4,423,80,0.000834
+SkNGN0NBQkc3,Quantum computer,0,419,56,0.000879
+SjhDQUQ3QkU4OQ,Relationship extraction,3,413,89,0.0005
+SjlFRjdGNzhCOUM,Construct (python library),2,412,126,0.001304
+Sjg5RThBOEVF,Perspective (graphical),2,411,90,0.000714
+SjlHN0ZEQkVBQ0c,Population,4,409,87,0.00097
+SjhBRkdDRzk4OQ,Load balancing (electrical power),0,408,66,0.000436
+SkJHR0FFQkNG,Probabilistic logic,7,404,112,0.002088
+SjhDRUVEQkM5Qg,Throughput,0,402,94,0.000945
+SkM4R0dHOEJGRg,Python (programming language),2,401,73,0.000668
+Sjg4Q0NBRUNCQQ,Cache,0,396,81,0.001206
+SjhCR0FEQjdGRg,Translation (biology),3,395,74,0.000338
+SkdHQkdGR0ZF,Noise (video),1,393,114,0.001391
+SjhFQUY3OEZFNw,Heuristic,4,390,105,0.001763
+SkRGQUFHRDhB,Speedup,0,390,106,0.001607
+SjlFRUNHOUI3Rjg,Control (management),4,388,73,0.001006
+SjhCRkJGQUNGOA,Feature selection,5,383,84,0.000855
+SkY3QUZHR0M,Unsupervised learning,1,381,93,0.000612
+Sjk3QjdBN0JCRg,Distillation,1,380,95,0.000428
+SjhEQzdEQkZCNw,Matching (statistics),1,379,116,0.000918
+SkM4REE5N0dH,Training set,1,376,97,0.000473
+Skc3RjdDQ0ZF,Word (group theory),2,376,91,0.000385
+Sjg3RURFQUY4QQ,Bayesian probability,7,374,74,0.000475
+SkJDQ0JFQUI,Knowledge base,3,371,81,0.000449
+SjhEN0RBQURFQQ,Pixel,1,367,89,0.000455
+SkM4RkRFRUFERw,Social media,3,366,79,0.000627
+SkZDRDhFOEdC,Particle swarm optimization,4,362,71,0.000565
+Sjg5QTk3OEJBQw,Information privacy,0,356,69,0.000409
+Sjk3REFCQ0c4Rw,Resource (disambiguation),0,356,95,0.001057
+SjlGRThHN0dG,Point (geometry),1,356,87,0.000446
+Sjg4QUZCQURCQg,Interface (matter),2,352,54,0.000346
+SjhBREFGR0Q5Qw,Supervised learning,1,347,87,0.000344
+SkFEQkRCREdF,Visualization,1,343,82,0.000664
+SjlFRUZBQkJGRjk,Shot (pellet),1,338,77,0.000255
+SjlFRUU5ODdFRTg,Block (permutation group theory),0,337,94,0.00085
+SjlERThBN0ND,Implementation,0,335,94,0.00096
+SkFDQzlDQjlF,Intrusion detection system,5,333,77,0.000702
+Sjg5RThEOURCRg,Channel (broadcasting),0,331,86,0.000677
+SjhBRUZBRDlDNw,Optimization problem,4,331,67,0.000615
+SjhBQThEOTdBRw,Code generation,2,328,54,0.000218
+Sjg3RTc5RUdBQQ,Stream processing,0,327,56,0.000208
+SkVCOEdBQ0FE,Kernel (algebra),5,327,80,0.001002
+SjhERUdERDdCQw,Generative model,1,326,74,0.000186
+SjlHRzlDOUM3RTg,Federated learning,0,322,73,0.000448
+SjlFRjdDOEFHOEI,Bottleneck,0,321,93,0.000993
+SjhEQjg5NzlCRw,Web search query,6,319,41,0.000196
+SjlFRjg3REVBRUY,Interpretability,3,318,80,0.000365
+SjlFRjdBRUY3RDg,Service (business),0,317,59,0.000418
+SjlFRUY4ODlBREM,Sequence (biology),2,316,91,0.000602
+SkdFRkNCQTg3,Search engine,6,312,41,0.00015
+SjlFRjdDR0ZBN0E,Flexibility (engineering),0,311,91,0.000711
+SkI5R0FDRDdG,Field-programmable gate array,0,310,53,0.000221
+SjlFRjdHRzk3Nzc,Generator (circuit theory),1,309,91,0.000361
+SjlFRUdHN0E5Rjg,Modalities,1,308,69,0.000174
+Sjk5Q0c3OUM5,Shortest path problem,3,307,49,0.000354
+SjlFRjdHQjdHQTg,File system,0,307,51,0.000351
+SjhHQ0Y3RUdDQg,Information extraction,3,305,70,0.00035
+Sjk3QkE5QThDOA,Range (aeronautics),4,305,84,0.000459
+SkNCRjk4RTk3Nw,Java,2,305,69,0.000742
+SkJBOThCRjhD,Reliability (semiconductor),0,304,75,0.000522
+SkNDRUJBQTdHRg,Android (operating system),5,301,42,0.0001
+SjhGR0JBN0JERQ,Ranking (information retrieval),3,299,84,0.000377
+SjhCRThERkU3RA,Recurrent neural network,1,297,70,0.000295
+Sjg3R0U4RkFCOA,Metaheuristic,4,295,43,0.000112
+SkdERTg4RjlF,Entity linking,3,294,75,0.000275
+Sjg3RDhBOEJHOQ,Filter (signal processing),1,291,80,0.000399
+Sjk3OUJHOEE4RA,Instruction set,2,290,38,0.000167
+SkdCRzhDOURH,Detector,1,290,78,0.000233
+SkdFREZEQkM5,Static analysis,2,289,56,0.000486
+SjhDQUU3ODdBRA,Trustworthiness,2,288,35,5e-05
+SjhHQjk5OUVEOQ,Query by Example,6,287,38,0.000188
+SjhFR0VHR0c4OQ,Computational complexity theory,4,285,78,0.001054
+SjhDRUc4Q0ZBNw,Bubble,2,282,31,6.7e-05
+SjhGQkZCOUU3OA,Cloud computing security,0,281,44,0.000158
+Sjg3Q0NGNzhFRw,Messenger RNA,3,279,51,0.000101
+Sjg4OEJHRjdFQg,Formal verification,2,277,50,0.000306
+SjlFRjc4REM3QTk,Energy consumption,0,276,78,0.000778
+SkM4OEdFOTg,Quality of service,0,272,63,0.000354
+SjhDRzc5QUVCNw,Deadlock,0,271,59,0.000789
+Sjg3OEVBRjlCQQ,Autoencoder,1,270,73,0.000252
+SkVDOUdCQ0VE,Contextual image classification,1,270,70,0.000166
+Sjk3Q0NERDg5,Volume (thermodynamics),3,269,41,0.00032
+SjlFRjdDRkRHRTc,Popularity,3,269,71,0.000319
+Sjg5RUU3Qzk3Qw,Heuristics,4,268,74,0.000738
+SkVFQkJFOQ,Margin (machine learning),1,268,91,0.000226
+SjlFRUZCRUQ4N0M,Workload,0,267,74,0.00047
+SkFCOERDRzhF,Programming paradigm,0,267,49,0.000236
+SkVBR0ZGOQ,Anomaly detection,5,266,75,0.000403
+Sjk5NzhHREM5,Overfitting,1,264,80,0.000249
+SkU4OEFHR0FH,Modal,1,264,69,0.0001
+SjlBOTlCQjhC,Hidden Markov model,7,260,50,0.000202
+SjhBR0Y3RTdDRg,Adaptation (eye),1,259,65,0.000195
+SjhBRjlBREVFOQ,Edge device,0,257,65,0.000279
+SkRBQ0I3RkJG,Fault tolerance,0,257,61,0.000374
+SkdCREI4QjlC,Correlation clustering,5,257,47,0.000197
+Sjg5RTlDQkdF,Baseline (sea),2,255,76,0.000153
+SkM4RjlBRUc3,Greedy algorithm,4,255,59,0.000395
+SkM5Nzc4RkRH,Naive Bayes classifier,5,255,53,0.000244
+SjhFN0ZDRkNDRg,Automatic summarization,2,254,54,0.000103
+SkJDQUJFQTlH,Convolution (computer science),1,253,65,0.000166
+SjhFRTk4OUVEQw,Workflow,0,251,59,0.000344
+Sjg5REdGNzhEOA,Simulated annealing,4,250,48,0.000218
+Sjg5Q0c3RUdG,Replication (statistics),0,248,51,0.000206
+SjlGRkNDQUE5,Quantization (signal processing),1,247,50,0.00019
+SkFCQjhBODlB,Robotics,4,247,31,0.00011
+SkFCRUFEOEU4,Preprocessor,5,246,64,0.000228
+SjlFRUdBN0JEOUY,Face (sociological concept),1,243,54,9.3e-05
+SkJFQkJEN0VB,Control theory (sociology),4,243,42,0.000267
+SkRGQUZFRUNC,Schedule,0,241,48,0.00031
+SkQ3N0JGOUJH,Syntax,2,240,50,0.000149
+SjhER0c3N0JENw,Cognition,2,239,31,0.000171
+SjlFQkFGQUE5,Principal component analysis,1,239,44,0.000174
+Sjg5R0E3RThCNw,Maximum bubble pressure method,2,238,23,1.9e-05
+SjhDRzhCRzhFRA,Evolutionary algorithm,4,238,42,0.000147
+SjhHRkNBOEM5OQ,Sample (material),1,238,77,0.000353
+SjlHRkE5OTk5OUM,Consensus algorithm,0,238,43,9.5e-05
+SjhGRUQ5REJG,Work (physics),2,236,37,0.000132
+SjlFRjc5OURDQkM,Modality (human–computer interaction),1,236,57,7.1e-05
+SkVDRDdGRENG,Pascal (unit),1,236,64,0.000102
+SjhDRkQ5OUdBQw,Nonlinear system,4,235,42,0.000241
+SjhGQ0NDN0RF,Joint (building),3,235,49,0.00015
+SjhHRURGQ0Q3,Dependency (UML),3,235,64,0.000193
+SjhBRUJBREVG,Minimum spanning tree,5,233,41,0.000192
+SjhDRjhDQkM4Rg,Relevance (law),2,233,54,9.4e-05
+SjhERkVFQUVERw,Satisfiability,4,233,29,8.9e-05
+SkZBQ0JEQUM3,Regression,5,233,50,0.000175
+SjlDQUJCR0Q4,Virtual machine,0,232,52,0.000364
+SjhERjhERTdEOQ,Component (thermodynamics),2,231,50,0.000197
+SjhGREdERTlEOA,Mobile device,0,231,61,0.000277
+SkNGOERE,Fuzzy logic,5,231,57,0.000439
+Sjg3N0dHOUc,Software bug,2,230,36,9.5e-05
+SjlGNzdEREJG,Multi-task learning,1,230,51,5.4e-05
+SkdCODlCQzlD,Categorization,1,230,68,0.000151
+Sjg4QkJEREdDQQ,Initialization,4,229,67,0.000338
+Sjg4OERHREE3Qg,Sorting,4,228,43,0.000132
+SkNFOUVBQUQ5,Decoding methods,2,227,69,0.000358
+SkVCOEU5RURH,Routing (electronic design automation),0,227,48,0.000319
+SjhDOEdDRDdBQw,Logistic regression,5,223,33,6.8e-05
+SjlHRkZFRUFHOUQ,Generative adversarial network,1,223,53,9.6e-05
+Sjk4Q0RHREc3,Collaborative filtering,3,222,51,0.000123
+SjlFRUQ3QUQ5Rjg,Constraint (computer-aided design),1,222,61,0.00035
+SkFBRTdCRDdG,CURE data clustering algorithm,5,222,32,9.3e-05
+SjhDOEE4R0dDRQ,Asynchronous communication,0,221,62,0.000341
+Sjk3QTdEOUNDOA,Public-key cryptography,0,220,26,0.00015
+SjlFRUQ4QUNDOEM,Regularization (linguistics),1,220,69,0.000139
+SjlFRUU5ODhDQkU,Training (meteorology),1,220,45,8.9e-05
+SkFFQjdCRThD,Dynamic programming,4,218,33,0.000121
+SkRCQUE4NzdF,Spanning tree,5,218,36,0.00012
+SjlFRUdERDlBREM,Event (particle physics),4,217,50,0.000313
+SkJEREZEREVC,Boosting (machine learning),5,217,64,0.000185
+SkU3QkFFOENE,Pooling,1,216,57,8.3e-05
+SjhFRERCR0JGRA,Memory management,0,214,35,0.00016
+SjlFRURBOThBOTc,Annotation,1,214,74,0.000202
+SkJGQUU5ODdH,Binary number,2,213,54,0.000215
+SjlFRUQ5Q0VCQUM,Bandwidth (computing),0,212,57,0.000316
+SjlFRUZDRTlGQUQ,Space (punctuation),1,212,65,0.000142
+SjlFRUdGN0FEQzg,Discriminator,1,212,62,0.000113
+SkRHQkFBQ0c,Boolean satisfiability problem,4,212,29,8.1e-05
+SjhHN0c3OThDOQ,Optimizing compiler,2,208,35,0.000199
+SkZBRERDREJE,Feature vector,1,208,57,0.000109
+SjlFRUVERkQ5RDc,Calculus (dental),7,205,16,5.4e-05
+SjhDRkQ3N0I3Qw,Causal inference,7,204,28,7.6e-05
+SjlERUQ3RUI4,Perception,2,204,42,0.000277
+SkZEQjlHR0c,Hyperparameter,5,204,60,0.000102
+Sjg4OEFBQ0VFRw,Reduction (mathematics),1,202,49,0.000178
+SjhCOUZDQUFGRw,Association (psychology),3,202,16,7e-06
+SjlFRUREN0Y4RDc,Natural (archaeology),2,202,14,2e-06
+Sjg3Qzg5OThFQg,Garbage collection,0,198,32,0.0001
+SjhCRkI4RTk3Rg,Authentication (law),0,198,34,7.6e-05
+SjhFR0M4RjhBRw,Coding (social sciences),2,197,37,0.000139
+SjlFRjdGOEFFR0c,Zero (linguistics),1,197,48,4.9e-05
+SkZHRDg4QkND,Mechanism (biology),1,196,41,9.5e-05
+SjlFRjg3Nzk4REI,Meta learning (computer science),1,194,46,4e-05
+SkVDQjdBR0dE,Garbage,0,194,31,6.5e-05
+SkZEOUM4RjhG,Benchmarking,4,194,49,7.7e-05
+SjhDOUZFRUJEQw,Regression analysis,5,193,23,4.9e-05
+SkdCOEVHOUY,Image processing,1,193,38,8.6e-05
+SjhHOTc5RkJBOQ,Query language,6,192,29,9.3e-05
+SjlHRkc4QUE5R0Y,Android malware,5,192,26,1.2e-05
+SkRERUJEQ0U4,ENCODE,3,191,58,5e-05
+SkdGRURBRERH,Markov chain,7,191,32,0.000118
+SjhGOUNHNzlHOQ,Network security,5,189,33,6.5e-05
+SjlFRUQ4QkNHRTg,Labeled data,1,188,55,5.8e-05
+SkdBQzhGRkM4,Metadata,0,188,41,0.000204
+SkdHOEFGOEdC,Hash function,0,187,47,0.000186
+SjlFRUc5OUVBRUQ,Layer (electronics),1,186,54,9.8e-05
+SjhGQkU5N0NDRQ,Topology (electrical circuits),0,185,36,0.000304
+SjlFQjk5QUQ,Efficient energy use,0,184,58,0.000285
+SjhGREZCRERDQw,Software construction,2,183,17,2.7e-05
+Sjg4REU4REJD,Causal model,7,182,35,0.00011
+SjlFRUdHQzdDRkc,Smart contract,0,182,43,0.000222
+Sjg5RDdCOUJCOA,Frame (networking),1,181,42,2.9e-05
+SjhEQkZERENBRg,Cluster (spacecraft),5,180,44,0.000204
+SkRFOEZERzg5,Data modeling,6,180,50,0.000224
+Sjg3OEJERkREQQ,Modular design,2,179,52,0.000266
+SjhBRTlGRTlCRQ,Static program analysis,2,179,30,6.1e-05
+SjlFRjc5QUFERzc,Transparency (behavior),2,179,27,2.6e-05
+SkNDQjhER0NG,Job shop scheduling,0,176,35,0.00017
+SkFBRTlCRDdB,Bayesian network,7,175,30,5.8e-05
+SjlFRUVENzhERkE,Vocabulary,2,174,47,3.9e-05
+SjhBREZGREJCOA,Normalization (sociology),1,173,50,0.000543
+SjhCRkZCN0M4Rw,Database design,6,173,17,1.7e-05
+SjhFNzhBN0VFQQ,Usability,2,173,31,0.000126
+SjhGRUJDQzlCQg,Boolean function,4,172,25,7.1e-05
+SkM5RURCRjhBOQ,Information security,2,171,27,4.6e-05
+SkNGR0VBRkZG,Semi-supervised learning,1,171,42,1.8e-05
+Sjg4QUI5R0Q3Rw,Deadlock prevention algorithms,0,170,31,0.000138
+SjlFRUU5REVEQ0I,Test (biology),2,169,22,5.4e-05
+Sjg4NzlDOEZGRw,Model checking,2,168,37,0.000274
+SjhEQUU4REE4Qw,Gaussian,1,168,40,0.000106
+SjhHN0M3OTlEQw,MNIST database,1,168,51,0.000126
+SjhHQkdER0I3Qw,Virtual reality,2,168,13,1.3e-05
+SjlFRUY3ODlCQkU,Scope (computer science),2,168,34,5.3e-05
+SkJGOEJDOThH,Security token,2,168,57,7.2e-05
+SjhGOUE3REE5OQ,Order (exchange),2,167,24,2.3e-05
+Sjk3QUJFR0c5RQ,Controller (irrigation),4,166,40,0.000199
+SjhBOEdFR0RGOA,Point cloud,1,164,45,3.4e-05
+SjlCQ0c3QThC,Wireless sensor network,0,164,37,0.00011
+SkJFOEVFOEc3,Curriculum,2,164,16,1e-05
+SjhDQ0M4OUFFQQ,Residual,1,163,51,6e-05
+SjhDRURDRUJFRw,Closed captioning,1,163,45,2.2e-05
+SjhER0RHR0ZDRQ,Quantum information,0,163,13,2.6e-05
+SjlFRUQ3RDhDRjk,Mobile edge computing,0,163,32,3.8e-05
+SkJDR0I5Rjc3,Ensemble learning,5,163,41,9.2e-05
+SkNGQkZHOUVG,Data set,2,163,41,8.2e-05
+SjhDN0JDODdHRg,SQL injection,6,162,22,2.4e-05
+SkVDRDdEQzdE,Formal methods,2,162,24,3.6e-05
+Sjg4ODdBN0JFNw,Curse of dimensionality,1,161,39,8.8e-05
+Sjg4Q0c3OEFFRA,Automation,2,161,29,4.5e-05
+Sjg4RUJCRUQ4OQ,Software quality,2,161,25,4.4e-05
+SjhENzhCQzhDRA,Executable,2,161,41,0.000124
+Sjk3RURGQ0VCRw,Domain knowledge,3,161,44,5.7e-05
+SkVGQ0JGQUFG,Data compression,1,161,33,6.4e-05
+SkI4N0JDN0JG,Linear programming,4,160,26,8.9e-05
+Sjg3RkU4Nzk4OA,Mathematical proof,2,159,32,0.000378
+SjlFRUdCRUFGQTc,MEDLINE,2,159,15,0.000212
+Sjg5Q0I4ODlFNw,Encoding (memory),2,158,50,9.4e-05
+SjhEQjk5REVERA,Rank (graph theory),3,158,36,5.7e-05
+Sjg4OUdFOThBRA,Stability (learning theory),4,157,42,0.000128
+Sjk4QkI5NzdF,Graphics,0,157,32,6.7e-05
+SkI4Q0M3QUZE,Multi-agent system,0,157,36,0.000156
+SkM5OEJEQTdH,Schema (genetic algorithms),6,157,25,5.1e-05
+SjhCREZCR0E3Qw,Ground truth,1,155,49,5.8e-05
+SjhBRDg4Rzk5Nw,Algebra over a field,7,154,26,0.000247
+SjhDOTg5QkJFOQ,Redundancy (engineering),1,154,37,3.5e-05
+SjlFRjg4RjhERkQ,Coherence (philosophical gambling strategy),0,154,25,0.000266
+SjhBQ0VHN0dBRg,Lambda calculus,7,153,16,7e-05
+Sjg3REE3OEFCOQ,Entropy (arrow of time),1,152,29,3.3e-05
+Sjk3QTdGRTc4Qw,Qubit,0,152,19,0.000138
+SjhGR0VGQUNBNw,CPU cache,0,151,18,3.1e-05
+SjhHR0ZCQzhBRQ,Network topology,0,151,38,9.2e-05
+SjlFRUY4OEdGRzg,CUDA,0,151,35,8.1e-05
+SkVCOEZFN0FG,Drug discovery,3,151,20,4e-06
+SjhDRURHOThDNw,Query optimization,6,150,26,6.5e-05
+SkFGQ0NEQzc3,Cache algorithms,0,150,15,1.3e-05
+Sjg3RTg3RUVBNw,Consensus,0,149,35,0.000129
+SkVHQ0Y4QkdG,Suite,4,148,38,0.000113
+SkU4Rzc4QUc4,Upload,0,147,34,5.7e-05
+Sjg3RjdBRTlBQQ,Wireless network,0,146,37,6.7e-05
+SkRHQUNFRkND,Diffusion,1,146,24,1.8e-05
+SkZHOEdGRUFH,Data stream mining,0,146,34,7.9e-05
+SkdCR0REODhC,Black box,1,146,28,2.9e-05
+Sjg5Q0NGQURFRw,Search algorithm,4,145,38,6.9e-05
+SkVGRUREOTdC,Multi-core processor,0,145,38,0.000215
+SjhBRTc4RzhFOA,Quantum algorithm,0,144,16,0.000102
+SjhDOEI3REJBRw,Time series,1,144,33,6.7e-05
+SkQ4RUdFQkRD,Term (time),1,144,26,9.4e-05
+Sjg5N0dBREdDQw,Empirical research,2,143,15,1e-05
+SjlFRjc3N0dFQ0Y,Measure (data warehouse),5,143,32,4.5e-05
+SkFBREVERDhB,Dimension (graph theory),1,143,28,3e-05
+SjhHR0REQkVG,Mobile robot,4,142,21,3.5e-05
+Sjk3QjlCOEI3Qw,Transformation (genetics),3,142,35,1.6e-05
+SkI4N0RDN0FB,Adversary,1,142,33,2.5e-05
+SkVHQUFFREJD,Outlier,5,142,37,8.6e-05
+SjlCQUdCRUdG,Relational database management system,6,141,22,3.5e-05
+SkZBOUZBRThC,Supercomputer,0,141,31,4.2e-05
+Skc3REVBRTlF,Product (mathematics),3,140,24,3.6e-05
+Sjg5QkE3QkFEQQ,Abstraction,2,139,33,0.000115
+SjhGN0U3RENERw,Cryptocurrency,0,139,29,8.4e-05
+SjhGQkZHRkFGRg,Pairwise comparison,1,139,43,1.2e-05
+SjhCN0VFR0RGOQ,Sampling (signal processing),1,138,37,5.6e-05
+SjlFRURCQUJFRUQ,Domain adaptation,1,138,44,2.2e-05
+SjlFRjdHRjdGQ0Y,Dual (grammatical number),1,138,39,4.1e-05
+SkI5Rjg5,Partition (number theory),0,138,34,9.2e-05
+SkZCQzg4QkNB,Concurrency control,0,138,23,3.8e-05
+SjlFRUU5Nzc5R0c,Conversation,2,137,26,1.4e-05
+SkFGOURGQkU,FLOPS,1,137,35,3.1e-05
+SjlHOTc5OEJG,Resource allocation,0,136,40,0.000142
+SkdBOTlEQThH,Differential (mechanical device),0,136,18,2.3e-05
+SjhEQTlHQjdFQw,Noise reduction,1,135,34,5e-05
+Sjk4OUdDRUM,Semantic Web,6,135,26,5.2e-05
+SjlDRjg3RERC,Ontology,3,135,25,3.9e-05
+SjlFRjdFRzhERkE,Action (physics),1,135,26,1.3e-05
+SkFGREVFRkRH,Petri net,0,135,22,4.9e-05
+Sjg4RkRCQUQ3Rw,Web application,6,134,20,2.2e-05
+SjhEQUM3QkE3Nw,Causal structure,7,134,27,6.4e-05
+SkY4RERHRURG,Precision and recall,5,134,45,0.00011
+SjhBRkY5RUJHOQ,Data processing,0,133,25,1.4e-05
+Sjg3QjdCRUNGRA,Canopy clustering algorithm,5,132,19,2.3e-05
+SjhHQUI4Qzc3Rg,Network architecture,1,132,35,5e-05
+SkNCRjg4R0U,Decision tree learning,5,132,19,1.2e-05
+SkU5ODdGRkVE,Transaction processing,0,132,29,4.2e-05
+SkY5R0c3RUJC,RGB color model,1,132,36,2.3e-05
+SkdGRTdFR0Q,Turing,0,132,10,3e-06
+SjhCQkc3OEc4OQ,Quantum cryptography,0,131,11,1.1e-05
+SjlFRjdFOEdEOEU,Salient,1,131,31,1.2e-05
+SjhGQTc3QTdFRw,Personalization,3,130,22,7e-06
+SjhBREQ5Rzg3,Trajectory,4,129,43,0.000218
+SkQ4QTlGN0FG,Speech processing,1,129,30,3.8e-05
+SkU3QzhGN0FH,Dimensionality reduction,1,129,32,6.9e-05
+SjhBRjg3ODlDOA,Thread (computing),0,128,27,8.2e-05
+SjhERjc5OEZFRA,Byzantine fault tolerance,0,127,29,2.5e-05
+SjlFRUQ5RzhEQjc,Value (mathematics),2,127,16,5e-06
+SkE3OEZBR0VHQUc,Open source,2,127,21,1.5e-05
+SkM4QUdGQ0FCRA,Virtualization,0,127,24,2e-05
+SkVDQ0RCN0ZC,Graph embedding,3,127,20,1e-06
+SkZDODdEQzdF,Utility computing,0,127,27,1.9e-05
+Sjg5OEQ3RkFDQQ,Cancer,1,126,20,8e-06
+SjhBREFGRjc4Qg,Algorithmic program debugging,2,126,14,3e-06
+Sjg5N0NERUZHQQ,Knowledge extraction,3,125,25,4.1e-05
+SjlHRkVDR0M4RDg,Optimization algorithm,4,125,19,7e-06
+SkFCQUZGQkFD,Bounded function,4,125,28,0.00012
+SkNGREI5OUFB,Taxonomy (biology),2,125,15,1e-06
+SkE4RDc4R0NH,Medical imaging,1,124,27,6e-06
+SkU4Qkc4QTk,Forgetting,1,124,42,1.3e-05
+SkdGR0ZEQ0dE,Semiconductor memory,0,124,14,1.1e-05
+SjhBOUdEQkVFRw,Raw data,0,123,31,2.3e-05
+SjhENzlBQjlDQw,Bayesian inference,7,123,16,1.7e-05
+SjlFRUZFRTc4QUc,Solver,4,123,30,0.000109
+SkNEN0ZERUM3,Integer programming,4,123,27,5e-05
+SkVCOUdEQkZG,End-to-end principle,2,123,30,1.9e-05
+SjhGQ0I5R0c3RA,Estimator,1,122,27,5.6e-05
+SjhGQTg4Q0FERg,Weighting,1,122,32,2.9e-05
+SjhGNzc4RERBQw,Compression (physics),1,121,23,2e-05
+SkM5Qjk3QkJCRg,Infectious disease (medical specialty),1,121,16,5.7e-05
+Sjg3QkdDQkZFRg,Routing protocol,0,120,23,1.9e-05
+SjhDOTdCQUJGRQ,Distributed File System,0,120,23,3.7e-05
+SjhGOUFEQ0JBRA,Variable (mathematics),5,119,25,4e-05
+SjhGR0dDN0Q4RQ,Property (philosophy),2,119,25,1.8e-05
+SkU4RUJDQzk5,Confidentiality,0,119,28,2.6e-05
+SjhCQUU5QkE4RA,Series (stratigraphy),1,118,21,2e-05
+SjlFRUVCQUY3OUM,Emotion recognition,1,117,23,1.9e-05
+SkE4Qzg3OEdB,Facial recognition system,1,117,28,1.7e-05
+SkFDNzlEQ0Q3,Domain Name System,0,117,16,1.1e-05
+SkNBQkdBOUJDQg,Peer-to-peer,0,117,14,3e-06
+SkQ4QjlBODlE,Scripting language,2,117,21,2.1e-05
+SjhER0c3QThERQ,Test set,1,116,36,3.2e-05
+SjhFOThHOEJGQQ,Provisioning,0,116,32,4e-05
+SjlFRUdGN0ZFRkQ,Locality,0,116,25,2.8e-05
+SkFGRjk5N0RG,Denial-of-service attack,0,116,25,3e-05
+SkM3REE3OUFG,General-purpose computing on graphics processing units,0,116,23,2.5e-05
+SkRCQ0JBOEJD,Intersection (aeronautics),1,116,29,0.000346
+SkRGRUY4QjlD,Multi-objective optimization,4,116,20,1.1e-05
+SkY4N0VCN0ZD,Motion planning,4,116,29,7.1e-05
+SjhHOEdBQ0E4Rg,China,3,115,13,2e-06
+SjlHRkRGQkVGOUY,Content delivery,0,115,18,8e-06
+SkRBQ0ZCRzhF,Bounding overwatch,1,115,32,1.3e-05
+SkRCRkRHR0NC,False positive paradox,2,115,32,4.4e-05
+Sjg3REJGRUdFRA,Matrix (chemical analysis),3,114,24,4e-05
+Sjg4OEVHRUM5Rw,Maximum satisfiability problem,4,114,14,7e-06
+SjhCOThDREVCRw,Typed lambda calculus,7,114,9,6e-06
+Sjk3OUQ4Qzc3OQ,Differentiable function,1,114,29,1.1e-05
+SkNDOERERzlE,Oracle,6,114,20,2.6e-05
+SjlFRjdDOTk5QTc,Ambiguity,3,113,36,1.1e-05
+SkJDOUFDN0RH,Table (database),6,113,21,3.5e-05
+SkVFQ0NBQjc5,Upper and lower bounds,4,113,23,4.6e-05
+SjhEOUE4Rzk5Rw,Data structure,2,112,23,7.6e-05
+SjhERTdEQThGQg,Vulnerability assessment,2,112,21,1.6e-05
+SjlFRUZDRDlHQUc,Synchronization (alternating current),0,112,29,8.5e-05
+SjhDR0ZGRDhCRg,Markov process,7,111,20,3e-05
+SjhEQkJBOEQ5,Educational technology,2,111,8,1.1e-05
+SjhFOTg5NzdF,Fuzzy clustering,5,111,12,4e-06
+SjhGREJERjg4Qg,Quantum network,0,111,13,3.9e-05
+SjlFRURDNzlHRkE,Contrast (vision),1,111,33,8e-06
+SkVDOERDQTdH,Search engine indexing,6,111,28,9.2e-05
+SjhCOEc4RUE5OQ,Cache coherence,0,110,17,2e-05
+Sjk3OEFERkZE,Interoperability,0,110,23,3.2e-05
+SjlHRkQ3RkVCN0I,Online learning,2,110,11,1.9e-05
+SkRFOTdBQUNE,Reinforcement,0,110,9,1e-06
+SkdHNzhEOTg3,Query expansion,6,110,20,1.4e-05
+Sjg3Qjg4QjhFRQ,Motion (physics),1,109,25,3e-05
+SjhFRUVFQjdBQw,Granularity,3,109,26,9e-06
+Sjk3RENGRjhHRQ,Reuse,2,109,26,2.6e-05
+SjlFRUZGN0NDODg,Citation,2,109,2,0.0

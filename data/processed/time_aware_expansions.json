@@ -1,0 +1,2608 @@
+{
+  "years": [
+    2010,
+    2015,
+    2020
+  ],
+  "window_years": 10,
+  "config": {
+    "years": [
+      2010,
+      2015,
+      2020
+    ],
+    "window_years": 10,
+    "min_support": 3,
+    "top_k": 10,
+    "min_total_count": 20,
+    "demo_queries": [
+      "deep learning",
+      "cryptography",
+      "cloud computing",
+      "robotics",
+      "recommender system",
+      "knowledge graph",
+      "machine translation",
+      "relational database",
+      "support vector machine",
+      "random forest",
+      "convolutional neural network",
+      "recurrent neural network",
+      "generative adversarial network",
+      "reinforcement learning",
+      "federated learning",
+      "object detection"
+    ]
+  },
+  "queries": {
+    "deep learning": {
+      "concept_id": "Sjg3RkNGQTk4Rw",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "SkY3QUZHR0M",
+              "name": "Unsupervised learning",
+              "support": 3,
+              "pmi": 4.9217
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SjhHOUNFREFCQg",
+              "name": "Boltzmann machine",
+              "support": 4,
+              "pmi": 3.8386
+            },
+            {
+              "id": "SjlFRUZGOUU4ODk",
+              "name": "Feature engineering",
+              "support": 3,
+              "pmi": 3.8386
+            },
+            {
+              "id": "Sjg3OEVBRjlCQQ",
+              "name": "Autoencoder",
+              "support": 6,
+              "pmi": 3.6844
+            },
+            {
+              "id": "SkdFQUZDQkZB",
+              "name": "Deep belief network",
+              "support": 4,
+              "pmi": 3.6154
+            },
+            {
+              "id": "SjlHRkJGQjk5QkU",
+              "name": "Deep neural networks",
+              "support": 16,
+              "pmi": 3.5201
+            },
+            {
+              "id": "SjlFRjdERDdERkY",
+              "name": "Multimodal learning",
+              "support": 3,
+              "pmi": 3.3278
+            },
+            {
+              "id": "SkNHQjdCOEY3",
+              "name": "Feature learning",
+              "support": 16,
+              "pmi": 3.279
+            },
+            {
+              "id": "SjhHN0M3OTlEQw",
+              "name": "MNIST database",
+              "support": 6,
+              "pmi": 3.2325
+            },
+            {
+              "id": "SjhERUdERDdCQw",
+              "name": "Generative model",
+              "support": 4,
+              "pmi": 3.1454
+            },
+            {
+              "id": "SkY3QUZHR0M",
+              "name": "Unsupervised learning",
+              "support": 15,
+              "pmi": 3.0809
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SkdFQUZDQkZB",
+              "name": "Deep belief network",
+              "support": 22,
+              "pmi": 2.4894
+            },
+            {
+              "id": "SjlFRUVFRkdFN0E",
+              "name": "Skin cancer",
+              "support": 7,
+              "pmi": 2.2198
+            },
+            {
+              "id": "SjlFRUZGOUU4ODk",
+              "name": "Feature engineering",
+              "support": 37,
+              "pmi": 2.2171
+            },
+            {
+              "id": "SjlHQkJENzg4OEc",
+              "name": "Residual neural network",
+              "support": 19,
+              "pmi": 2.1536
+            },
+            {
+              "id": "SjhHOUNFREFCQg",
+              "name": "Boltzmann machine",
+              "support": 9,
+              "pmi": 2.1346
+            },
+            {
+              "id": "SkNGREdBQkc5",
+              "name": "Neuroimaging",
+              "support": 10,
+              "pmi": 2.1065
+            },
+            {
+              "id": "Sjg3OEVBRjlCQQ",
+              "name": "Autoencoder",
+              "support": 78,
+              "pmi": 2.1049
+            },
+            {
+              "id": "SkE4RDc4R0NH",
+              "name": "Medical imaging",
+              "support": 30,
+              "pmi": 2.0858
+            },
+            {
+              "id": "SjlFRUc4QTdDQkM",
+              "name": "Brain tumor",
+              "support": 6,
+              "pmi": 2.0656
+            },
+            {
+              "id": "SjlHRkJGQjk5QkU",
+              "name": "Deep neural networks",
+              "support": 143,
+              "pmi": 2.038
+            }
+          ]
+        }
+      }
+    },
+    "cryptography": {
+      "concept_id": "SjhFRkJGR0ZHQg",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "Sjk3QTdEOUNDOA",
+              "name": "Public-key cryptography",
+              "support": 19,
+              "pmi": 3.4976
+            },
+            {
+              "id": "SkM4Q0JGRkZDRQ",
+              "name": "Financial cryptography",
+              "support": 7,
+              "pmi": 3.4976
+            },
+            {
+              "id": "SkFBRkZCRkRD",
+              "name": "Cryptographic protocol",
+              "support": 5,
+              "pmi": 3.4976
+            },
+            {
+              "id": "Sjg5REdDQjc5QQ",
+              "name": "Neural cryptography",
+              "support": 5,
+              "pmi": 3.4976
+            },
+            {
+              "id": "SjhBRURENzc4Qw",
+              "name": "Lattice-based cryptography",
+              "support": 4,
+              "pmi": 3.4976
+            },
+            {
+              "id": "SjhERUQ4Q0M5OA",
+              "name": "Elliptic curve cryptography",
+              "support": 5,
+              "pmi": 3.3153
+            },
+            {
+              "id": "SjhFR0Q3QUE3RA",
+              "name": "Elliptic curve",
+              "support": 4,
+              "pmi": 3.2745
+            },
+            {
+              "id": "SkQ5R0NHRzk",
+              "name": "Cryptosystem",
+              "support": 4,
+              "pmi": 3.2745
+            },
+            {
+              "id": "SjhGQUdEQkVC",
+              "name": "Secure multi-party computation",
+              "support": 4,
+              "pmi": 3.2745
+            },
+            {
+              "id": "SjhCRkVBN0I5OA",
+              "name": "Encryption",
+              "support": 25,
+              "pmi": 3.22
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SkFBRkZCRkRD",
+              "name": "Cryptographic protocol",
+              "support": 8,
+              "pmi": 3.8857
+            },
+            {
+              "id": "SkM4Q0JGRkZDRQ",
+              "name": "Financial cryptography",
+              "support": 6,
+              "pmi": 3.8857
+            },
+            {
+              "id": "SjhDRzlFN0M4",
+              "name": "Cryptographic primitive",
+              "support": 5,
+              "pmi": 3.8857
+            },
+            {
+              "id": "Sjg5REdDQjc5QQ",
+              "name": "Neural cryptography",
+              "support": 5,
+              "pmi": 3.8857
+            },
+            {
+              "id": "SjhBRURENzc4Qw",
+              "name": "Lattice-based cryptography",
+              "support": 4,
+              "pmi": 3.8857
+            },
+            {
+              "id": "SkdHREVCR0dE",
+              "name": "Key exchange",
+              "support": 3,
+              "pmi": 3.8857
+            },
+            {
+              "id": "Sjg3RjlFRTdFRw",
+              "name": "Post-quantum cryptography",
+              "support": 3,
+              "pmi": 3.8857
+            },
+            {
+              "id": "SjhHRUdERENFOQ",
+              "name": "Elliptic Curve Digital Signature Algorithm",
+              "support": 3,
+              "pmi": 3.8857
+            },
+            {
+              "id": "SkQ5R0NHRzk",
+              "name": "Cryptosystem",
+              "support": 7,
+              "pmi": 3.7521
+            },
+            {
+              "id": "SjhFR0Q3QUE3RA",
+              "name": "Elliptic curve",
+              "support": 6,
+              "pmi": 3.7315
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SjhDRzlFN0M4",
+              "name": "Cryptographic primitive",
+              "support": 26,
+              "pmi": 4.1614
+            },
+            {
+              "id": "Sjg3RjlFRTdFRw",
+              "name": "Post-quantum cryptography",
+              "support": 10,
+              "pmi": 4.1614
+            },
+            {
+              "id": "SkM4Q0JGRkZDRQ",
+              "name": "Financial cryptography",
+              "support": 9,
+              "pmi": 4.1614
+            },
+            {
+              "id": "SjhBRURENzc4Qw",
+              "name": "Lattice-based cryptography",
+              "support": 7,
+              "pmi": 4.1614
+            },
+            {
+              "id": "Sjg5REdDQjc5QQ",
+              "name": "Neural cryptography",
+              "support": 11,
+              "pmi": 4.0743
+            },
+            {
+              "id": "SjhHRUdERENFOQ",
+              "name": "Elliptic Curve Digital Signature Algorithm",
+              "support": 9,
+              "pmi": 4.056
+            },
+            {
+              "id": "Sjg3RENCQkJEOA",
+              "name": "Block cipher",
+              "support": 8,
+              "pmi": 4.0436
+            },
+            {
+              "id": "SjhFR0Q3QUE3RA",
+              "name": "Elliptic curve",
+              "support": 8,
+              "pmi": 4.0436
+            },
+            {
+              "id": "SkFBRkZCRkRD",
+              "name": "Cryptographic protocol",
+              "support": 45,
+              "pmi": 3.979
+            },
+            {
+              "id": "SjhGODhCR0FDQw",
+              "name": "Cryptanalysis",
+              "support": 5,
+              "pmi": 3.979
+            }
+          ]
+        }
+      }
+    },
+    "cloud computing": {
+      "concept_id": "SkVHR0VCRkVD",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "SkZDODdEQzdF",
+              "name": "Utility computing",
+              "support": 12,
+              "pmi": 3.68
+            },
+            {
+              "id": "Sjg5Nzg4Q0Q3RA",
+              "name": "Cloud testing",
+              "support": 8,
+              "pmi": 3.68
+            },
+            {
+              "id": "SkM4QUdGQ0FCRA",
+              "name": "Virtualization",
+              "support": 5,
+              "pmi": 3.68
+            },
+            {
+              "id": "SjhFQzhBQUFDOQ",
+              "name": "Software as a service",
+              "support": 5,
+              "pmi": 3.68
+            },
+            {
+              "id": "SjhBQ0RCOUdGRg",
+              "name": "End-user computing",
+              "support": 4,
+              "pmi": 3.68
+            },
+            {
+              "id": "SjhFOThHOEJGQQ",
+              "name": "Provisioning",
+              "support": 3,
+              "pmi": 3.68
+            },
+            {
+              "id": "SjhGQkZCOUU3OA",
+              "name": "Cloud computing security",
+              "support": 22,
+              "pmi": 3.5929
+            },
+            {
+              "id": "Sjg3QUFFRUM5OQ",
+              "name": "Security information and event management",
+              "support": 8,
+              "pmi": 3.5622
+            },
+            {
+              "id": "SkVERkE4NzlC",
+              "name": "Data-intensive computing",
+              "support": 3,
+              "pmi": 3.3923
+            },
+            {
+              "id": "SkU3QjlHODdD",
+              "name": "Grid computing",
+              "support": 6,
+              "pmi": 3.2745
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SkZDODdEQzdF",
+              "name": "Utility computing",
+              "support": 28,
+              "pmi": 3.0213
+            },
+            {
+              "id": "Sjg5Nzg4Q0Q3RA",
+              "name": "Cloud testing",
+              "support": 18,
+              "pmi": 3.0213
+            },
+            {
+              "id": "SjhBQ0RCOUdGRg",
+              "name": "End-user computing",
+              "support": 10,
+              "pmi": 3.0213
+            },
+            {
+              "id": "SjlFRUU3Q0dEOUI",
+              "name": "Cloud storage",
+              "support": 7,
+              "pmi": 3.0213
+            },
+            {
+              "id": "SjlFRUc4RzhFREU",
+              "name": "Mobile cloud computing",
+              "support": 7,
+              "pmi": 3.0213
+            },
+            {
+              "id": "SjlFRUdHN0VFRkc",
+              "name": "CloudSim",
+              "support": 6,
+              "pmi": 3.0213
+            },
+            {
+              "id": "Sjg3Qzg4RUJE",
+              "name": "Data security",
+              "support": 6,
+              "pmi": 3.0213
+            },
+            {
+              "id": "SkJER0FCN0NH",
+              "name": "Outsourcing",
+              "support": 5,
+              "pmi": 3.0213
+            },
+            {
+              "id": "SjlFRUZCQ0RHOUE",
+              "name": "Edge computing",
+              "support": 4,
+              "pmi": 3.0213
+            },
+            {
+              "id": "SjhEREM3OEU4Nw",
+              "name": "Client-side encryption",
+              "support": 4,
+              "pmi": 3.0213
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SkZDODdEQzdF",
+              "name": "Utility computing",
+              "support": 68,
+              "pmi": 2.9149
+            },
+            {
+              "id": "Sjg5Nzg4Q0Q3RA",
+              "name": "Cloud testing",
+              "support": 49,
+              "pmi": 2.9149
+            },
+            {
+              "id": "SjlFRUU3Q0dEOUI",
+              "name": "Cloud storage",
+              "support": 25,
+              "pmi": 2.9149
+            },
+            {
+              "id": "SjhBQ0RCOUdGRg",
+              "name": "End-user computing",
+              "support": 14,
+              "pmi": 2.9149
+            },
+            {
+              "id": "SjlFRUdHN0VFRkc",
+              "name": "CloudSim",
+              "support": 29,
+              "pmi": 2.881
+            },
+            {
+              "id": "SjlFRUc4RzhFREU",
+              "name": "Mobile cloud computing",
+              "support": 29,
+              "pmi": 2.881
+            },
+            {
+              "id": "SkM4QUdGQ0FCRA",
+              "name": "Virtualization",
+              "support": 58,
+              "pmi": 2.8322
+            },
+            {
+              "id": "SjhGQkZCOUU3OA",
+              "name": "Cloud computing security",
+              "support": 128,
+              "pmi": 2.8111
+            },
+            {
+              "id": "SjlFRUY4RDdCR0U",
+              "name": "Service-level agreement",
+              "support": 8,
+              "pmi": 2.7971
+            },
+            {
+              "id": "SjlHRkREQzk4QkU",
+              "name": "Fog computing",
+              "support": 30,
+              "pmi": 2.7897
+            }
+          ]
+        }
+      }
+    },
+    "robotics": {
+      "concept_id": "SkFCQjhBODlB",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "Skc3QzdHOUVB",
+              "name": "Robot",
+              "support": 9,
+              "pmi": 4.4909
+            },
+            {
+              "id": "SkJHR0FFQkNG",
+              "name": "Probabilistic logic",
+              "support": 3,
+              "pmi": 3.2525
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SjhGQUZGRzk5Qw",
+              "name": "Educational robotics",
+              "support": 3,
+              "pmi": 4.7781
+            },
+            {
+              "id": "Skc3QzdHOUVB",
+              "name": "Robot",
+              "support": 33,
+              "pmi": 4.2142
+            },
+            {
+              "id": "SjhHR0REQkVG",
+              "name": "Mobile robot",
+              "support": 8,
+              "pmi": 4.085
+            },
+            {
+              "id": "SjhGOEFBQzdDNw",
+              "name": "Swarm behaviour",
+              "support": 3,
+              "pmi": 3.3118
+            },
+            {
+              "id": "SjhFRTlEQjlERg",
+              "name": "Set (abstract data type)",
+              "support": 4,
+              "pmi": 0.4606
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SjhGQUZGRzk5Qw",
+              "name": "Educational robotics",
+              "support": 13,
+              "pmi": 4.9351
+            },
+            {
+              "id": "SjhCQ0JEN0U3Rw",
+              "name": "Human–robot interaction",
+              "support": 5,
+              "pmi": 4.1466
+            },
+            {
+              "id": "Skc3QzdHOUVB",
+              "name": "Robot",
+              "support": 132,
+              "pmi": 4.1175
+            },
+            {
+              "id": "SkRDQjhCN0RC",
+              "name": "Autonomy",
+              "support": 5,
+              "pmi": 3.772
+            },
+            {
+              "id": "SkRDQjc4OEI3",
+              "name": "Robot control",
+              "support": 3,
+              "pmi": 3.6358
+            },
+            {
+              "id": "SjlFRjdBREZFOEc",
+              "name": "Computational thinking",
+              "support": 6,
+              "pmi": 3.5488
+            },
+            {
+              "id": "SjhHR0REQkVG",
+              "name": "Mobile robot",
+              "support": 13,
+              "pmi": 3.2805
+            },
+            {
+              "id": "SjhFRUQ3REE4Nw",
+              "name": "Adaptability",
+              "support": 3,
+              "pmi": 3.2611
+            },
+            {
+              "id": "SkNHQzhHR0I5",
+              "name": "Drone",
+              "support": 3,
+              "pmi": 3.1433
+            },
+            {
+              "id": "SjhGRzhGRjlB",
+              "name": "Tourism",
+              "support": 4,
+              "pmi": 3.1025
+            }
+          ]
+        }
+      }
+    },
+    "recommender system": {
+      "concept_id": "SkNDRUJFOEJHRg",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "Sjk4Q0RHREc3",
+              "name": "Collaborative filtering",
+              "support": 3,
+              "pmi": 6.1003
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "Sjk4Q0RHREc3",
+              "name": "Collaborative filtering",
+              "support": 12,
+              "pmi": 4.8705
+            },
+            {
+              "id": "Skc3REVBRTlF",
+              "name": "Product (mathematics)",
+              "support": 3,
+              "pmi": 2.9246
+            },
+            {
+              "id": "SkQ4RUdFQkRD",
+              "name": "Term (time)",
+              "support": 3,
+              "pmi": 2.711
+            },
+            {
+              "id": "SjlFRjdBRUY3RDg",
+              "name": "Service (business)",
+              "support": 3,
+              "pmi": 2.4138
+            },
+            {
+              "id": "SjlFRUdDQTdFQ0U",
+              "name": "Quality (philosophy)",
+              "support": 3,
+              "pmi": 2.0179
+            },
+            {
+              "id": "SkVDREZCRUFD",
+              "name": "Big data",
+              "support": 5,
+              "pmi": 1.2596
+            },
+            {
+              "id": "SkJGN0JCQ0VG",
+              "name": "Scalability",
+              "support": 4,
+              "pmi": 0.7679
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "Sjk4Q0RHREc3",
+              "name": "Collaborative filtering",
+              "support": 122,
+              "pmi": 4.1185
+            },
+            {
+              "id": "SjlFRUQ4Q0RDQ0Y",
+              "name": "MovieLens",
+              "support": 26,
+              "pmi": 4.1185
+            },
+            {
+              "id": "SjlFRUZHQ0Q3QTc",
+              "name": "Cold start (automotive)",
+              "support": 16,
+              "pmi": 4.1185
+            },
+            {
+              "id": "SjhGREQ5QzdDQQ",
+              "name": "Information overload",
+              "support": 17,
+              "pmi": 4.0073
+            },
+            {
+              "id": "SjlBRkNDRDg",
+              "name": "RSS",
+              "support": 7,
+              "pmi": 3.985
+            },
+            {
+              "id": "SjhDNzhCN0VFRQ",
+              "name": "Point of interest",
+              "support": 4,
+              "pmi": 3.713
+            },
+            {
+              "id": "SkI5QUNDOEZC",
+              "name": "Matrix decomposition",
+              "support": 26,
+              "pmi": 3.663
+            },
+            {
+              "id": "SjlFRjg5Qkc3RkI",
+              "name": "Preference",
+              "support": 17,
+              "pmi": 3.5505
+            },
+            {
+              "id": "SjhDRkRHQUFBRw",
+              "name": "Eigenvalues and eigenvectors",
+              "support": 22,
+              "pmi": 3.2777
+            },
+            {
+              "id": "SjhERzdHQUE4Nw",
+              "name": "Personally identifiable information",
+              "support": 6,
+              "pmi": 3.2022
+            }
+          ]
+        }
+      }
+    },
+    "knowledge graph": {
+      "concept_id": "SjlHRkU5Q0NDREU",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": []
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SkI4RDdGOTc4",
+              "name": "Embedding",
+              "support": 6,
+              "pmi": 4.3925
+            },
+            {
+              "id": "SjlDQUJBQUY3",
+              "name": "Relation (database)",
+              "support": 3,
+              "pmi": 3.9225
+            },
+            {
+              "id": "SjhBOUM5QzhCQQ",
+              "name": "Graph",
+              "support": 9,
+              "pmi": 3.1302
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SjhBQUFERERD",
+              "name": "Vector space",
+              "support": 17,
+              "pmi": 3.9641
+            },
+            {
+              "id": "SjhEOEE3ODlBOA",
+              "name": "Knowledge representation and reasoning",
+              "support": 21,
+              "pmi": 3.8389
+            },
+            {
+              "id": "SkVDQ0RCN0ZC",
+              "name": "Graph embedding",
+              "support": 24,
+              "pmi": 3.4007
+            },
+            {
+              "id": "SjhDRURDRzg4QQ",
+              "name": "WordNet",
+              "support": 8,
+              "pmi": 3.3847
+            },
+            {
+              "id": "Sjg3QURBRUFHOA",
+              "name": "Drug repositioning",
+              "support": 4,
+              "pmi": 3.2511
+            },
+            {
+              "id": "SkM4R0NBREFDQw",
+              "name": "Repurposing",
+              "support": 3,
+              "pmi": 3.1458
+            },
+            {
+              "id": "SjlFRUQ3RkNDQ0Q",
+              "name": "Chen",
+              "support": 5,
+              "pmi": 3.126
+            },
+            {
+              "id": "SjlFRUZFQ0FGQkQ",
+              "name": "Link (geometry)",
+              "support": 4,
+              "pmi": 3.097
+            },
+            {
+              "id": "SkRGREdBQkNH",
+              "name": "Hyperplane",
+              "support": 3,
+              "pmi": 3.0505
+            },
+            {
+              "id": "SkVFOUVFQkNG",
+              "name": "Temporal database",
+              "support": 3,
+              "pmi": 3.0505
+            }
+          ]
+        }
+      }
+    },
+    "machine translation": {
+      "concept_id": "Sjk3QTc3Qzk4Qw",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "SjhCRkM5RDhEQQ",
+              "name": "Machine translation software usability",
+              "support": 3,
+              "pmi": 4.714
+            },
+            {
+              "id": "SjhBQ0VGQkI3OQ",
+              "name": "Evaluation of machine translation",
+              "support": 3,
+              "pmi": 4.714
+            },
+            {
+              "id": "SjhCR0FEQjdGRg",
+              "name": "Translation (biology)",
+              "support": 10,
+              "pmi": 4.5317
+            },
+            {
+              "id": "Sjg3Q0NGNzhFRw",
+              "name": "Messenger RNA",
+              "support": 6,
+              "pmi": 4.4263
+            },
+            {
+              "id": "SjlCREZFRTdD",
+              "name": "Example-based machine translation",
+              "support": 3,
+              "pmi": 4.4263
+            },
+            {
+              "id": "SjhFN0ZDRkNDRg",
+              "name": "Automatic summarization",
+              "support": 3,
+              "pmi": 3.7332
+            },
+            {
+              "id": "Sjg3QkE4RURGQg",
+              "name": "Gene",
+              "support": 6,
+              "pmi": 3.0093
+            },
+            {
+              "id": "SjhFRTlEQjlERg",
+              "name": "Set (abstract data type)",
+              "support": 3,
+              "pmi": 0.9148
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SjhBN0NHRURGOQ",
+              "name": "Transfer-based machine translation",
+              "support": 4,
+              "pmi": 4.7491
+            },
+            {
+              "id": "SjlCREZFRTdD",
+              "name": "Example-based machine translation",
+              "support": 6,
+              "pmi": 4.595
+            },
+            {
+              "id": "SjhCR0FEQjdGRg",
+              "name": "Translation (biology)",
+              "support": 23,
+              "pmi": 4.5888
+            },
+            {
+              "id": "Sjg3Q0NGNzhFRw",
+              "name": "Messenger RNA",
+              "support": 16,
+              "pmi": 4.5773
+            },
+            {
+              "id": "Sjg4RkM3Q0RFQg",
+              "name": "Encoder",
+              "support": 7,
+              "pmi": 4.4978
+            },
+            {
+              "id": "SkZBQkVHRzlB",
+              "name": "Universal Networking Language",
+              "support": 3,
+              "pmi": 4.4615
+            },
+            {
+              "id": "SjlFRUQ5OUI4Q0Y",
+              "name": "Phrase",
+              "support": 8,
+              "pmi": 4.056
+            },
+            {
+              "id": "SjlFRUVDQTc4RDc",
+              "name": "Sentence",
+              "support": 6,
+              "pmi": 3.5452
+            },
+            {
+              "id": "SjhBRTlHQUVENw",
+              "name": "Language model",
+              "support": 3,
+              "pmi": 3.4499
+            },
+            {
+              "id": "Skc3RjdDQ0ZF",
+              "name": "Word (group theory)",
+              "support": 6,
+              "pmi": 3.0145
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SjlCREZFRTdD",
+              "name": "Example-based machine translation",
+              "support": 53,
+              "pmi": 4.0682
+            },
+            {
+              "id": "SkQ5OThGRQ",
+              "name": "BLEU",
+              "support": 28,
+              "pmi": 4.0682
+            },
+            {
+              "id": "SjhCRkM5RDhEQQ",
+              "name": "Machine translation software usability",
+              "support": 25,
+              "pmi": 4.0682
+            },
+            {
+              "id": "SjhBN0NHRURGOQ",
+              "name": "Transfer-based machine translation",
+              "support": 22,
+              "pmi": 4.0682
+            },
+            {
+              "id": "SjhBQ0VGQkI3OQ",
+              "name": "Evaluation of machine translation",
+              "support": 22,
+              "pmi": 4.0682
+            },
+            {
+              "id": "SjlFRjdBRERFQ0I",
+              "name": "Speech translation",
+              "support": 9,
+              "pmi": 4.0682
+            },
+            {
+              "id": "Sjg3Q0NGNzhFRw",
+              "name": "Messenger RNA",
+              "support": 135,
+              "pmi": 3.943
+            },
+            {
+              "id": "SjhCR0FEQjdGRg",
+              "name": "Translation (biology)",
+              "support": 189,
+              "pmi": 3.9028
+            },
+            {
+              "id": "SjlFRUQ5OUI4Q0Y",
+              "name": "Phrase",
+              "support": 21,
+              "pmi": 3.4238
+            },
+            {
+              "id": "SjhDQkVFQzdCRA",
+              "name": "German",
+              "support": 14,
+              "pmi": 3.4114
+            }
+          ]
+        }
+      }
+    },
+    "relational database": {
+      "concept_id": "SkNEQ0M3Rzc",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "SjlCQUdCRUdG",
+              "name": "Relational database management system",
+              "support": 3,
+              "pmi": 4.4909
+            },
+            {
+              "id": "SkNCOUFHRTdG",
+              "name": "View",
+              "support": 4,
+              "pmi": 4.2677
+            },
+            {
+              "id": "SkNHREZFN0E",
+              "name": "Database model",
+              "support": 4,
+              "pmi": 4.2677
+            },
+            {
+              "id": "SjhCRkZCN0M4Rw",
+              "name": "Database design",
+              "support": 7,
+              "pmi": 4.2396
+            },
+            {
+              "id": "SkE3RUVDQ0Y4",
+              "name": "Database schema",
+              "support": 3,
+              "pmi": 4.2032
+            },
+            {
+              "id": "SjhHOUdBRzdEOQ",
+              "name": "Sargable",
+              "support": 3,
+              "pmi": 3.9801
+            },
+            {
+              "id": "SkM5OEJEQTdH",
+              "name": "Schema (genetic algorithms)",
+              "support": 3,
+              "pmi": 3.9801
+            },
+            {
+              "id": "SjhDRURHOThDNw",
+              "name": "Query optimization",
+              "support": 4,
+              "pmi": 3.7977
+            },
+            {
+              "id": "SjhHOTc5RkJBOQ",
+              "name": "Query language",
+              "support": 3,
+              "pmi": 3.0245
+            },
+            {
+              "id": "SkM4N0ZFN0JHRw",
+              "name": "SQL",
+              "support": 3,
+              "pmi": 3.0245
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SjlCQUdCRUdG",
+              "name": "Relational database management system",
+              "support": 18,
+              "pmi": 4.0278
+            },
+            {
+              "id": "SkI3OTdFOUZH",
+              "name": "Relational model",
+              "support": 12,
+              "pmi": 4.0278
+            },
+            {
+              "id": "Sjg5QkFHRkJE",
+              "name": "Database theory",
+              "support": 4,
+              "pmi": 4.0278
+            },
+            {
+              "id": "SjhCRDhDOUE5Rw",
+              "name": "Data migration",
+              "support": 3,
+              "pmi": 4.0278
+            },
+            {
+              "id": "SkNHREZFN0E",
+              "name": "Database model",
+              "support": 15,
+              "pmi": 3.9633
+            },
+            {
+              "id": "SjhCRkZCN0M4Rw",
+              "name": "Database design",
+              "support": 23,
+              "pmi": 3.9052
+            },
+            {
+              "id": "SkNCOUFHRTdG",
+              "name": "View",
+              "support": 17,
+              "pmi": 3.8653
+            },
+            {
+              "id": "SkI3N0VFR0FH",
+              "name": "Semi-structured data",
+              "support": 5,
+              "pmi": 3.8455
+            },
+            {
+              "id": "SkE3RUVDQ0Y4",
+              "name": "Database schema",
+              "support": 7,
+              "pmi": 3.7765
+            },
+            {
+              "id": "SjhGQTdERkVDNw",
+              "name": "XML database",
+              "support": 13,
+              "pmi": 3.7596
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SkI3OTdFOUZH",
+              "name": "Relational model",
+              "support": 56,
+              "pmi": 4.2347
+            },
+            {
+              "id": "SjhFRUZFRUJBRw",
+              "name": "Statistical relational learning",
+              "support": 15,
+              "pmi": 4.2347
+            },
+            {
+              "id": "SjlCQUdCRUdG",
+              "name": "Relational database management system",
+              "support": 77,
+              "pmi": 4.1965
+            },
+            {
+              "id": "SkNHREZFN0E",
+              "name": "Database model",
+              "support": 58,
+              "pmi": 4.168
+            },
+            {
+              "id": "SkI3N0VFR0FH",
+              "name": "Semi-structured data",
+              "support": 18,
+              "pmi": 4.1293
+            },
+            {
+              "id": "Sjg5QkFHRkJE",
+              "name": "Database theory",
+              "support": 7,
+              "pmi": 3.9834
+            },
+            {
+              "id": "SkNCOUFHRTdG",
+              "name": "View",
+              "support": 50,
+              "pmi": 3.9571
+            },
+            {
+              "id": "SjhCRkZCN0M4Rw",
+              "name": "Database design",
+              "support": 81,
+              "pmi": 3.9563
+            },
+            {
+              "id": "SjhGQTdERkVDNw",
+              "name": "XML database",
+              "support": 28,
+              "pmi": 3.8292
+            },
+            {
+              "id": "SjhEQjg4OUU3Qg",
+              "name": "Watermark",
+              "support": 9,
+              "pmi": 3.7239
+            }
+          ]
+        }
+      }
+    },
+    "support vector machine": {
+      "concept_id": "Sjg5OURFOEJH",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "Sjg5OTlGNzlCQw",
+              "name": "Kernel method",
+              "support": 6,
+              "pmi": 3.68
+            },
+            {
+              "id": "SjhCR0JGQjhD",
+              "name": "Relevance vector machine",
+              "support": 4,
+              "pmi": 3.68
+            },
+            {
+              "id": "SkY4RkJDOUNH",
+              "name": "Quadratic programming",
+              "support": 3,
+              "pmi": 3.68
+            },
+            {
+              "id": "SkRERzdDN0Y3",
+              "name": "Binary classification",
+              "support": 3,
+              "pmi": 3.68
+            },
+            {
+              "id": "SkM5Nzc4RkRH",
+              "name": "Naive Bayes classifier",
+              "support": 6,
+              "pmi": 3.3923
+            },
+            {
+              "id": "SkVFQkJFOQ",
+              "name": "Margin (machine learning)",
+              "support": 4,
+              "pmi": 3.2745
+            },
+            {
+              "id": "SkRHRUFGQUND",
+              "name": "Linear discriminant analysis",
+              "support": 3,
+              "pmi": 3.1691
+            },
+            {
+              "id": "SjhERzlDRjdFQg",
+              "name": "Random forest",
+              "support": 8,
+              "pmi": 2.869
+            },
+            {
+              "id": "SkZBRERDREJE",
+              "name": "Feature vector",
+              "support": 4,
+              "pmi": 2.869
+            },
+            {
+              "id": "SjhDQUQ3QkU4OQ",
+              "name": "Relationship extraction",
+              "support": 3,
+              "pmi": 2.8327
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "Sjg5OTlGNzlCQw",
+              "name": "Kernel method",
+              "support": 11,
+              "pmi": 3.6505
+            },
+            {
+              "id": "Sjg5QzhERkJBRQ",
+              "name": "Structured support vector machine",
+              "support": 10,
+              "pmi": 3.6505
+            },
+            {
+              "id": "SjhCR0JGQjhD",
+              "name": "Relevance vector machine",
+              "support": 8,
+              "pmi": 3.6505
+            },
+            {
+              "id": "Sjg3Rzc3RUdERw",
+              "name": "Structural basin",
+              "support": 4,
+              "pmi": 3.6505
+            },
+            {
+              "id": "Sjg3QkZDN0FG",
+              "name": "Hyperparameter optimization",
+              "support": 3,
+              "pmi": 3.6505
+            },
+            {
+              "id": "SkM5Nzc4RkRH",
+              "name": "Naive Bayes classifier",
+              "support": 16,
+              "pmi": 3.3786
+            },
+            {
+              "id": "SkRERzdDN0Y3",
+              "name": "Binary classification",
+              "support": 5,
+              "pmi": 3.3141
+            },
+            {
+              "id": "Sjg4NzdGQUI4OA",
+              "name": "Statistical classification",
+              "support": 6,
+              "pmi": 3.1397
+            },
+            {
+              "id": "SkY4RkJDOUNH",
+              "name": "Quadratic programming",
+              "support": 3,
+              "pmi": 2.9574
+            },
+            {
+              "id": "SkM5NzdBQkU5",
+              "name": "C4.5 algorithm",
+              "support": 3,
+              "pmi": 2.8032
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "Sjg5QzhERkJBRQ",
+              "name": "Structured support vector machine",
+              "support": 24,
+              "pmi": 3.6129
+            },
+            {
+              "id": "SjhCR0JGQjhD",
+              "name": "Relevance vector machine",
+              "support": 22,
+              "pmi": 3.6129
+            },
+            {
+              "id": "SkM5Nzc4RkRH",
+              "name": "Naive Bayes classifier",
+              "support": 133,
+              "pmi": 3.5404
+            },
+            {
+              "id": "Sjg3QkZDN0FG",
+              "name": "Hyperparameter optimization",
+              "support": 16,
+              "pmi": 3.441
+            },
+            {
+              "id": "Sjg5OTlGNzlCQw",
+              "name": "Kernel method",
+              "support": 25,
+              "pmi": 3.366
+            },
+            {
+              "id": "SjhCOEI3QkZBNw",
+              "name": "AdaBoost",
+              "support": 8,
+              "pmi": 3.2944
+            },
+            {
+              "id": "SkRERzdDN0Y3",
+              "name": "Binary classification",
+              "support": 26,
+              "pmi": 3.2334
+            },
+            {
+              "id": "SkM5NzdBQkU5",
+              "name": "C4.5 algorithm",
+              "support": 17,
+              "pmi": 3.2272
+            },
+            {
+              "id": "SkI5NzlBN0ZC",
+              "name": "Decision boundary",
+              "support": 8,
+              "pmi": 2.9843
+            },
+            {
+              "id": "Sjk3RTk3OEJEOQ",
+              "name": "Bayes' theorem",
+              "support": 15,
+              "pmi": 2.9197
+            }
+          ]
+        }
+      }
+    },
+    "random forest": {
+      "concept_id": "SjhERzlDRjdFQg",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "SkJDR0I5Rjc3",
+              "name": "Ensemble learning",
+              "support": 4,
+              "pmi": 4.5962
+            },
+            {
+              "id": "SkJEREZEREVC",
+              "name": "Boosting (machine learning)",
+              "support": 6,
+              "pmi": 3.9901
+            },
+            {
+              "id": "SkZBQ0JEQUM3",
+              "name": "Regression",
+              "support": 8,
+              "pmi": 3.4976
+            },
+            {
+              "id": "SjhCRkJGQUNGOA",
+              "name": "Feature selection",
+              "support": 4,
+              "pmi": 3.3435
+            },
+            {
+              "id": "SkZCQzlDRUFE",
+              "name": "Decision tree",
+              "support": 4,
+              "pmi": 3.2745
+            },
+            {
+              "id": "Sjg5OURFOEJH",
+              "name": "Support vector machine",
+              "support": 8,
+              "pmi": 2.869
+            },
+            {
+              "id": "SjhDOUZFRUJEQw",
+              "name": "Regression analysis",
+              "support": 3,
+              "pmi": 2.6038
+            },
+            {
+              "id": "SjhDOEdDRDdBQw",
+              "name": "Logistic regression",
+              "support": 3,
+              "pmi": 2.399
+            },
+            {
+              "id": "SkdDRDlBQkRC",
+              "name": "Classifier (UML)",
+              "support": 3,
+              "pmi": 2.2937
+            },
+            {
+              "id": "SjhDQThGN0ZHQw",
+              "name": "Pattern recognition (psychology)",
+              "support": 8,
+              "pmi": 2.1324
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SkJEREZEREVC",
+              "name": "Boosting (machine learning)",
+              "support": 5,
+              "pmi": 3.8785
+            },
+            {
+              "id": "SkJDR0I5Rjc3",
+              "name": "Ensemble learning",
+              "support": 5,
+              "pmi": 3.7114
+            },
+            {
+              "id": "SjhCRkJGQUNGOA",
+              "name": "Feature selection",
+              "support": 9,
+              "pmi": 3.3088
+            },
+            {
+              "id": "SkZCQzlDRUFE",
+              "name": "Decision tree",
+              "support": 10,
+              "pmi": 2.9441
+            },
+            {
+              "id": "SkZBQ0JEQUM3",
+              "name": "Regression",
+              "support": 8,
+              "pmi": 2.9177
+            },
+            {
+              "id": "SjhGOUFEQ0JBRA",
+              "name": "Variable (mathematics)",
+              "support": 4,
+              "pmi": 2.7951
+            },
+            {
+              "id": "SkdDRDlBQkRC",
+              "name": "Classifier (UML)",
+              "support": 10,
+              "pmi": 2.7648
+            },
+            {
+              "id": "SkM5Nzc4RkRH",
+              "name": "Naive Bayes classifier",
+              "support": 3,
+              "pmi": 2.721
+            },
+            {
+              "id": "Sjg5OURFOEJH",
+              "name": "Support vector machine",
+              "support": 14,
+              "pmi": 2.652
+            },
+            {
+              "id": "SjhDOEdDRDdBQw",
+              "name": "Logistic regression",
+              "support": 4,
+              "pmi": 2.4697
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SkU3OENBOUdF",
+              "name": "Gradient boosting",
+              "support": 21,
+              "pmi": 4.1609
+            },
+            {
+              "id": "SjhHRUE5QUJCRA",
+              "name": "Oversampling",
+              "support": 7,
+              "pmi": 3.5323
+            },
+            {
+              "id": "SjhCOEI3QkZBNw",
+              "name": "AdaBoost",
+              "support": 5,
+              "pmi": 3.5059
+            },
+            {
+              "id": "SjhDN0c5OEZCQQ",
+              "name": "Resampling",
+              "support": 4,
+              "pmi": 3.3781
+            },
+            {
+              "id": "Sjg4R0ZHRjdBQQ",
+              "name": "Ensemble forecasting",
+              "support": 7,
+              "pmi": 3.2959
+            },
+            {
+              "id": "SkZCQzlDRUFE",
+              "name": "Decision tree",
+              "support": 99,
+              "pmi": 3.1958
+            },
+            {
+              "id": "SkM5Nzc4RkRH",
+              "name": "Naive Bayes classifier",
+              "support": 47,
+              "pmi": 3.1817
+            },
+            {
+              "id": "SkJEREZEREVC",
+              "name": "Boosting (machine learning)",
+              "support": 26,
+              "pmi": 3.1581
+            },
+            {
+              "id": "SkM5NzdBQkU5",
+              "name": "C4.5 algorithm",
+              "support": 8,
+              "pmi": 3.155
+            },
+            {
+              "id": "SkJDR0I5Rjc3",
+              "name": "Ensemble learning",
+              "support": 24,
+              "pmi": 3.1417
+            }
+          ]
+        }
+      }
+    },
+    "convolutional neural network": {
+      "concept_id": "SkY4QURBRTdG",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": []
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SkJDQUJFQTlH",
+              "name": "Convolution (computer science)",
+              "support": 4,
+              "pmi": 4.1301
+            },
+            {
+              "id": "SkU3QkFFOENE",
+              "name": "Pooling",
+              "support": 7,
+              "pmi": 3.7734
+            },
+            {
+              "id": "SkVDRDdGRENG",
+              "name": "Pascal (unit)",
+              "support": 11,
+              "pmi": 3.6948
+            },
+            {
+              "id": "SkVDOUdCQ0VE",
+              "name": "Contextual image classification",
+              "support": 6,
+              "pmi": 3.437
+            },
+            {
+              "id": "SkRCRkVEN0RE",
+              "name": "Cognitive neuroscience of visual object recognition",
+              "support": 5,
+              "pmi": 3.437
+            },
+            {
+              "id": "SjhER0c3QThERQ",
+              "name": "Test set",
+              "support": 3,
+              "pmi": 3.2828
+            },
+            {
+              "id": "SkNHQjdCOEY3",
+              "name": "Feature learning",
+              "support": 11,
+              "pmi": 3.1958
+            },
+            {
+              "id": "SjlFRUQ4QzhDOUc",
+              "name": "Object detection",
+              "support": 7,
+              "pmi": 3.1316
+            },
+            {
+              "id": "SkRBQ0ZCRzhF",
+              "name": "Bounding overwatch",
+              "support": 4,
+              "pmi": 3.1185
+            },
+            {
+              "id": "Sjg3RkNGQTk4Rw",
+              "name": "Deep learning",
+              "support": 28,
+              "pmi": 2.9964
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "Sjg4N0FGQkJCNw",
+              "name": "Upsampling",
+              "support": 15,
+              "pmi": 2.5613
+            },
+            {
+              "id": "SkJDQUJFQTlH",
+              "name": "Convolution (computer science)",
+              "support": 71,
+              "pmi": 2.4975
+            },
+            {
+              "id": "SkVDOUdCQ0VE",
+              "name": "Contextual image classification",
+              "support": 72,
+              "pmi": 2.3307
+            },
+            {
+              "id": "SjhDRTk3OUdDRQ",
+              "name": "Image warping",
+              "support": 7,
+              "pmi": 2.3253
+            },
+            {
+              "id": "SkJDOUVBQ0VD",
+              "name": "Spectrogram",
+              "support": 11,
+              "pmi": 2.2512
+            },
+            {
+              "id": "SjhGR0RHQUI4",
+              "name": "Skeleton (computer programming)",
+              "support": 5,
+              "pmi": 2.2512
+            },
+            {
+              "id": "SjlFRUVFRkdFN0E",
+              "name": "Skin cancer",
+              "support": 5,
+              "pmi": 2.2512
+            },
+            {
+              "id": "Sjg5QTdFR0Y3OA",
+              "name": "Modulation (music)",
+              "support": 3,
+              "pmi": 2.2512
+            },
+            {
+              "id": "SkU3QkFFOENE",
+              "name": "Pooling",
+              "support": 60,
+              "pmi": 2.2429
+            },
+            {
+              "id": "SjlHRkVGQUJERTk",
+              "name": "Action recognition",
+              "support": 12,
+              "pmi": 2.097
+            }
+          ]
+        }
+      }
+    },
+    "recurrent neural network": {
+      "concept_id": "SjhCRThERkU3RA",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "SkM3REJCRjdG",
+              "name": "Artificial neural network",
+              "support": 6,
+              "pmi": 3.4976
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SjhBQUJGRkJERQ",
+              "name": "Long short term memory",
+              "support": 4,
+              "pmi": 5.1264
+            },
+            {
+              "id": "SkZDOThCQzk",
+              "name": "Connectionism",
+              "support": 3,
+              "pmi": 4.8388
+            },
+            {
+              "id": "SjhBRTlHQUVENw",
+              "name": "Language model",
+              "support": 4,
+              "pmi": 4.1148
+            },
+            {
+              "id": "SjhDQzdBOTdHRQ",
+              "name": "Backpropagation",
+              "support": 3,
+              "pmi": 3.7401
+            },
+            {
+              "id": "SkQ4RUdFQkRD",
+              "name": "Term (time)",
+              "support": 5,
+              "pmi": 3.4778
+            },
+            {
+              "id": "Skc3RjdDQ0ZF",
+              "name": "Word (group theory)",
+              "support": 5,
+              "pmi": 3.2095
+            },
+            {
+              "id": "SkM3REJCRjdG",
+              "name": "Artificial neural network",
+              "support": 21,
+              "pmi": 3.1211
+            },
+            {
+              "id": "SjlFRUY4ODlBREM",
+              "name": "Sequence (biology)",
+              "support": 3,
+              "pmi": 3.047
+            },
+            {
+              "id": "SjlBOTlCQjhC",
+              "name": "Hidden Markov model",
+              "support": 3,
+              "pmi": 2.8239
+            },
+            {
+              "id": "SkY4QURBRTdG",
+              "name": "Convolutional neural network",
+              "support": 4,
+              "pmi": 2.3383
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SjhBQUJGRkJERQ",
+              "name": "Long short term memory",
+              "support": 18,
+              "pmi": 4.4716
+            },
+            {
+              "id": "SjhBQ0VHREZERA",
+              "name": "Reservoir computing",
+              "support": 8,
+              "pmi": 4.0174
+            },
+            {
+              "id": "SkZDOThCQzk",
+              "name": "Connectionism",
+              "support": 7,
+              "pmi": 3.8838
+            },
+            {
+              "id": "SkFGRkNGODlF",
+              "name": "Feed forward",
+              "support": 4,
+              "pmi": 3.766
+            },
+            {
+              "id": "SjhFQzk3OUFHOQ",
+              "name": "Time delay neural network",
+              "support": 14,
+              "pmi": 3.7503
+            },
+            {
+              "id": "SjhEQUVHRURCOA",
+              "name": "Tree structure",
+              "support": 4,
+              "pmi": 3.0729
+            },
+            {
+              "id": "SkI3R0RHQUM4",
+              "name": "Word error rate",
+              "support": 12,
+              "pmi": 2.951
+            },
+            {
+              "id": "SjlFRjc5R0dFNzg",
+              "name": "Stock market",
+              "support": 4,
+              "pmi": 2.9187
+            },
+            {
+              "id": "SjhDOEc5RUFERw",
+              "name": "Neuromorphic engineering",
+              "support": 3,
+              "pmi": 2.8424
+            },
+            {
+              "id": "Sjk3QjdBRDhFQg",
+              "name": "Stock (firearms)",
+              "support": 3,
+              "pmi": 2.7311
+            }
+          ]
+        }
+      }
+    },
+    "generative adversarial network": {
+      "concept_id": "SjlHRkZFRUFHOUQ",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": []
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": []
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SkFHRkc3QURB",
+              "name": "Generative grammar",
+              "support": 76,
+              "pmi": 4.0177
+            },
+            {
+              "id": "SkRHRUJCOEU5",
+              "name": "Image fusion",
+              "support": 4,
+              "pmi": 3.9182
+            },
+            {
+              "id": "SjlHRkc3RkVEQkc",
+              "name": "Image synthesis",
+              "support": 5,
+              "pmi": 3.8049
+            },
+            {
+              "id": "Sjg3REJBNzhFOQ",
+              "name": "Image restoration",
+              "support": 3,
+              "pmi": 3.6995
+            },
+            {
+              "id": "SkFFRUFEOEQ3",
+              "name": "Adversarial system",
+              "support": 69,
+              "pmi": 3.5365
+            },
+            {
+              "id": "SjlFRUdGN0FEQzg",
+              "name": "Discriminator",
+              "support": 17,
+              "pmi": 3.4482
+            },
+            {
+              "id": "SjlFRjdHRzk3Nzc",
+              "name": "Generator (circuit theory)",
+              "support": 21,
+              "pmi": 3.4325
+            },
+            {
+              "id": "SjlFRUc5QThBQUQ",
+              "name": "Sketch",
+              "support": 4,
+              "pmi": 3.4074
+            },
+            {
+              "id": "SkNDNzk3RzlG",
+              "name": "Image quality",
+              "support": 4,
+              "pmi": 3.4074
+            },
+            {
+              "id": "SjlFRUdFQ0VBRzg",
+              "name": "Image translation",
+              "support": 3,
+              "pmi": 3.3941
+            }
+          ]
+        }
+      }
+    },
+    "reinforcement learning": {
+      "concept_id": "SkdFQ0I4RkND",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": [
+            {
+              "id": "SkRFOTdBQUNE",
+              "name": "Reinforcement",
+              "support": 6,
+              "pmi": 4.8476
+            },
+            {
+              "id": "Sjg3RDhGR0FHQw",
+              "name": "Markov decision process",
+              "support": 3,
+              "pmi": 4.0003
+            },
+            {
+              "id": "SjhDR0ZGRDhCRg",
+              "name": "Markov process",
+              "support": 3,
+              "pmi": 3.8667
+            },
+            {
+              "id": "SkFFQjdCRThD",
+              "name": "Dynamic programming",
+              "support": 4,
+              "pmi": 3.5258
+            }
+          ]
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SkRFOTdBQUNE",
+              "name": "Reinforcement",
+              "support": 13,
+              "pmi": 4.8388
+            },
+            {
+              "id": "SjhGRkZGRjlDRg",
+              "name": "Robot learning",
+              "support": 3,
+              "pmi": 4.3279
+            },
+            {
+              "id": "Skc4Q0VDOEI5",
+              "name": "Optimal control",
+              "support": 3,
+              "pmi": 3.3724
+            },
+            {
+              "id": "SkFFQjdCRThD",
+              "name": "Dynamic programming",
+              "support": 7,
+              "pmi": 3.3507
+            },
+            {
+              "id": "SjhCN0FEQkE3",
+              "name": "Function (biology)",
+              "support": 6,
+              "pmi": 2.6415
+            },
+            {
+              "id": "SjhDRkQ5OUdBQw",
+              "name": "Nonlinear system",
+              "support": 4,
+              "pmi": 2.6415
+            },
+            {
+              "id": "SjlFRUNHOUI3Rjg",
+              "name": "Control (management)",
+              "support": 5,
+              "pmi": 2.598
+            },
+            {
+              "id": "Skc3QzdHOUVB",
+              "name": "Robot",
+              "support": 5,
+              "pmi": 2.3878
+            },
+            {
+              "id": "Sjg3RkNGQTk4Rw",
+              "name": "Deep learning",
+              "support": 4,
+              "pmi": 1.7591
+            },
+            {
+              "id": "SjhBRDhHRUJEQw",
+              "name": "Variety (cybernetics)",
+              "support": 3,
+              "pmi": 1.6607
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SkRFOTdBQUNE",
+              "name": "Reinforcement",
+              "support": 63,
+              "pmi": 3.8101
+            },
+            {
+              "id": "SjhGRjg4RDdBQQ",
+              "name": "Q-learning",
+              "support": 18,
+              "pmi": 3.8101
+            },
+            {
+              "id": "Sjg3RDhGR0FHQw",
+              "name": "Markov decision process",
+              "support": 25,
+              "pmi": 3.3914
+            },
+            {
+              "id": "Sjg5REFGRkNBNw",
+              "name": "Imitation",
+              "support": 3,
+              "pmi": 2.8293
+            },
+            {
+              "id": "SjhDR0ZGRDhCRg",
+              "name": "Markov process",
+              "support": 17,
+              "pmi": 2.7115
+            },
+            {
+              "id": "SjlFRjdGREI3Q0E",
+              "name": "Collision avoidance",
+              "support": 5,
+              "pmi": 2.7115
+            },
+            {
+              "id": "SjlFRjdEN0c4Nzg",
+              "name": "Resource management (computing)",
+              "support": 8,
+              "pmi": 2.6706
+            },
+            {
+              "id": "SjhCREJEQjdF",
+              "name": "Bellman equation",
+              "support": 12,
+              "pmi": 2.6574
+            },
+            {
+              "id": "SjlCOEFGRkdH",
+              "name": "Instance-based learning",
+              "support": 4,
+              "pmi": 2.6314
+            },
+            {
+              "id": "SkU5OERHNzk3",
+              "name": "Monotonic function",
+              "support": 5,
+              "pmi": 2.5291
+            }
+          ]
+        }
+      }
+    },
+    "federated learning": {
+      "concept_id": "SjlHRzlDOUM3RTg",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": []
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": []
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SjlFRUdDRjlHNzg",
+              "name": "Distributed learning",
+              "support": 17,
+              "pmi": 4.7158
+            },
+            {
+              "id": "SjhCOEM4QTdFRQ",
+              "name": "Independent and identically distributed random variables",
+              "support": 4,
+              "pmi": 4.4083
+            },
+            {
+              "id": "SkJEQUNDQUZC",
+              "name": "Compromise",
+              "support": 3,
+              "pmi": 4.0029
+            },
+            {
+              "id": "SjhEQzhBREVFQQ",
+              "name": "Single point of failure",
+              "support": 3,
+              "pmi": 3.4275
+            },
+            {
+              "id": "Sjg5OTg5QThCOA",
+              "name": "Random variable",
+              "support": 3,
+              "pmi": 3.3097
+            },
+            {
+              "id": "SjlFRUdHREM4Q0Q",
+              "name": "Data sharing",
+              "support": 7,
+              "pmi": 3.2632
+            },
+            {
+              "id": "SkZDRkJFOENE",
+              "name": "Verifiable secret sharing",
+              "support": 3,
+              "pmi": 3.2557
+            },
+            {
+              "id": "SjhBOUdEQkVFRw",
+              "name": "Raw data",
+              "support": 8,
+              "pmi": 3.1205
+            },
+            {
+              "id": "SjhGQTc3QTdFRw",
+              "name": "Personalization",
+              "support": 7,
+              "pmi": 3.0584
+            },
+            {
+              "id": "SkJGRUdGQzdB",
+              "name": "Reputation",
+              "support": 3,
+              "pmi": 3.0221
+            }
+          ]
+        }
+      }
+    },
+    "object detection": {
+      "concept_id": "SjlFRUQ4QzhDOUc",
+      "years": {
+        "2010": {
+          "window": [
+            2001,
+            2010
+          ],
+          "neighbors": []
+        },
+        "2015": {
+          "window": [
+            2006,
+            2015
+          ],
+          "neighbors": [
+            {
+              "id": "SjhCRTdBRThBOQ",
+              "name": "Minimum bounding box",
+              "support": 4,
+              "pmi": 4.9546
+            },
+            {
+              "id": "SkRCRkVEN0RE",
+              "name": "Cognitive neuroscience of visual object recognition",
+              "support": 5,
+              "pmi": 4.6669
+            },
+            {
+              "id": "SkVDRDdGRENG",
+              "name": "Pascal (unit)",
+              "support": 7,
+              "pmi": 4.4728
+            },
+            {
+              "id": "SkRBQ0ZCRzhF",
+              "name": "Bounding overwatch",
+              "support": 3,
+              "pmi": 4.0608
+            },
+            {
+              "id": "SjlFRjg5QUY3R0U",
+              "name": "Object (grammar)",
+              "support": 10,
+              "pmi": 3.925
+            },
+            {
+              "id": "SkZHRDc3R0E3",
+              "name": "Segmentation",
+              "support": 5,
+              "pmi": 3.4141
+            },
+            {
+              "id": "SkY4QURBRTdG",
+              "name": "Convolutional neural network",
+              "support": 7,
+              "pmi": 3.1316
+            },
+            {
+              "id": "Sjg4Q0dEOERGOQ",
+              "name": "Image (mathematics)",
+              "support": 6,
+              "pmi": 2.641
+            },
+            {
+              "id": "SjhDQThGN0ZHQw",
+              "name": "Pattern recognition (psychology)",
+              "support": 15,
+              "pmi": 2.4998
+            },
+            {
+              "id": "Sjg3RkNGQTk4Rw",
+              "name": "Deep learning",
+              "support": 4,
+              "pmi": 2.2804
+            }
+          ]
+        },
+        "2020": {
+          "window": [
+            2011,
+            2020
+          ],
+          "neighbors": [
+            {
+              "id": "SkZGRUdERzhH",
+              "name": "Backbone network",
+              "support": 6,
+              "pmi": 4.148
+            },
+            {
+              "id": "SjhCRTdBRThBOQ",
+              "name": "Minimum bounding box",
+              "support": 39,
+              "pmi": 3.9052
+            },
+            {
+              "id": "SkM4QUdHREVB",
+              "name": "Lidar",
+              "support": 10,
+              "pmi": 3.8967
+            },
+            {
+              "id": "SkRBQ0ZCRzhF",
+              "name": "Bounding overwatch",
+              "support": 36,
+              "pmi": 3.696
+            },
+            {
+              "id": "SkRCRkVEN0RE",
+              "name": "Cognitive neuroscience of visual object recognition",
+              "support": 22,
+              "pmi": 3.6555
+            },
+            {
+              "id": "SkdCRzhDOURH",
+              "name": "Detector",
+              "support": 54,
+              "pmi": 3.5462
+            },
+            {
+              "id": "SjlFRjg5QUY3R0U",
+              "name": "Object (grammar)",
+              "support": 168,
+              "pmi": 3.5207
+            },
+            {
+              "id": "SjlFRjdFOEdEOEU",
+              "name": "Salient",
+              "support": 24,
+              "pmi": 3.353
+            },
+            {
+              "id": "Sjk3OUJFQjdDRA",
+              "name": "Video tracking",
+              "support": 11,
+              "pmi": 3.266
+            },
+            {
+              "id": "SkE5RDhCRkE",
+              "name": "Frame rate",
+              "support": 4,
+              "pmi": 3.2035
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "snapshots": {
+    "2010": {
+      "nodes": 248,
+      "edges": 447,
+      "support_edges": 447,
+      "communities": 33,
+      "modularity": 0.7922,
+      "removed_isolates": 0,
+      "top_communities": [
+        {
+          "community": 0,
+          "size": 43,
+          "top_concepts": [
+            "Pattern recognition (psychology)",
+            "Artificial neural network",
+            "Image (mathematics)",
+            "Benchmark (surveying)",
+            "Feature (linguistics)"
+          ]
+        },
+        {
+          "community": 1,
+          "size": 42,
+          "top_concepts": [
+            "Set (abstract data type)",
+            "Software",
+            "Process (computing)",
+            "Code (set theory)",
+            "Context (archaeology)"
+          ]
+        },
+        {
+          "community": 2,
+          "size": 21,
+          "top_concepts": [
+            "Cloud computing",
+            "Scalability",
+            "Big data",
+            "The Internet",
+            "Server"
+          ]
+        },
+        {
+          "community": 3,
+          "size": 15,
+          "top_concepts": [
+            "Computation",
+            "Cryptography",
+            "Encryption",
+            "Quantum",
+            "Scheme (mathematics)"
+          ]
+        },
+        {
+          "community": 4,
+          "size": 10,
+          "top_concepts": [
+            "Graph",
+            "Enhanced Data Rates for GSM Evolution",
+            "Node (physics)",
+            "Tree (set theory)",
+            "Path (computing)"
+          ]
+        },
+        {
+          "community": 5,
+          "size": 10,
+          "top_concepts": [
+            "Semantics (computer science)",
+            "Simple (philosophy)",
+            "Programming paradigm",
+            "Syntax",
+            "Calculus (dental)"
+          ]
+        },
+        {
+          "community": 6,
+          "size": 9,
+          "top_concepts": [
+            "Genetic algorithm",
+            "Population",
+            "Particle swarm optimization",
+            "Optimization problem",
+            "Metaheuristic"
+          ]
+        },
+        {
+          "community": 7,
+          "size": 9,
+          "top_concepts": [
+            "SQL",
+            "Relational database",
+            "Web search query",
+            "Search engine",
+            "Query by Example"
+          ]
+        }
+      ]
+    },
+    "2015": {
+      "nodes": 399,
+      "edges": 1522,
+      "support_edges": 1522,
+      "communities": 16,
+      "modularity": 0.6426,
+      "removed_isolates": 0,
+      "top_communities": [
+        {
+          "community": 0,
+          "size": 84,
+          "top_concepts": [
+            "Pattern recognition (psychology)",
+            "Artificial neural network",
+            "Deep learning",
+            "Image (mathematics)",
+            "Convolutional neural network"
+          ]
+        },
+        {
+          "community": 1,
+          "size": 69,
+          "top_concepts": [
+            "Set (abstract data type)",
+            "Software",
+            "Process (computing)",
+            "Code (set theory)",
+            "Context (archaeology)"
+          ]
+        },
+        {
+          "community": 2,
+          "size": 59,
+          "top_concepts": [
+            "Cloud computing",
+            "Scalability",
+            "Big data",
+            "The Internet",
+            "Server"
+          ]
+        },
+        {
+          "community": 3,
+          "size": 35,
+          "top_concepts": [
+            "Graph",
+            "Benchmark (surveying)",
+            "Embedding",
+            "Enhanced Data Rates for GSM Evolution",
+            "Robot"
+          ]
+        },
+        {
+          "community": 4,
+          "size": 30,
+          "top_concepts": [
+            "Protocol (science)",
+            "Wireless",
+            "Latency (audio)",
+            "Overhead (engineering)",
+            "Alternative medicine"
+          ]
+        },
+        {
+          "community": 5,
+          "size": 28,
+          "top_concepts": [
+            "Computation",
+            "Cryptography",
+            "Encryption",
+            "Quantum",
+            "Semantics (computer science)"
+          ]
+        },
+        {
+          "community": 6,
+          "size": 18,
+          "top_concepts": [
+            "Reinforcement learning",
+            "Scheduling (production processes)",
+            "Convergence (economics)",
+            "Function (biology)",
+            "Control (management)"
+          ]
+        },
+        {
+          "community": 7,
+          "size": 15,
+          "top_concepts": [
+            "Relation (database)",
+            "Natural language",
+            "Question answering",
+            "Parsing",
+            "Computational linguistics"
+          ]
+        }
+      ]
+    },
+    "2020": {
+      "nodes": 499,
+      "edges": 9853,
+      "support_edges": 9853,
+      "communities": 9,
+      "modularity": 0.3858,
+      "removed_isolates": 0,
+      "top_communities": [
+        {
+          "community": 0,
+          "size": 121,
+          "top_concepts": [
+            "Pattern recognition (psychology)",
+            "Artificial neural network",
+            "Deep learning",
+            "Image (mathematics)",
+            "Convolutional neural network"
+          ]
+        },
+        {
+          "community": 1,
+          "size": 121,
+          "top_concepts": [
+            "Cloud computing",
+            "Scalability",
+            "Big data",
+            "The Internet",
+            "Computation"
+          ]
+        },
+        {
+          "community": 2,
+          "size": 72,
+          "top_concepts": [
+            "Set (abstract data type)",
+            "Software",
+            "Process (computing)",
+            "Code (set theory)",
+            "Context (archaeology)"
+          ]
+        },
+        {
+          "community": 3,
+          "size": 57,
+          "top_concepts": [
+            "Graph",
+            "Gene",
+            "Embedding",
+            "Transformer",
+            "Robustness (evolution)"
+          ]
+        },
+        {
+          "community": 4,
+          "size": 51,
+          "top_concepts": [
+            "Benchmark (surveying)",
+            "Reinforcement learning",
+            "Robot",
+            "Convergence (economics)",
+            "Function (biology)"
+          ]
+        },
+        {
+          "community": 5,
+          "size": 36,
+          "top_concepts": [
+            "Cluster analysis",
+            "Support vector machine",
+            "Malware",
+            "Random forest",
+            "Decision tree"
+          ]
+        },
+        {
+          "community": 6,
+          "size": 18,
+          "top_concepts": [
+            "SQL",
+            "Relational database",
+            "Web search query",
+            "Search engine",
+            "Ranking (information retrieval)"
+          ]
+        },
+        {
+          "community": 7,
+          "size": 15,
+          "top_concepts": [
+            "Inference",
+            "Probabilistic logic",
+            "Bayesian probability",
+            "Constraint (computer-aided design)",
+            "Calculus (dental)"
+          ]
+        }
+      ]
+    }
+  },
+  "transitions": {
+    "2010->2015": {
+      "previous_communities": 33,
+      "current_communities": 16,
+      "overlapping_pairs": 21,
+      "events": {
+        "continuation": 30,
+        "split": 1,
+        "death": 13,
+        "merge": 5
+      }
+    },
+    "2015->2020": {
+      "previous_communities": 16,
+      "current_communities": 9,
+      "overlapping_pairs": 13,
+      "events": {
+        "split": 2,
+        "continuation": 14,
+        "death": 5,
+        "merge": 4
+      }
+    }
+  },
+  "config": {
+    "snapshots": [
+      2010,
+      2015,
+      2020
+    ],
+    "min_support": 5,
+    "match_threshold": 0.15,
+    "louvain_resolution": 1.0,
+    "seed": 42
+  }
+}

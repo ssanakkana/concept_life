@@ -1,0 +1,171 @@
+{
+  "labels": [
+    "复活型",
+    "新兴型",
+    "昙花一现",
+    "爆发后衰退",
+    "衰退型"
+  ],
+  "features": [
+    "log_total_early",
+    "early_share_mean",
+    "early_share_max",
+    "early_growth",
+    "early_slope",
+    "early_volatility",
+    "early_active_ratio",
+    "first_share",
+    "last_early_share",
+    "early_peak_position",
+    "early_decline"
+  ],
+  "n_concepts": 1333,
+  "random_cv": {
+    "folds": 5,
+    "accuracy_mean": 0.6556,
+    "accuracy_std": 0.0223,
+    "macro_f1_mean": 0.4818,
+    "macro_f1_std": 0.0257,
+    "majority_accuracy_mean": 0.4764,
+    "confusion": [
+      [
+        1,
+        0,
+        4,
+        17,
+        15
+      ],
+      [
+        1,
+        114,
+        146,
+        9,
+        9
+      ],
+      [
+        0,
+        51,
+        563,
+        1,
+        20
+      ],
+      [
+        3,
+        18,
+        31,
+        68,
+        36
+      ],
+      [
+        5,
+        0,
+        73,
+        20,
+        128
+      ]
+    ]
+  },
+  "temporal": {
+    "train_n": 365,
+    "test_n": 968,
+    "accuracy": 0.6663,
+    "macro_f1": 0.4549,
+    "majority_accuracy": 0.0733,
+    "confusion": [
+      [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        88,
+        137,
+        20,
+        6
+      ],
+      [
+        1,
+        44,
+        496,
+        4,
+        50
+      ],
+      [
+        5,
+        9,
+        14,
+        18,
+        1
+      ],
+      [
+        2,
+        0,
+        26,
+        1,
+        42
+      ]
+    ],
+    "per_class": {
+      "复活型": {
+        "support": 4,
+        "precision": 0.1111,
+        "recall": 0.25,
+        "f1": 0.1538
+      },
+      "新兴型": {
+        "support": 251,
+        "precision": 0.6197,
+        "recall": 0.3506,
+        "f1": 0.4478
+      },
+      "昙花一现": {
+        "support": 595,
+        "precision": 0.7359,
+        "recall": 0.8336,
+        "f1": 0.7817
+      },
+      "爆发后衰退": {
+        "support": 47,
+        "precision": 0.4186,
+        "recall": 0.383,
+        "f1": 0.4
+      },
+      "衰退型": {
+        "support": 71,
+        "precision": 0.42,
+        "recall": 0.5915,
+        "f1": 0.4912
+      }
+    },
+    "train_label_counts": {
+      "复活型": 33,
+      "新兴型": 28,
+      "昙花一现": 40,
+      "爆发后衰退": 109,
+      "衰退型": 155
+    },
+    "test_label_counts": {
+      "复活型": 4,
+      "新兴型": 251,
+      "昙花一现": 595,
+      "爆发后衰退": 47,
+      "衰退型": 71
+    }
+  },
+  "config": {
+    "early_window_years": 3,
+    "min_early_count": 5,
+    "active_min_count": 3,
+    "max_birth_year": 2018,
+    "temporal_train_max_birth": 2012,
+    "temporal_test_max_birth": 2018,
+    "folds": 5,
+    "seed": 42,
+    "l2": 0.01,
+    "lr": 0.1,
+    "epochs": 1500
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "n_nodes_full": 500,
+  "n_edges_full": 17661,
+  "n_communities": 8,
+  "modularity": 0.3276,
+  "communities": [
+    {
+      "community": 0,
+      "size": 129,
+      "top_concepts": [
+        "Cloud computing",
+        "Scalability",
+        "Big data",
+        "The Internet",
+        "Computation"
+      ]
+    },
+    {
+      "community": 1,
+      "size": 128,
+      "top_concepts": [
+        "Pattern recognition (psychology)",
+        "Artificial neural network",
+        "Deep learning",
+        "Image (mathematics)",
+        "Convolutional neural network"
+      ]
+    },
+    {
+      "community": 2,
+      "size": 88,
+      "top_concepts": [
+        "Set (abstract data type)",
+        "Software",
+        "Process (computing)",
+        "Code (set theory)",
+        "Context (archaeology)"
+      ]
+    },
+    {
+      "community": 3,
+      "size": 44,
+      "top_concepts": [
+        "Graph",
+        "Gene",
+        "Embedding",
+        "Robustness (evolution)",
+        "Exploit"
+      ]
+    },
+    {
+      "community": 4,
+      "size": 44,
+      "top_concepts": [
+        "Benchmark (surveying)",
+        "Robot",
+        "Convergence (economics)",
+        "Function (biology)",
+        "Selection (genetic algorithm)"
+      ]
+    },
+    {
+      "community": 5,
+      "size": 34,
+      "top_concepts": [
+        "Cluster analysis",
+        "Support vector machine",
+        "Malware",
+        "Random forest",
+        "Decision tree"
+      ]
+    },
+    {
+      "community": 6,
+      "size": 19,
+      "top_concepts": [
+        "SQL",
+        "Relational database",
+        "NoSQL",
+        "Web search query",
+        "Search engine"
+      ]
+    },
+    {
+      "community": 7,
+      "size": 14,
+      "top_concepts": [
+        "Probabilistic logic",
+        "Bayesian probability",
+        "Hidden Markov model",
+        "Calculus (dental)",
+        "Causal inference"
+      ]
+    }
+  ],
+  "top_bridges": [
+    {
+      "concept_id": "SjhFRTlEQjlERg",
+      "name": "Set (abstract data type)",
+      "community": 2,
+      "betweenness": 0.070453,
+      "total_count": 3421
+    },
+    {
+      "concept_id": "SkdGN0JDOEZE",
+      "name": "Process (computing)",
+      "community": 2,
+      "betweenness": 0.05798,
+      "total_count": 2198
+    },
+    {
+      "concept_id": "SkM3REJCRjdG",
+      "name": "Artificial neural network",
+      "community": 1,
+      "betweenness": 0.045251,
+      "total_count": 4129
+    },
+    {
+      "concept_id": "SkJGN0JCQ0VG",
+      "name": "Scalability",
+      "community": 0,
+      "betweenness": 0.042323,
+      "total_count": 1881
+    },
+    {
+      "concept_id": "SjhBOUM5QzhCQQ",
+      "name": "Graph",
+      "community": 3,
+      "betweenness": 0.037838,
+      "total_count": 3102
+    },
+    {
+      "concept_id": "SjhGQ0VHRkFGQw",
+      "name": "Benchmark (surveying)",
+      "community": 4,
+      "betweenness": 0.037725,
+      "total_count": 2246
+    },
+    {
+      "concept_id": "SjlFRUdBQkFCRUI",
+      "name": "Context (archaeology)",
+      "community": 2,
+      "betweenness": 0.032348,
+      "total_count": 1753
+    },
+    {
+      "concept_id": "SjlFRUVHN0JCODc",
+      "name": "Software",
+      "community": 2,
+      "betweenness": 0.029834,
+      "total_count": 2576
+    },
+    {
+      "concept_id": "Sjg3RkNGQTk4Rw",
+      "name": "Deep learning",
+      "community": 1,
+      "betweenness": 0.028239,
+      "total_count": 3136
+    },
+    {
+      "concept_id": "SjhDQThGN0ZHQw",
+      "name": "Pattern recognition (psychology)",
+      "community": 1,
+      "betweenness": 0.020402,
+      "total_count": 5195
+    },
+    {
+      "concept_id": "SjlFRURFRDc4Nzk",
+      "name": "Code (set theory)",
+      "community": 2,
+      "betweenness": 0.019852,
+      "total_count": 1832
+    },
+    {
+      "concept_id": "SkJDQUVCQ0ZF",
+      "name": "Computation",
+      "community": 0,
+      "betweenness": 0.019649,
+      "total_count": 1313
+    },
+    {
+      "concept_id": "Sjg4N0ZFQ0Q3Qg",
+      "name": "The Internet",
+      "community": 0,
+      "betweenness": 0.017762,
+      "total_count": 1529
+    },
+    {
+      "concept_id": "Sjg4Q0dEOERGOQ",
+      "name": "Image (mathematics)",
+      "community": 1,
+      "betweenness": 0.015981,
+      "total_count": 2513
+    },
+    {
+      "concept_id": "SjlFRURCNzg4RUY",
+      "name": "Feature (linguistics)",
+      "community": 1,
+      "betweenness": 0.014099,
+      "total_count": 1855
+    }
+  ],
+  "map": {
+    "nodes": 300,
+    "edges": 1537
+  },
+  "removed_isolates": 0,
+  "config": {
+    "top_concepts": 500,
+    "map_nodes": 300,
+    "min_support": 5,
+    "min_total_count": 50,
+    "louvain_resolution": 1.0,
+    "seed": 42,
+    "edges_per_node": 6
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "windows": {
+    "2016": {
+      "train_nodes": 59,
+      "train_edges": 160,
+      "future_edges": 144,
+      "positives": 43,
+      "negatives": 430,
+      "predictors": {
+        "common_neighbors": {
+          "auc": 0.7072,
+          "ap": 0.2107,
+          "precision@20": 0.2,
+          "precision@50": 0.22
+        },
+        "adamic_adar": {
+          "auc": 0.7486,
+          "ap": 0.2594,
+          "precision@20": 0.35,
+          "precision@50": 0.28
+        },
+        "resource_allocation": {
+          "auc": 0.7508,
+          "ap": 0.2859,
+          "precision@20": 0.45,
+          "precision@50": 0.32
+        },
+        "preferential_attachment": {
+          "auc": 0.6854,
+          "ap": 0.3255,
+          "precision@20": 0.45,
+          "precision@50": 0.34
+        },
+        "jaccard": {
+          "auc": 0.6072,
+          "ap": 0.1211,
+          "precision@20": 0.0,
+          "precision@50": 0.08
+        },
+        "random": {
+          "auc": 0.3893,
+          "ap": 0.0823,
+          "precision@20": 0.05,
+          "precision@50": 0.04
+        }
+      }
+    },
+    "2018": {
+      "train_nodes": 65,
+      "train_edges": 255,
+      "future_edges": 261,
+      "positives": 80,
+      "negatives": 800,
+      "predictors": {
+        "common_neighbors": {
+          "auc": 0.7248,
+          "ap": 0.2633,
+          "precision@20": 0.5,
+          "precision@50": 0.34
+        },
+        "adamic_adar": {
+          "auc": 0.7737,
+          "ap": 0.2898,
+          "precision@20": 0.55,
+          "precision@50": 0.4
+        },
+        "resource_allocation": {
+          "auc": 0.7849,
+          "ap": 0.2977,
+          "precision@20": 0.55,
+          "precision@50": 0.38
+        },
+        "preferential_attachment": {
+          "auc": 0.6704,
+          "ap": 0.2266,
+          "precision@20": 0.45,
+          "precision@50": 0.32
+        },
+        "jaccard": {
+          "auc": 0.7008,
+          "ap": 0.1708,
+          "precision@20": 0.15,
+          "precision@50": 0.2
+        },
+        "random": {
+          "auc": 0.533,
+          "ap": 0.1081,
+          "precision@20": 0.2,
+          "precision@50": 0.16
+        }
+      }
+    },
+    "2020": {
+      "train_nodes": 66,
+      "train_edges": 402,
+      "future_edges": 304,
+      "positives": 44,
+      "negatives": 440,
+      "predictors": {
+        "common_neighbors": {
+          "auc": 0.8235,
+          "ap": 0.3494,
+          "precision@20": 0.45,
+          "precision@50": 0.42
+        },
+        "adamic_adar": {
+          "auc": 0.8307,
+          "ap": 0.3819,
+          "precision@20": 0.4,
+          "precision@50": 0.48
+        },
+        "resource_allocation": {
+          "auc": 0.8358,
+          "ap": 0.3813,
+          "precision@20": 0.4,
+          "precision@50": 0.42
+        },
+        "preferential_attachment": {
+          "auc": 0.743,
+          "ap": 0.2963,
+          "precision@20": 0.45,
+          "precision@50": 0.34
+        },
+        "jaccard": {
+          "auc": 0.747,
+          "ap": 0.1792,
+          "precision@20": 0.15,
+          "precision@50": 0.18
+        },
+        "random": {
+          "auc": 0.5055,
+          "ap": 0.0975,
+          "precision@20": 0.05,
+          "precision@50": 0.14
+        }
+      }
+    }
+  },
+  "mean": {
+    "common_neighbors": {
+      "auc": 0.7518,
+      "ap": 0.2745,
+      "precision@20": 0.3833,
+      "precision@50": 0.3267
+    },
+    "adamic_adar": {
+      "auc": 0.7843,
+      "ap": 0.3104,
+      "precision@20": 0.4333,
+      "precision@50": 0.3867
+    },
+    "resource_allocation": {
+      "auc": 0.7905,
+      "ap": 0.3216,
+      "precision@20": 0.4667,
+      "precision@50": 0.3733
+    },
+    "preferential_attachment": {
+      "auc": 0.6996,
+      "ap": 0.2828,
+      "precision@20": 0.45,
+      "precision@50": 0.3333
+    },
+    "jaccard": {
+      "auc": 0.685,
+      "ap": 0.157,
+      "precision@20": 0.1,
+      "precision@50": 0.1533
+    },
+    "random": {
+      "auc": 0.4759,
+      "ap": 0.096,
+      "precision@20": 0.1,
+      "precision@50": 0.1133
+    }
+  },
+  "best_predictor": "resource_allocation",
+  "latest_window": 2020,
+  "config": {
+    "windows": [
+      2016,
+      2018,
+      2020
+    ],
+    "horizon_years": 2,
+    "min_support_train": 3,
+    "min_support_future": 3,
+    "negative_ratio": 10,
+    "seed": 42,
+    "top_k": 20,
+    "eval_k": [
+      20,
+      50
+    ]
+  }
+}

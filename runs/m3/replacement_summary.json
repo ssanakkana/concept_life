@@ -1,0 +1,18 @@
+{
+  "pairs": 30,
+  "declining_concepts": 234,
+  "rising_concepts": 523,
+  "cooccurrence_pairs": 52349,
+  "config": {
+    "min_total_count": 20,
+    "min_support": 3,
+    "min_jaccard": 0.03,
+    "min_overlap_years": 5,
+    "min_late_growth": 0.002,
+    "max_old_last_ratio": 0.6,
+    "require_overtake": true,
+    "neighbor_top_k": 30,
+    "top_k_per_old": 20,
+    "max_candidates": 30
+  }
+}

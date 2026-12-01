@@ -1,0 +1,142 @@
+{
+  "config": {
+    "data": {
+      "cache_dir": "data/raw/acemap",
+      "min_year": 1990,
+      "max_year": 2025,
+      "domain": "computer science",
+      "keep_unknown_domain": true
+    },
+    "concepts": {
+      "top_k_per_paper": 10,
+      "min_level": 2,
+      "min_score": 0.0,
+      "stoplist": [
+        "Field (mathematics)",
+        "Key (lock)",
+        "Focus (optics)",
+        "Domain (mathematical analysis)",
+        "Health care",
+        "Disease",
+        "Coronavirus disease 2019 (COVID-19)",
+        "Task (project management)"
+      ]
+    },
+    "windows": {
+      "prev": [
+        2015,
+        2016,
+        2017
+      ],
+      "curr": [
+        2018,
+        2019,
+        2020
+      ]
+    },
+    "rising": {
+      "min_curr_count": 10,
+      "top_k": 50
+    }
+  },
+  "papers": 42460,
+  "concepts": 10957,
+  "years": {
+    "min": 1990,
+    "max": 2025
+  },
+  "papers_by_window": {
+    "prev": {
+      "2015": 940,
+      "2016": 1269,
+      "2017": 2027
+    },
+    "curr": {
+      "2018": 2852,
+      "2019": 4133,
+      "2020": 5866
+    }
+  },
+  "top_rising": [
+    {
+      "concept_id": "SkM3REJCRjdG",
+      "name": "Artificial neural network",
+      "delta_share": 0.038808,
+      "growth": 1.492,
+      "is_new": false,
+      "curr_count": 1512
+    },
+    {
+      "concept_id": "SjhDQThGN0ZHQw",
+      "name": "Pattern recognition (psychology)",
+      "delta_share": 0.038171,
+      "growth": 1.405,
+      "is_new": false,
+      "curr_count": 1701
+    },
+    {
+      "concept_id": "SjhBOUM5QzhCQQ",
+      "name": "Graph",
+      "delta_share": 0.033956,
+      "growth": 1.861,
+      "is_new": false,
+      "curr_count": 943
+    },
+    {
+      "concept_id": "Sjg3RkNGQTk4Rw",
+      "name": "Deep learning",
+      "delta_share": 0.023545,
+      "growth": 1.357,
+      "is_new": false,
+      "curr_count": 1149
+    },
+    {
+      "concept_id": "Sjg4Q0dEOERGOQ",
+      "name": "Image (mathematics)",
+      "delta_share": 0.019007,
+      "growth": 1.474,
+      "is_new": false,
+      "curr_count": 760
+    },
+    {
+      "concept_id": "SkFFRUFEOEQ3",
+      "name": "Adversarial system",
+      "delta_share": 0.016542,
+      "growth": 2.668,
+      "is_new": false,
+      "curr_count": 340
+    },
+    {
+      "concept_id": "SjhDN0ZHR0I4RA",
+      "name": "Transfer of learning",
+      "delta_share": 0.014084,
+      "growth": 2.989,
+      "is_new": false,
+      "curr_count": 272
+    },
+    {
+      "concept_id": "SjlFRURCNzg4RUY",
+      "name": "Feature (linguistics)",
+      "delta_share": 0.012703,
+      "growth": 1.382,
+      "is_new": false,
+      "curr_count": 591
+    },
+    {
+      "concept_id": "SkI4RDdGOTc4",
+      "name": "Embedding",
+      "delta_share": 0.012629,
+      "growth": 1.669,
+      "is_new": false,
+      "curr_count": 405
+    },
+    {
+      "concept_id": "SkREQTk5R0JF",
+      "name": "Transformer",
+      "delta_share": 0.012512,
+      "growth": 9.834,
+      "is_new": false,
+      "curr_count": 179
+    }
+  ]
+}

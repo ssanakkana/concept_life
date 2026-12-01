@@ -1,0 +1,21 @@
+﻿rank,source_id,source_name,target_id,target_name,score,is_new_edge,future_support
+1,SkVDREZCRUFD,Big data,SkdFQ0I4RkND,Reinforcement learning,0.689236,True,4
+2,SjhBOUM5QzhCQQ,Graph,SjhERjdEQ0Y4Rw,Debugging,0.655569,True,3
+3,SjhBOUM5QzhCQQ,Graph,SkZBQ0JEQUM3,Regression,0.65023,False,0
+4,Sjg3RkNGQTk4Rw,Deep learning,SjhHQUU3OUVERA,Concurrency,0.642567,False,0
+5,SkZCQzlDRUFE,Decision tree,SkdFQ0I4RkND,Reinforcement learning,0.625276,False,0
+6,SjhER0NHN0dCRQ,Compiler,SkdBR0dEQUY3,Server,0.624094,False,0
+7,SjhGRERCQkc3Nw,Parsing,SkVHR0VCRkVD,Cloud computing,0.48293,False,0
+8,SkJDQUVCQ0ZF,Computation,SkNDRUJFOEJHRg,Recommender system,0.479127,True,3
+9,SjlFRUVHN0JCODc,Software,SkZGRjdGRUE,Genetic algorithm,0.47584,True,6
+10,Sjg3RkNGQTk4Rw,Deep learning,SjhEOUE4Rzk5Rw,Data structure,0.474868,False,0
+11,SjhBOUM5QzhCQQ,Graph,SjlFRUc4QUNFRTg,Named-entity recognition,0.472639,True,10
+12,Sjg3RkNGQTk4Rw,Deep learning,SjhDQzdHOUY3Rg,Computational linguistics,0.471129,True,3
+13,SkJDQUVCQ0ZF,Computation,SkdFREZEQkM5,Static analysis,0.458337,False,0
+14,SkFBRTlCRDdB,Bayesian network,SkZBQ0JEQUM3,Regression,0.455205,False,0
+15,Sjg4OEJHRjdFQg,Formal verification,SjhHQUU3OUVERA,Concurrency,0.444792,False,0
+16,SjhGRERCQkc3Nw,Parsing,SkVDREZCRUFD,Big data,0.442428,False,0
+17,Sjg3RkNGQTk4Rw,Deep learning,SjlFQkFGQUE5,Principal component analysis,0.440527,False,0
+18,SkJBODlEOURB,Source code,SkdERTg4RjlF,Entity linking,0.435555,False,0
+19,SjlFRUVHN0JCODc,Software,SjlFRUc4QUNFRTg,Named-entity recognition,0.430973,True,3
+20,SjlHRkU5Q0NDREU,Knowledge graph,SkREQTk5R0JF,Transformer,0.429999,True,9

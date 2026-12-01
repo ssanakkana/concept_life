@@ -1,0 +1,103 @@
+{
+  "per_window": {
+    "2016": {
+      "candidates": 502,
+      "positives": 20,
+      "model": {
+        "precision@10": 0.1,
+        "precision@20": 0.1,
+        "ndcg@20": 0.0821
+      },
+      "frequency": {
+        "precision@10": 0.0,
+        "precision@20": 0.0,
+        "ndcg@20": 0.0
+      },
+      "growth": {
+        "precision@10": 0.1,
+        "precision@20": 0.1,
+        "ndcg@20": 0.0884
+      },
+      "random": {
+        "precision@10": 0.0,
+        "precision@20": 0.05,
+        "ndcg@20": 0.0384
+      }
+    },
+    "2018": {
+      "candidates": 456,
+      "positives": 20,
+      "model": {
+        "precision@10": 0.2,
+        "precision@20": 0.2,
+        "ndcg@20": 0.282
+      },
+      "frequency": {
+        "precision@10": 0.0,
+        "precision@20": 0.0,
+        "ndcg@20": 0.0
+      },
+      "growth": {
+        "precision@10": 0.0,
+        "precision@20": 0.15,
+        "ndcg@20": 0.104
+      },
+      "random": {
+        "precision@10": 0.0,
+        "precision@20": 0.0,
+        "ndcg@20": 0.0
+      }
+    },
+    "2020": {
+      "candidates": 441,
+      "positives": 20,
+      "model": {
+        "precision@10": 0.3,
+        "precision@20": 0.15,
+        "ndcg@20": 0.2604
+      },
+      "frequency": {
+        "precision@10": 0.0,
+        "precision@20": 0.05,
+        "ndcg@20": 0.0334
+      },
+      "growth": {
+        "precision@10": 0.2,
+        "precision@20": 0.15,
+        "ndcg@20": 0.1283
+      },
+      "random": {
+        "precision@10": 0.1,
+        "precision@20": 0.15,
+        "ndcg@20": 0.2164
+      }
+    }
+  },
+  "mean": {
+    "model": {
+      "precision@10": 0.2,
+      "precision@20": 0.15,
+      "ndcg@20": 0.2082
+    },
+    "frequency": {
+      "precision@10": 0.0,
+      "precision@20": 0.0167,
+      "ndcg@20": 0.0111
+    },
+    "growth": {
+      "precision@10": 0.1,
+      "precision@20": 0.1333,
+      "ndcg@20": 0.1069
+    },
+    "random": {
+      "precision@10": 0.0333,
+      "precision@20": 0.0667,
+      "ndcg@20": 0.0849
+    }
+  },
+  "windows": [
+    2016,
+    2018,
+    2020
+  ]
+}

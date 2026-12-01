@@ -1,0 +1,106 @@
+{
+  "papers": 42460,
+  "years": {
+    "min": 1990,
+    "max": 2025
+  },
+  "concepts_unique": 10957,
+  "concept_instances": 283434,
+  "avg_concepts_per_paper": 6.68,
+  "missing_doi": 1097,
+  "missing_fields": 206,
+  "top_fields": [
+    [
+      "Physical Sciences",
+      42254
+    ],
+    [
+      "Computer Science",
+      42249
+    ],
+    [
+      "Artificial Intelligence",
+      24839
+    ],
+    [
+      "Computer Vision and Pattern Recognition",
+      10508
+    ],
+    [
+      "Information Systems",
+      9802
+    ],
+    [
+      "Computer Networks and Communications",
+      9422
+    ],
+    [
+      "Engineering",
+      7354
+    ],
+    [
+      "Social Sciences",
+      5904
+    ],
+    [
+      "Signal Processing",
+      4410
+    ],
+    [
+      "Computational Theory and Mathematics",
+      3419
+    ],
+    [
+      "Electrical and Electronic Engineering",
+      2705
+    ],
+    [
+      "Life Sciences",
+      2603
+    ],
+    [
+      "Hardware and Architecture",
+      2369
+    ],
+    [
+      "Health Sciences",
+      2360
+    ],
+    [
+      "Decision Sciences",
+      2194
+    ],
+    [
+      "Software",
+      2142
+    ],
+    [
+      "Medicine",
+      1948
+    ],
+    [
+      "Biochemistry, Genetics and Molecular Biology",
+      1669
+    ],
+    [
+      "Management Science and Operations Research",
+      1526
+    ],
+    [
+      "Computer Science Applications",
+      1452
+    ]
+  ],
+  "papers_by_window": {
+    "prev": {
+      "2015": 940,
+      "2016": 1269,
+      "2017": 2027
+    },
+    "curr": {
+      "2018": 2852,
+      "2019": 4133,
+      "2020": 5866
+    }
+  }
+}

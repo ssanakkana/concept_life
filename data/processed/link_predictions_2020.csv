@@ -1,0 +1,21 @@
+﻿rank,source_id,source_name,target_id,target_name,score,is_new_edge,future_support
+1,SjhCN0FEQkE3,Function (biology),SjlFRUdBQkFCRUI,Context (archaeology),1.314265,True,8
+2,Sjg5QURDRUdHRA,Architecture,SkVBQ0NDQ0FC,Cluster analysis,1.14786,True,3
+3,SjhCN0FEQkE3,Function (biology),SjlFRUQ5OEI4RkY,Inference,1.100167,True,4
+4,SkVDREZCRUFD,Big data,SkdFQ0I4RkND,Reinforcement learning,1.093193,True,4
+5,SkJGN0JCQ0VG,Scalability,SkY4RzhFOEdF,Selection (genetic algorithm),1.037746,True,3
+6,SjlFRjdGNzhCOUM,Construct (python library),SkJGN0JCQ0VG,Scalability,1.024967,True,5
+7,SkNHQjdCOEY3,Feature learning,SkdGN0JDOEZE,Process (computing),1.018277,True,3
+8,SjhBOUM5QzhCQQ,Graph,SkdHQkdGR0ZF,Noise (video),0.974105,True,7
+9,SjlFRUQ5OEI4RkY,Inference,SjlFRUZFQ0M3RUE,Scale (ratio),0.962739,True,5
+10,SjhBRDhHRUJEQw,Variety (cybernetics),SjhEQ0RHRERHRA,Exploit,0.954243,True,5
+11,SkY4QURBRTdG,Convolutional neural network,SkZCQzlDRUFE,Decision tree,0.954169,True,4
+12,SjlFRUdBQkFCRUI,Context (archaeology),SkZCQzlDRUFE,Decision tree,0.929601,False,0
+13,Sjg3RkNGQTk4Rw,Deep learning,SjlFRjdBRkNBNzk,Protocol (science),0.927882,True,4
+14,SjhBOUM5QzhCQQ,Graph,SjlFRUQ4QzhDOUc,Object detection,0.917419,True,9
+15,SjhBOUM5QzhCQQ,Graph,SjhCRkJGQUNGOA,Feature selection,0.91581,True,4
+16,SjlFRUVHN0JCODc,Software,SkNDRUJFOEJHRg,Recommender system,0.892227,True,5
+17,SjlFRURFRDc4Nzk,Code (set theory),SkREQjc5Q0c5,Sentiment analysis,0.868502,True,4
+18,Sjg4N0ZFQ0Q3Qg,The Internet,SjlFRUU5ODlBRDg,Class (philosophy),0.866455,True,3
+19,SjlFRUVBN0FCN0I,Convergence (economics),SjlFRUdBQkFCRUI,Context (archaeology),0.848379,True,3
+20,Sjk3REU5RzhFRg,Scheduling (production processes),SkQ5RDg4QUJC,Node (physics),0.844484,False,0

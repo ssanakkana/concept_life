@@ -2,7 +2,21 @@
 
 A1 竖版，594 × 841 mm。主内容基于 42k Acemap 主数据；扩量实验只作为敏感性分析，不替换主结果。
 
-## v4 减法版（当前推荐）
+## V5 最终海报
+
+`Concept_Life_Poster_V5.pdf` 是最终送印版（A1 竖版，13 MB）。讨论区使用转换后的图片：
+
+- `Concept_Life_Poster_V5.png`：120 dpi，2880 × 4320，4.4 MB。
+- `Concept_Life_Poster_V5_web.jpg`：适合上传讨论区，1.6 MB。
+- `Concept_Life_Poster_V5_small.jpg`：1200 px 宽缩略图，424 KB。
+
+PDF 转图片命令：
+
+```bash
+pdftoppm -png -r 120 -singlefile poster/Concept_Life_Poster_V5.pdf poster/Concept_Life_Poster_V5
+```
+
+## v4 减法版（历史版本）
 
 `poster_v4.pptx` 是按海报设计原则重做的简化版：一个 logo + 大标题标题块、一张占主导的 Transformer 生命周期图、三个支撑块（问题 / 地图 / 证据）、一个底部方法 + demo + 二维码条。正文控制在约 200 词，不再用 15 个小卡片。
 

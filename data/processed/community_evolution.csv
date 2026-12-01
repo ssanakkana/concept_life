@@ -1,0 +1,75 @@
+﻿transition,side,snapshot,community,event,matched,max_jaccard,size,top_concepts
+2010->2015,previous,2010,0,continuation,0,0.4767,43,Pattern recognition (psychology)、Artificial neural network、Image (mathematics)、Benchmark (surveying)、Feature (linguistics)
+2010->2015,previous,2010,1,continuation,1,0.4416,42,Set (abstract data type)、Software、Process (computing)、Code (set theory)、Context (archaeology)
+2010->2015,previous,2010,2,split,2;4,0.186,21,Cloud computing、Scalability、Big data、The Internet、Server
+2010->2015,previous,2010,3,continuation,5,0.5357,15,Computation、Cryptography、Encryption、Quantum、Scheme (mathematics)
+2010->2015,previous,2010,4,continuation,3,0.2857,10,Graph、Enhanced Data Rates for GSM Evolution、Node (physics)、Tree (set theory)、Path (computing)
+2010->2015,previous,2010,5,continuation,5,0.3103,10,Semantics (computer science)、Simple (philosophy)、Programming paradigm、Syntax、Calculus (dental)
+2010->2015,previous,2010,6,continuation,3,0.2571,9,Genetic algorithm、Population、Particle swarm optimization、Optimization problem、Metaheuristic
+2010->2015,previous,2010,7,continuation,2,0.1525,9,SQL、Relational database、Web search query、Search engine、Query by Example
+2010->2015,previous,2010,8,continuation,12,0.5,8,Heuristic、Heuristics、Greedy algorithm、Satisfiability、Boolean satisfiability problem
+2010->2015,previous,2010,9,continuation,6,0.3889,7,Scheduling (production processes)、Control (management)、Deadlock、Control theory (sociology)、Job shop scheduling
+2010->2015,previous,2010,10,death,,0.0,7,Reinforcement learning、Hidden Markov model、Dynamic programming、Markov chain、Speech processing
+2010->2015,previous,2010,11,continuation,10,0.5,6,Cluster analysis、Correlation clustering、CURE data clustering algorithm、Cluster (spacecraft)、Canopy clustering algorithm
+2010->2015,previous,2010,12,continuation,11,0.6667,6,Inference、Bayesian probability、Causal inference、Causal model、Bayesian network
+2010->2015,previous,2010,13,continuation,9,0.4167,5,Gene、Robustness (evolution)、Machine translation、Translation (biology)、Messenger RNA
+2010->2015,previous,2010,14,death,,0.0,4,Cache、CPU cache、Cache algorithms、Cache coherence
+2010->2015,previous,2010,15,continuation,7,0.2667,4,Natural language、Computational linguistics、Natural (archaeology)、Association (psychology)
+2010->2015,previous,2010,16,continuation,8,0.2857,4,Graphics、CUDA、Supercomputer、General-purpose computing on graphics processing units
+2010->2015,previous,2010,17,death,,0.0,3,Overhead (engineering)、Garbage collection、Garbage
+2010->2015,previous,2010,18,death,,0.0,3,Linear programming、Integer programming、Matrix (chemical analysis)
+2010->2015,previous,2010,19,death,,0.0,3,Consensus algorithm、Multi-agent system、Consensus
+2010->2015,previous,2010,20,continuation,13,1.0,3,Interface (matter)、Bubble、Maximum bubble pressure method
+2010->2015,previous,2010,21,death,,0.0,3,Robot、Robotics、Mobile robot
+2010->2015,previous,2010,22,continuation,8,0.2143,3,Database transaction、Concurrency control、Transaction processing
+2010->2015,previous,2010,23,continuation,11,0.2222,2,Filter (signal processing)、Sampling (signal processing)
+2010->2015,previous,2010,24,death,,0.0,2,Data stream mining、Knowledge extraction
+2010->2015,previous,2010,25,death,,0.0,2,Differential privacy、Information privacy
+2010->2015,previous,2010,26,death,,0.0,2,Channel (broadcasting)、Synchronization (alternating current)
+2010->2015,previous,2010,27,continuation,14,1.0,2,Time series、Series (stratigraphy)
+2010->2015,previous,2010,28,death,,0.0,2,File system、Distributed File System
+2010->2015,previous,2010,29,death,,0.0,2,Power (physics)、Reliability (semiconductor)
+2010->2015,previous,2010,30,death,,0.0,2,Memory management、Semiconductor memory
+2010->2015,previous,2010,31,continuation,15,1.0,2,Data compression、Compression (physics)
+2010->2015,previous,2010,32,death,,0.0,2,Named-entity recognition、Entity linking
+2010->2015,current,2015,0,continuation,0,0.4767,84,Pattern recognition (psychology)、Artificial neural network、Deep learning、Image (mathematics)、Convolutional neural network
+2010->2015,current,2015,1,continuation,1,0.4416,69,Set (abstract data type)、Software、Process (computing)、Code (set theory)、Context (archaeology)
+2010->2015,current,2015,2,merge,2;7,0.1594,59,Cloud computing、Scalability、Big data、The Internet、Server
+2010->2015,current,2015,3,merge,4;6,0.2857,35,Graph、Benchmark (surveying)、Embedding、Enhanced Data Rates for GSM Evolution、Robot
+2010->2015,current,2015,4,continuation,2,0.186,30,Protocol (science)、Wireless、Latency (audio)、Overhead (engineering)、Alternative medicine
+2010->2015,current,2015,5,merge,3;5,0.5357,28,Computation、Cryptography、Encryption、Quantum、Semantics (computer science)
+2010->2015,current,2015,6,continuation,9,0.3889,18,Reinforcement learning、Scheduling (production processes)、Convergence (economics)、Function (biology)、Control (management)
+2010->2015,current,2015,7,continuation,15,0.2667,15,Relation (database)、Natural language、Question answering、Parsing、Computational linguistics
+2010->2015,current,2015,8,merge,16;22,0.2857,14,Database transaction、Concurrency、Channel (broadcasting)、Programming paradigm、Graphics
+2010->2015,current,2015,9,continuation,13,0.4167,12,Gene、Robustness (evolution)、Encoder、Sentiment analysis、Machine translation
+2010->2015,current,2015,10,continuation,11,0.5,12,Cluster analysis、Energy consumption、Correlation clustering、Fuzzy logic、Initialization
+2010->2015,current,2015,11,merge,12;23,0.6667,9,Inference、Bayesian probability、Filter (signal processing)、Causal inference、Causal model
+2010->2015,current,2015,12,continuation,8,0.5,7,Probabilistic logic、Field-programmable gate array、Satisfiability、Boolean satisfiability problem、Boolean function
+2010->2015,current,2015,13,continuation,20,1.0,3,Interface (matter)、Bubble、Maximum bubble pressure method
+2010->2015,current,2015,14,continuation,27,1.0,2,Time series、Series (stratigraphy)
+2010->2015,current,2015,15,continuation,31,1.0,2,Data compression、Compression (physics)
+2015->2020,previous,2015,0,split,0;5,0.4236,84,Pattern recognition (psychology)、Artificial neural network、Deep learning、Image (mathematics)、Convolutional neural network
+2015->2020,previous,2015,1,continuation,2,0.5,69,Set (abstract data type)、Software、Process (computing)、Code (set theory)、Context (archaeology)
+2015->2020,previous,2015,2,split,1;6,0.25,59,Cloud computing、Scalability、Big data、The Internet、Server
+2015->2020,previous,2015,3,continuation,4,0.303,35,Graph、Benchmark (surveying)、Embedding、Enhanced Data Rates for GSM Evolution、Robot
+2015->2020,previous,2015,4,continuation,1,0.2377,30,Protocol (science)、Wireless、Latency (audio)、Overhead (engineering)、Alternative medicine
+2015->2020,previous,2015,5,continuation,8,0.2857,28,Computation、Cryptography、Encryption、Quantum、Semantics (computer science)
+2015->2020,previous,2015,6,continuation,4,0.2321,18,Reinforcement learning、Scheduling (production processes)、Convergence (economics)、Function (biology)、Control (management)
+2015->2020,previous,2015,7,continuation,3,0.2414,15,Relation (database)、Natural language、Question answering、Parsing、Computational linguistics
+2015->2020,previous,2015,8,death,,0.0,14,Database transaction、Concurrency、Channel (broadcasting)、Programming paradigm、Graphics
+2015->2020,previous,2015,9,continuation,3,0.2105,12,Gene、Robustness (evolution)、Encoder、Sentiment analysis、Machine translation
+2015->2020,previous,2015,10,continuation,5,0.2308,12,Cluster analysis、Energy consumption、Correlation clustering、Fuzzy logic、Initialization
+2015->2020,previous,2015,11,continuation,7,0.4118,9,Inference、Bayesian probability、Filter (signal processing)、Causal inference、Causal model
+2015->2020,previous,2015,12,death,,0.0,7,Probabilistic logic、Field-programmable gate array、Satisfiability、Boolean satisfiability problem、Boolean function
+2015->2020,previous,2015,13,death,,0.0,3,Interface (matter)、Bubble、Maximum bubble pressure method
+2015->2020,previous,2015,14,death,,0.0,2,Time series、Series (stratigraphy)
+2015->2020,previous,2015,15,death,,0.0,2,Data compression、Compression (physics)
+2015->2020,current,2020,0,continuation,0,0.4236,121,Pattern recognition (psychology)、Artificial neural network、Deep learning、Image (mathematics)、Convolutional neural network
+2015->2020,current,2020,1,merge,2;4,0.25,121,Cloud computing、Scalability、Big data、The Internet、Computation
+2015->2020,current,2020,2,continuation,1,0.5,72,Set (abstract data type)、Software、Process (computing)、Code (set theory)、Context (archaeology)
+2015->2020,current,2020,3,merge,7;9,0.2414,57,Graph、Gene、Embedding、Transformer、Robustness (evolution)
+2015->2020,current,2020,4,merge,3;6,0.303,51,Benchmark (surveying)、Reinforcement learning、Robot、Convergence (economics)、Function (biology)
+2015->2020,current,2020,5,merge,0;10,0.2308,36,Cluster analysis、Support vector machine、Malware、Random forest、Decision tree
+2015->2020,current,2020,6,continuation,2,0.2031,18,SQL、Relational database、Web search query、Search engine、Ranking (information retrieval)
+2015->2020,current,2020,7,continuation,11,0.4118,15,Inference、Probabilistic logic、Bayesian probability、Constraint (computer-aided design)、Calculus (dental)
+2015->2020,current,2020,8,continuation,5,0.2857,8,Quantum、Quantum computer、Topology (electrical circuits)、Quantum information、Qubit
