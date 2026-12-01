@@ -47,3 +47,30 @@ uv run python -m unittest discover -s tests
 - 如果修改了 `data/processed/` 或 `runs/` 里的产物，需要 `git add -f`，因为 `.gitignore` 默认忽略这两个目录。
 - 不要提交 `poster/demo.mp4`（328 MB）；视频上传到 B 站、OneDrive 或其他外部视频平台，再把链接填到讨论区。
 - 海报已转成图片：`poster/Concept_Life_Poster_V5.png`（4.4 MB）和 `poster/Concept_Life_Poster_V5_web.jpg`（1.6 MB），讨论区用后者即可。
+
+
+## 如果出现“访问被阻止，请联系支持”
+
+这是 Streamlit Community Cloud 的 **403 反滥用拦截**，不是仓库、依赖或数据的问题。常见原因是自动监控把新账号/频繁部署误判成滥用，表现为登录或部署时出现：
+
+```text
+Your account has exceeded the fair-use limits and was blocked by the system.
+Code: 403
+```
+
+处理方式：
+
+1. 打开 Streamlit 的官方说明：
+   https://docs.streamlit.io/knowledge-base/deploy/login-attempt-to-streamlit-community-cloud-fails-with-error-403
+2. 按官方路径提交 Snowflake 支持 case：
+   https://docs.streamlit.io/knowledge-base/deploy/how-to-submit-a-support-case-for-streamlit-community-cloud
+3. 在 case 里写清：
+   - GitHub 用户名：`ssanakkana`
+   - 错误：403 / fair-use block
+   - 用途：AI3602 课程项目，第一次部署
+   - 仓库：https://github.com/ssanakkana/concept_life
+   - 请求：请人工复核并解除误判
+
+这是账号级拦截，清 cookie、换浏览器通常没用；需要支持人员解锁。
+
+如果 Streamlit Cloud 一直不可用，备选是 Hugging Face Spaces（Streamlit SDK）或 Render；需要对应的账号授权。讨论区在部署完成前可以先放 `experiments/homepage_native_final.png` 截图和本地运行命令。
