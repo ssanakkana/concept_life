@@ -1650,4 +1650,4 @@ uv run python scripts/smoke_demo.py
 - 移动后的 AI 使用报告已在 `course_submission/docs/AI_USAGE_REPORT.pdf` 重新生成：8 页 A4。
 - 代码未改，沿用 52 个单元测试和 12 拍冒烟的最近结果。
 
-**Commit**：待提交
+**Commit**：6f7e2e7
