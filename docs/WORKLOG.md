@@ -1596,3 +1596,58 @@ uv run python scripts/smoke_demo.py
 **AI 交互**：人类指出内嵌是完全错误的方向，强调只要一个好看的引导式主页。AI 删除 iframe 和 query param 路由，恢复原生 12 拍，新写 `home_ui.py` + `home_guides.py`，用 B2 的配色、卡片和真实图片重做，完整跑通 12 拍和测试。
 
 **Commit**：beb8cd4
+
+## W-20261201-23 · 2026-12-01 · 写模块算法说明和 6-7 分钟讲稿
+
+**目标**：把仓库主要模块、每个模块使用的数据和算法整理成一份可查文档，并准备一份 6-7 分钟的现场讲稿。
+
+**做了什么**：
+
+- 读 `AGENTS.md`、`docs/PLAN.md`、`docs/WORKLOG.md` 最近三条、`docs/PITFALLS.md`、`docs/DECISIONS.md`、`docs/DATA_SOURCES.md`。
+- 读 `src/concept_life/` 的 schema、ingest、series、rising、mine、replace、predict、cluster、early、community、link、evolution、time_search、research_map、dashboard、workbench 和 app 入口。
+- 读 `scripts/` 的 M0-M12 脚本、`configs/` 全部参数，以及 `runs/` 和 `data/labels/` 的真实指标。
+- 新增 `docs/MODULES_ALGORITHMS.md`：数据底座、13 个模块的输入/算法/输出/真实结果、算法速查、评测纪律、复现顺序、文件索引。
+- 新增 6-7 分钟讲稿：0:00-6:45 的八段讲稿、时间分配表、超时删减顺序、五个常见追问的一分钟回答；讲稿属于课程提交材料，已移到仓库外，不纳入仓库。
+- 更新 `README.md` 文档索引和 `docs/PLAN.md` 的 M4 任务行。
+
+**验证**：
+
+- 文档里的数字逐项对照 `runs/m1/report/summary.json`、`runs/m2/summary.json`、`runs/m3/trend_metrics.json`、`data/labels/replacement_metrics.json`、`runs/m5/clusters_summary.json`、`runs/m7/early_metrics.json`、`runs/m8/community_summary.json`、`runs/m9/link_metrics*.json`、`runs/m10/evolution_summary.json`。
+- 讲稿正文 1,256 个汉字；加上英文术语和数字读音约 1,563 个音节；按每分钟 260 到 270 字加停顿估算约 6 分 45 秒，落在 6-7 分钟。
+- 模块文档在 `docs/` 下；讲稿在仓库外；README 索引和 PLAN 任务行已同步。
+
+**踩坑**：
+
+- 只按“汉字数除以 260”估算会把讲稿算成 4.8 分钟，因为英文术语、数字和停顿也占时间；改成按音节加停顿估算才落到 6 分 45 秒左右。
+- 生命周期聚类 CSV 的中文标签在当前终端里显示为乱码，引用类型数量时以 `docs/PLAN.md` 的 M5 结果和 `runs/m5/clusters_summary.json` 的结构为准，不直接抄终端输出。
+
+**下一步**：
+
+- 现场试讲一遍，按实际语速调整第 3、5 段的长度。
+- 决定展示时按首页 12 拍走，还是按“宏观/微观”五幕走；讲稿的时间分配目前按六个工作区写。
+- 如果要交 2 分钟版本，从第 0、2、3、5、7 段各留一句即可。
+
+**AI 交互**：人类要求阅读仓库，说明主要模块和功能用了哪些数据算法，写成 doc，并准备 6-7 分钟演讲稿。AI 先按仓库规范读计划和决策，再逐个读源码、脚本、配置和运行指标，按“数据底座 → 微观事件 → 类型与早期预测 → 宏观图与演化 → 预测与验证”的主线写文档和讲稿，并用真实产物核对数字和时长。
+
+**Commit**：未提交（本次只写文档，人类未要求提交）。
+
+## W-20261201-24 · 2026-12-01 · 仓库整理：课程材料外移，只留最终海报
+
+**目标**：把只用于课程提交的文档和旧海报从公开仓库移出，保持仓库聚焦项目本身。
+
+**做了什么**：
+
+- 课程材料移到仓库外的 `course_submission/`：AI 使用报告、6-7 分钟讲稿、B 站文案、讨论区文案、部署说明、海报旧版本和 demo 视频。
+- `docs/` 只保留项目文档：PLAN、WORKLOG、DECISIONS、PITFALLS、IDEAS、DATA_SOURCES、DEMO_NARRATIVE、MODULES_ALGORITHMS、AI_USAGE。
+- `poster/` 只保留最终版 `Concept_Life_Poster_V5.pdf`、`_web.jpg` 和简短 README；旧版 PDF/PPTX/HTML、素材和 B 站封面移出仓库。
+- 旧 A/B/C 首页原型移到 `course_submission/design/`；仓库保留 B2 原型和最终首页截图。
+- README 中删掉对 `docs/SPEECH_6_7MIN.md` 的引用，改为“课程提交材料不纳入仓库”。
+
+**验证**：
+
+- `poster/` 只剩最终海报 PDF、web JPG 和 README。
+- `docs/` 不再包含 AI_USAGE_REPORT、BILIBILI_VIDEO、ONLINE_DISCUSSION、SPEECH。
+- 移动后的 AI 使用报告已在 `course_submission/docs/AI_USAGE_REPORT.pdf` 重新生成：8 页 A4。
+- 代码未改，沿用 52 个单元测试和 12 拍冒烟的最近结果。
+
+**Commit**：待提交

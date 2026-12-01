@@ -103,11 +103,12 @@ M3 结果：替代检测给出 30 个候选对，Machine translation→Transform
 
 - [x] demo，七个页面，uv 环境，AppTest 冒烟 0 异常
 - [ ] 海报
-- [ ] 讲稿
+- [ ] 讲稿（6-7 分钟初稿在课程提交材料中，仓库外；2 分钟版和现场练习还没做）
 - [ ] AI 使用说明
 - [ ] 提交材料
+- [x] 模块、数据与算法说明，见 `docs/MODULES_ALGORITHMS.md`
 
-M4 demo 结果：`uv sync` 创建 `.venv`，`uv run streamlit run src/concept_life/app.py` 启动。七个页面是总览、概念时间线、生命周期类型、上升与替代、替代复核、趋势回测、数据与方法。`uv run python scripts/smoke_demo.py` 全部 0 异常。海报和两分钟讲稿还没做。
+M4 demo 结果：`uv sync` 创建 `.venv`，`uv run streamlit run src/concept_life/app.py` 启动。七个页面是总览、概念时间线、生命周期类型、上升与替代、替代复核、趋势回测、数据与方法。`uv run python scripts/smoke_demo.py` 全部 0 异常。A1 海报见 `poster/`；6-7 分钟讲稿初稿在课程提交材料中（仓库外），两分钟版和现场练习还没做。
 
 ## M5 生命周期聚类（扩展）
 
