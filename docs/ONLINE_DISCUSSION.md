@@ -14,7 +14,9 @@
 
 ### 项目 Demo
 
-在线 Demo：`{{DEMO_URL}}`
+在线 Demo：`{{DEMO_URL}}`（部署后替换）
+
+首页预览（在线 Demo 部署前可先看这张）：![Concept Life 首页](https://raw.githubusercontent.com/ssanakkana/concept_life/main/experiments/homepage_native_final.png)
 
 如果在线地址暂时不可用，可以在本地运行：
 
@@ -29,7 +31,7 @@ uv run streamlit run src/concept_life/app.py
 
 ### 相关资料
 
-- Demo 视频：`{{VIDEO_URL}}`
+- Demo 视频：`{{VIDEO_URL}}`（上传到 B 站 / OneDrive 后替换）
 - 项目代码：https://github.com/ssanakkana/concept_life
 
 ### 项目简介
